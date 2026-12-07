@@ -57,23 +57,23 @@ This course requires a strong command of multivariate calculus, alongside a rigo
 ::: {.cell-output-display}
 
 ```{=html}
-<div id="tmljgytwib" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tmljgytwib table {
+<div id="bzuurzerte" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bzuurzerte table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tmljgytwib thead, #tmljgytwib tbody, #tmljgytwib tfoot, #tmljgytwib tr, #tmljgytwib td, #tmljgytwib th {
+#bzuurzerte thead, #bzuurzerte tbody, #bzuurzerte tfoot, #bzuurzerte tr, #bzuurzerte td, #bzuurzerte th {
   border-style: none;
 }
 
-#tmljgytwib p {
+#bzuurzerte p {
   margin: 0;
   padding: 0;
 }
 
-#tmljgytwib .gt_table {
+#bzuurzerte .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -99,12 +99,12 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-left-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_caption {
+#bzuurzerte .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tmljgytwib .gt_title {
+#bzuurzerte .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -116,7 +116,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-bottom-width: 0;
 }
 
-#tmljgytwib .gt_subtitle {
+#bzuurzerte .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -128,7 +128,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-top-width: 0;
 }
 
-#tmljgytwib .gt_heading {
+#bzuurzerte .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -140,13 +140,13 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-right-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_bottom_border {
+#bzuurzerte .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_col_headings {
+#bzuurzerte .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -161,7 +161,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-right-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_col_heading {
+#bzuurzerte .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -181,7 +181,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   overflow-x: hidden;
 }
 
-#tmljgytwib .gt_column_spanner_outer {
+#bzuurzerte .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -193,15 +193,15 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 4px;
 }
 
-#tmljgytwib .gt_column_spanner_outer:first-child {
+#bzuurzerte .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tmljgytwib .gt_column_spanner_outer:last-child {
+#bzuurzerte .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tmljgytwib .gt_column_spanner {
+#bzuurzerte .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -213,11 +213,11 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   width: 100%;
 }
 
-#tmljgytwib .gt_spanner_row {
+#bzuurzerte .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tmljgytwib .gt_group_heading {
+#bzuurzerte .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -243,7 +243,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   text-align: left;
 }
 
-#tmljgytwib .gt_empty_group_heading {
+#bzuurzerte .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -258,15 +258,15 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   vertical-align: middle;
 }
 
-#tmljgytwib .gt_from_md > :first-child {
+#bzuurzerte .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tmljgytwib .gt_from_md > :last-child {
+#bzuurzerte .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tmljgytwib .gt_row {
+#bzuurzerte .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -285,7 +285,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   overflow-x: hidden;
 }
 
-#tmljgytwib .gt_stub {
+#bzuurzerte .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -298,7 +298,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#tmljgytwib .gt_stub_row_group {
+#bzuurzerte .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -312,15 +312,15 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   vertical-align: top;
 }
 
-#tmljgytwib .gt_row_group_first td {
+#bzuurzerte .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tmljgytwib .gt_row_group_first th {
+#bzuurzerte .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tmljgytwib .gt_summary_row {
+#bzuurzerte .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -330,16 +330,16 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#tmljgytwib .gt_first_summary_row {
+#bzuurzerte .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_first_summary_row.thick {
+#bzuurzerte .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tmljgytwib .gt_last_summary_row {
+#bzuurzerte .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -349,7 +349,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-bottom-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_grand_summary_row {
+#bzuurzerte .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -359,7 +359,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#tmljgytwib .gt_first_grand_summary_row {
+#bzuurzerte .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -369,7 +369,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-top-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_last_grand_summary_row_top {
+#bzuurzerte .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -379,11 +379,11 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-bottom-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_striped {
+#bzuurzerte .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tmljgytwib .gt_table_body {
+#bzuurzerte .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -392,7 +392,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-bottom-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_footnotes {
+#bzuurzerte .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -406,7 +406,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-right-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_footnote {
+#bzuurzerte .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -415,7 +415,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#tmljgytwib .gt_sourcenotes {
+#bzuurzerte .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -429,7 +429,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-right-color: #D3D3D3;
 }
 
-#tmljgytwib .gt_sourcenote {
+#bzuurzerte .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -437,72 +437,72 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#tmljgytwib .gt_left {
+#bzuurzerte .gt_left {
   text-align: left;
 }
 
-#tmljgytwib .gt_center {
+#bzuurzerte .gt_center {
   text-align: center;
 }
 
-#tmljgytwib .gt_right {
+#bzuurzerte .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tmljgytwib .gt_font_normal {
+#bzuurzerte .gt_font_normal {
   font-weight: normal;
 }
 
-#tmljgytwib .gt_font_bold {
+#bzuurzerte .gt_font_bold {
   font-weight: bold;
 }
 
-#tmljgytwib .gt_font_italic {
+#bzuurzerte .gt_font_italic {
   font-style: italic;
 }
 
-#tmljgytwib .gt_super {
+#bzuurzerte .gt_super {
   font-size: 65%;
 }
 
-#tmljgytwib .gt_footnote_marks {
+#bzuurzerte .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tmljgytwib .gt_asterisk {
+#bzuurzerte .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tmljgytwib .gt_indent_1 {
+#bzuurzerte .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tmljgytwib .gt_indent_2 {
+#bzuurzerte .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tmljgytwib .gt_indent_3 {
+#bzuurzerte .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tmljgytwib .gt_indent_4 {
+#bzuurzerte .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tmljgytwib .gt_indent_5 {
+#bzuurzerte .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tmljgytwib .katex-display {
+#bzuurzerte .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tmljgytwib div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bzuurzerte div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -602,23 +602,23 @@ After completing this course, students are expected to grasp the following knowl
 ::: {.cell-output-display}
 
 ```{=html}
-<div id="carziezrhp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#carziezrhp table {
+<div id="oraqhzphzx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#oraqhzphzx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#carziezrhp thead, #carziezrhp tbody, #carziezrhp tfoot, #carziezrhp tr, #carziezrhp td, #carziezrhp th {
+#oraqhzphzx thead, #oraqhzphzx tbody, #oraqhzphzx tfoot, #oraqhzphzx tr, #oraqhzphzx td, #oraqhzphzx th {
   border-style: none;
 }
 
-#carziezrhp p {
+#oraqhzphzx p {
   margin: 0;
   padding: 0;
 }
 
-#carziezrhp .gt_table {
+#oraqhzphzx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -644,12 +644,12 @@ After completing this course, students are expected to grasp the following knowl
   border-left-color: #D3D3D3;
 }
 
-#carziezrhp .gt_caption {
+#oraqhzphzx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#carziezrhp .gt_title {
+#oraqhzphzx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -661,7 +661,7 @@ After completing this course, students are expected to grasp the following knowl
   border-bottom-width: 0;
 }
 
-#carziezrhp .gt_subtitle {
+#oraqhzphzx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -673,7 +673,7 @@ After completing this course, students are expected to grasp the following knowl
   border-top-width: 0;
 }
 
-#carziezrhp .gt_heading {
+#oraqhzphzx .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -685,13 +685,13 @@ After completing this course, students are expected to grasp the following knowl
   border-right-color: #D3D3D3;
 }
 
-#carziezrhp .gt_bottom_border {
+#oraqhzphzx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#carziezrhp .gt_col_headings {
+#oraqhzphzx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -706,7 +706,7 @@ After completing this course, students are expected to grasp the following knowl
   border-right-color: #D3D3D3;
 }
 
-#carziezrhp .gt_col_heading {
+#oraqhzphzx .gt_col_heading {
   color: #333333;
   background-color: #E0E0E0;
   font-size: 100%;
@@ -726,7 +726,7 @@ After completing this course, students are expected to grasp the following knowl
   overflow-x: hidden;
 }
 
-#carziezrhp .gt_column_spanner_outer {
+#oraqhzphzx .gt_column_spanner_outer {
   color: #333333;
   background-color: #E0E0E0;
   font-size: 100%;
@@ -738,15 +738,15 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 4px;
 }
 
-#carziezrhp .gt_column_spanner_outer:first-child {
+#oraqhzphzx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#carziezrhp .gt_column_spanner_outer:last-child {
+#oraqhzphzx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#carziezrhp .gt_column_spanner {
+#oraqhzphzx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -758,11 +758,11 @@ After completing this course, students are expected to grasp the following knowl
   width: 100%;
 }
 
-#carziezrhp .gt_spanner_row {
+#oraqhzphzx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#carziezrhp .gt_group_heading {
+#oraqhzphzx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -788,7 +788,7 @@ After completing this course, students are expected to grasp the following knowl
   text-align: left;
 }
 
-#carziezrhp .gt_empty_group_heading {
+#oraqhzphzx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -803,15 +803,15 @@ After completing this course, students are expected to grasp the following knowl
   vertical-align: middle;
 }
 
-#carziezrhp .gt_from_md > :first-child {
+#oraqhzphzx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#carziezrhp .gt_from_md > :last-child {
+#oraqhzphzx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#carziezrhp .gt_row {
+#oraqhzphzx .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -830,7 +830,7 @@ After completing this course, students are expected to grasp the following knowl
   overflow-x: hidden;
 }
 
-#carziezrhp .gt_stub {
+#oraqhzphzx .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -843,7 +843,7 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#carziezrhp .gt_stub_row_group {
+#oraqhzphzx .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -857,15 +857,15 @@ After completing this course, students are expected to grasp the following knowl
   vertical-align: top;
 }
 
-#carziezrhp .gt_row_group_first td {
+#oraqhzphzx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#carziezrhp .gt_row_group_first th {
+#oraqhzphzx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#carziezrhp .gt_summary_row {
+#oraqhzphzx .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -875,16 +875,16 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#carziezrhp .gt_first_summary_row {
+#oraqhzphzx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#carziezrhp .gt_first_summary_row.thick {
+#oraqhzphzx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#carziezrhp .gt_last_summary_row {
+#oraqhzphzx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -894,7 +894,7 @@ After completing this course, students are expected to grasp the following knowl
   border-bottom-color: #D3D3D3;
 }
 
-#carziezrhp .gt_grand_summary_row {
+#oraqhzphzx .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -904,7 +904,7 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#carziezrhp .gt_first_grand_summary_row {
+#oraqhzphzx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -914,7 +914,7 @@ After completing this course, students are expected to grasp the following knowl
   border-top-color: #D3D3D3;
 }
 
-#carziezrhp .gt_last_grand_summary_row_top {
+#oraqhzphzx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -924,11 +924,11 @@ After completing this course, students are expected to grasp the following knowl
   border-bottom-color: #D3D3D3;
 }
 
-#carziezrhp .gt_striped {
+#oraqhzphzx .gt_striped {
   background-color: #F5F5F5;
 }
 
-#carziezrhp .gt_table_body {
+#oraqhzphzx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -937,7 +937,7 @@ After completing this course, students are expected to grasp the following knowl
   border-bottom-color: #D3D3D3;
 }
 
-#carziezrhp .gt_footnotes {
+#oraqhzphzx .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -951,7 +951,7 @@ After completing this course, students are expected to grasp the following knowl
   border-right-color: #D3D3D3;
 }
 
-#carziezrhp .gt_footnote {
+#oraqhzphzx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -960,7 +960,7 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#carziezrhp .gt_sourcenotes {
+#oraqhzphzx .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -974,7 +974,7 @@ After completing this course, students are expected to grasp the following knowl
   border-right-color: #D3D3D3;
 }
 
-#carziezrhp .gt_sourcenote {
+#oraqhzphzx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -982,72 +982,72 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#carziezrhp .gt_left {
+#oraqhzphzx .gt_left {
   text-align: left;
 }
 
-#carziezrhp .gt_center {
+#oraqhzphzx .gt_center {
   text-align: center;
 }
 
-#carziezrhp .gt_right {
+#oraqhzphzx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#carziezrhp .gt_font_normal {
+#oraqhzphzx .gt_font_normal {
   font-weight: normal;
 }
 
-#carziezrhp .gt_font_bold {
+#oraqhzphzx .gt_font_bold {
   font-weight: bold;
 }
 
-#carziezrhp .gt_font_italic {
+#oraqhzphzx .gt_font_italic {
   font-style: italic;
 }
 
-#carziezrhp .gt_super {
+#oraqhzphzx .gt_super {
   font-size: 65%;
 }
 
-#carziezrhp .gt_footnote_marks {
+#oraqhzphzx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#carziezrhp .gt_asterisk {
+#oraqhzphzx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#carziezrhp .gt_indent_1 {
+#oraqhzphzx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#carziezrhp .gt_indent_2 {
+#oraqhzphzx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#carziezrhp .gt_indent_3 {
+#oraqhzphzx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#carziezrhp .gt_indent_4 {
+#oraqhzphzx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#carziezrhp .gt_indent_5 {
+#oraqhzphzx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#carziezrhp .katex-display {
+#oraqhzphzx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#carziezrhp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#oraqhzphzx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
