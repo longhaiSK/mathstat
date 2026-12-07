@@ -1,44 +1,27 @@
+# One-page landing site for the course (the STAT 850/442 page, moved here from
+# longhaiSK.github.io/teaching/stat850/) and its syllabi. The book is a separate Quarto project
+# in mathstat_book/ and is not rendered here.
 project:
-  type: book
+  type: website
   output-dir: .
-engine: knitr
-execute:
-  dir: file
-  warning: false
-  message: false
-  fig-width: 6
-  fig-height: 6
-  cache: true
-  freeze: true
-from: markdown+tex_math_single_backslash+tex_math_dollars
-filters:
-  - shinylive
-author:
-  - name: "Longhai Li"
-    affiliation: "University of Saskatchewan"
-    url: "https://longhaisk.github.io/"
-date: last-modified
-book:
-  title: "Theory of Statistical Inference"
-  output-file: mathstat-LLI
-  author:
-  - name: "Longhai Li"
-    affiliation: "University of Saskatchewan"
-    url: "https://longhaisk.github.io/"
-  date: last-modified
-  chapters:
+  render:
     - index.qmd
-    - introstatinf.qmd
-    - sufficiency.qmd
-    - loglike.qmd
-    - mle.qmd
-    - hypothesis.qmd 
-    - likelihood-test.qmd
-    - umvue.qmd
-    - decision.qmd
-    - bayesian.qmd    
-  appendices:
-    - appendix.qmd
-format:
-  custombook-html: default
-  custombook-pdf: default
+    - syllabi/*.qmd
+
+website:
+  title: "Professor Longhai Li"
+  navbar:
+    logo: _extensions/profweb/logo.png
+    logo-href: https://longhaisk.github.io/
+    title: "Professor Longhai Li"
+    background: "#c5c5c5"
+    foreground: royalblue
+    position: fixed-top
+    collapse-below: md
+    right:
+      - text: Home
+        href: https://longhaisk.github.io/index.html
+      - text: Research
+        href: https://longhaisk.github.io/research.html
+      - text: Courses
+        href: https://longhaisk.github.io/teaching.html

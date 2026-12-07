@@ -1,6 +1,6 @@
-/.quarto/
+.quarto/
 
-/.luarc.json
+.luarc.json
 
 **/*.quarto_ipynb
 
@@ -9,3 +9,5 @@
 .DS_Store
 .RData
 .Rhistory
+
+/.quarto/

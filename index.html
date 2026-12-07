@@ -6,10 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Longhai Li">
-<meta name="dcterms.date" content="2026-10-24">
 
-<title>Theory of Statistical Inference</title>
+<title>STAT 850/442 Statistical Inference – Professor Longhai Li</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -41,19 +39,23 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-f79c7fb6db380d32be398468f2fb58cf.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a7b5894d5a4c39c6aa3484761f021c1f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/custombook-1.0.0/num_eq.js"></script>
-<script src="site_libs/quarto-contrib/custombook-1.0.0/merge-toc.js"></script>
-<link href="site_libs/quarto-contrib/custombook-1.0.0/bookstyles.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b88fd4c840ed304f222b7c2ae01056df.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/profweb-1.0.0/loadtoc.js"></script>
+<script src="site_libs/quarto-contrib/profweb-1.0.0/trunurl.js"></script>
+<script src="site_libs/quarto-contrib/profweb-1.0.0/hideimage.js"></script>
+<link href="site_libs/quarto-contrib/profweb-1.0.0/mystyles.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/profweb-1.0.0/iconstyles.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -75,205 +77,68 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Preface</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-  </nav>
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="https://longhaisk.github.io/" class="navbar-brand navbar-brand-logo">
+    <img src="site_libs/quarto-contrib/quarto-project/profweb/logo.png" alt="" class="navbar-logo light-content">
+    <img src="site_libs/quarto-contrib/quarto-project/profweb/logo.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="https://longhaisk.github.io/">
+    <span class="navbar-title">Professor Longhai Li</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://longhaisk.github.io/index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://longhaisk.github.io/research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://longhaisk.github.io/teaching.html"> 
+<span class="menu-text">Courses</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">Theory of Statistical Inference</a> 
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Preface</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./introstatinf.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to Statistical Inference</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./sufficiency.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sufficient Statistic</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./loglike.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Likelihood Theory</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./mle.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Maximum Likelihood Estimation</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./hypothesis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Most Powerful Tests</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./likelihood-test.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Likelihood-based Tests</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./umvue.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Minimum Variance Estimators</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./decision.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Decision Theory</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./bayesian.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Bayesian Inference</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Short List of Contributors to Statistical Inference Based On Likelihood</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-    <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
-  <ul>
-  <li><a href="#table-of-contents" id="toc-table-of-contents" class="nav-link" data-scroll-target="#table-of-contents">Table of Contents</a></li>
-  <li><a href="#key-features" id="toc-key-features" class="nav-link" data-scroll-target="#key-features">Key Features</a></li>
-  <li><a href="#audience" id="toc-audience" class="nav-link" data-scroll-target="#audience">Audience</a></li>
-  <li><a href="#about-the-author" id="toc-about-the-author" class="nav-link" data-scroll-target="#about-the-author">About the author</a></li>
-  <li><a href="#notation-and-symbols" id="toc-notation-and-symbols" class="nav-link" data-scroll-target="#notation-and-symbols">Notation and Symbols</a></li>
-  </ul></li>
-  </ul>
-</nav>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-    </div>
+    
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Theory of Statistical Inference</h1>
+<h1 class="title">STAT 850/442 Statistical Inference</h1>
 </div>
 
 
-<div class="quarto-title-meta-author column-page-right">
-  <div class="quarto-title-meta-heading">Author</div>
-  <div class="quarto-title-meta-heading">Affiliation</div>
-  
-    <div class="quarto-title-meta-contents">
-    <p class="author"><a href="https://longhaisk.github.io/">Longhai Li</a> </p>
-  </div>
-  <div class="quarto-title-meta-contents">
-        <p class="affiliation">
-            University of Saskatchewan
-          </p>
-      </div>
-  </div>
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta column-page">
 
-      
-    <div>
-    <div class="quarto-title-meta-heading">Published</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date">October 24, 2026</p>
-    </div>
-  </div>
+    
   
     
   </div>
@@ -283,192 +148,31 @@ window.Quarto = {
 </header>
 
 
-<section id="preface" class="level1 unnumbered">
-<h1 class="unnumbered">Preface</h1>
-<p>This is a concise course about statistical inference, which was developed for the course <a href="https://longhaisk.github.io/teaching/stat850/">STAT 442/851</a> at University of Saskatchewan.</p>
-<section id="table-of-contents" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="table-of-contents">Table of Contents</h2>
-<ol type="1">
-<li><a href="./introstatinf.html">Introduction to Statistical Inference</a></li>
-<li><a href="./sufficiency.html">Sufficient Statistic</a></li>
-<li><a href="./loglike.html">Likelihood Theory</a></li>
-<li><a href="./mle.html">Maximum Likelihood Estimation</a></li>
-<li><a href="./hypothesis.html">Most Powerful Tests</a></li>
-<li><a href="./likelihood-test.html">Likelihood-based Tests</a></li>
-<li><a href="./umvue.html">Minimum Variance Estimators</a></li>
-<li><a href="./decision.html">Decision Theory</a></li>
-<li><a href="./bayesian.html">Bayesian Inference</a></li>
-</ol>
-<p><strong>Appendix A.</strong> <a href="./appendix.html">A Short List of Contributors to Statistical Inference Based On Likelihood</a></p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('a[href^="http"]').forEach(a => {
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  });
+});
+</script>
+<section id="description" class="level2">
+<h2 class="anchored" data-anchor-id="description">Description</h2>
+<p>This course presents a rigorous theoretical treatment of statistical inference, offering a comparative analysis of frequentist and Bayesian paradigms. The curriculum explores several core areas of statistical theory, including Likelihood theory (Sufficient Statistic, Bartlett’s Identities, Cramér-Rao Lower Bound, Exponential Families) and the mechanics of Maximum Likelihood Estimation (Score, Fisher Information, Newton-Raphson Methods, Asymptotics of Maximum Likelihood Estimators, Akaike Information Criteria, Deep Learning). The course also covers hypothesis testing and optimal point estimation through the lens of the Likelihood ratio test (Neyman-Pearson Lemma, Monotone Likelihood Test, Likelihood-based Tests) and UMVUE (Complete Statistic, Uniformly Minimum Variance Unbiased Estimators/Tests). Additionally, the syllabus addresses foundational concepts in Decision theory (Risk Function, Minimaxity Theorem) and provides a comprehensive treatment of Bayesian inference (Posterior, Bayes Rules, Bayes Risk, Minimax Rules, James-Stein Estimator, Empirical Bayes, Hierarchical Bayesian, MCMC, Case Study).</p>
 </section>
-<section id="key-features" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="key-features">Key Features</h2>
-<ul>
-<li><strong>Traditional Mathematical Rigor:</strong> Emphasis is placed on the rigorous mathematical derivation and proof of the fundamental theorems underpinning statistical inference. For example, students will engage deeply with the analytic proofs of the Neyman-Pearson Lemma, the asymptotic normality of Maximum Likelihood Estimators (MLE), and the formulation of the Cramér-Rao Lower Bound.</li>
-<li><strong>Integration of Computational Tools:</strong> Utilization of computational simulations and graphical representations to elucidate and validate complex statistical concepts. For instance, the course employs simulation studies to empirically demonstrate the advantages of shrinkage estimators and to visualize the asymptotic distributions governed by Maximum Likelihood Estimation (MLE) theory and Wilks’ Theorem. Furthermore, discussions will highlight the operational relevance of classical mathematical theorems within modern computational frameworks, such as the implications of Bartlett Identities in deep learning algorithms.</li>
-<li><strong>Priority of Topics in Light of Modern Practice in Statistics and Machine Learning:</strong> The curriculum is strategically curated to emphasize methodologies that offer broad generalizability and utility in contemporary applications. Prominence is given to versatile frameworks such as Bayesian inference, regularization techniques, Maximum Likelihood Estimation (MLE), likelihood-based hypothesis testing, information criteria, and rigorous model assessment. Concurrently, essential classical foundations, including the Neyman-Pearson Lemma and the theory of Uniformly Minimum Variance Unbiased Estimators (UMVUE), are deliberately retained to ensure a comprehensive theoretical grounding.</li>
-</ul>
+<section id="prerequisites" class="level2">
+<h2 class="anchored" data-anchor-id="prerequisites">Prerequisite(s)</h2>
+<p>This course requires a strong command of multivariate calculus, alongside a rigorous foundation in intermediate probability theory including <strong>asymptotic theorey for probability</strong>. Students should also possess prior exposure to applied statistical methods and familiar with basic statistical concepts such as p-value and confidence internal.</p>
 </section>
-<section id="audience" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="audience">Audience</h2>
-<p>This course requires a strong command of multivariate calculus, alongside a rigorous foundation in intermediate probability theory including asymptotic theorey for probability. Students should also possess prior exposure to applied statistical methods and familiar with basic statistical concepts such as p-value and confidence internal.</p>
+<section id="lecture-notes-and-course-materials" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-notes-and-course-materials">Lecture Notes and Course Materials</h2>
+<p><a href="mathstat_book/" class="btn btn-primary" role="button">HTML</a> <a href="mathstat_book/mathstat-LLI.pdf" class="btn btn-primary" role="button">PDF</a> <a href="https://canvas.usask.ca/" class="btn btn-primary" role="button">Canvas</a></p>
 </section>
-<section id="about-the-author" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="about-the-author">About the author</h2>
-<p>Longhai Li is a professor at the University of Saskatchewan in Canada. He received his Ph.D.&nbsp;degree in statistics from the University of Toronto. His research activities focus on developing and applying statistical machine-learning methods for bioinformatics and epidemiology applications, with particular interests on statistical learning, cross-validation, hierarchical modelling, survival modelling, model checking, residual diagnostics, model comparison, zero-inflated models, high-throughput data, microbiome data. His research has been funded by NSERC, CANSSI, CFI, CFREF, and MITACS. His research papers have appeared in highly reputed journals, such as Journal of American Statistical Association, Bayesian Analysis, Statistics in Medicine, Statistics and Computing, American Statistician, Journal of Applied Statistics, Scientific Reports, and BMC Bioinformatics.</p>
-</section>
-<section id="notation-and-symbols" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="notation-and-symbols">Notation and Symbols</h2>
-<p>Throughout this document, we use <strong>boldface lowercase</strong> letters (e.g., <span class="math inline">\(\mathbf{x}\)</span>) to denote vectors and <strong>boldface uppercase</strong> letters (e.g., <span class="math inline">\(\mathbf{X}\)</span>, <span class="math inline">\(\mathbf{I}\)</span>) to denote matrices. Scalar variables and parameters are written in standard italics (e.g., <span class="math inline">\(x\)</span>, <span class="math inline">\(\theta\)</span>).</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Symbol</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Variables &amp; Parameters</strong></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(x\)</span>, <span class="math inline">\(X\)</span></td>
-<td style="text-align: left;">Scalar random variable or observation</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\mathbf{x}\)</span>, <span class="math inline">\(\mathbf{X}\)</span></td>
-<td style="text-align: left;">Vector random variable or observation column vector</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\theta\)</span></td>
-<td style="text-align: left;">Scalar unknown parameter</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\boldsymbol{\theta}\)</span></td>
-<td style="text-align: left;">Vector of unknown parameters, <span class="math inline">\(\boldsymbol{\theta} \in \mathbb{R}^p\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\Theta\)</span></td>
-<td style="text-align: left;">Parameter space</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\mathbf{0}\)</span></td>
-<td style="text-align: left;">Zero vector or zero matrix (dimension implied by context)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\mathbf{I}_p\)</span></td>
-<td style="text-align: left;">Identity matrix of size <span class="math inline">\(p \times p\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Functions &amp; Operators</strong></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(f(x|\theta)\)</span></td>
-<td style="text-align: left;">Probability density function (pdf) or probability mass function (pmf)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\ell(\boldsymbol{\theta})\)</span></td>
-<td style="text-align: left;">Log-likelihood function, <span class="math inline">\(\ell(\boldsymbol{\theta}) = \log f(\mathbf{x}|\boldsymbol{\theta})\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(E^{\mathbf{X}|\boldsymbol{\theta}}[\cdot]\)</span> or <span class="math inline">\(E_{\boldsymbol{\theta}}[\cdot]\)</span></td>
-<td style="text-align: left;">Expectation w.r.t. <span class="math inline">\(\mathbf{X}\)</span> conditional on <span class="math inline">\(\boldsymbol{\theta}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\text{Var}^{\mathbf{X}|\boldsymbol{\theta}}(\cdot)\)</span> or <span class="math inline">\(\text{Var}_{\boldsymbol{\theta}}(\cdot)\)</span></td>
-<td style="text-align: left;">Variance (or Covariance Matrix) w.r.t. <span class="math inline">\(\mathbf{X}\)</span> conditional on <span class="math inline">\(\boldsymbol{\theta}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\text{Cov}_{\boldsymbol{\theta}}(\cdot, \cdot)\)</span></td>
-<td style="text-align: left;">Covariance between two random variables or vectors</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\mathbf{A}^\top\)</span> or <span class="math inline">\(\mathbf{A}^T\)</span></td>
-<td style="text-align: left;">Transpose of vector or matrix <span class="math inline">\(\mathbf{A}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\text{tr}(\mathbf{A})\)</span></td>
-<td style="text-align: left;">Trace of matrix <span class="math inline">\(\mathbf{A}\)</span> (sum of diagonal elements)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\mathbf{A} \succeq \mathbf{B}\)</span></td>
-<td style="text-align: left;">Matrix inequality; <span class="math inline">\(\mathbf{A} - \mathbf{B}\)</span> is positive semi-definite</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Calculus &amp; Gradients</strong></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\nabla_{\boldsymbol{\theta}} f\)</span></td>
-<td style="text-align: left;">Gradient vector with respect to <span class="math inline">\(\boldsymbol{\theta}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\nabla^2_{\boldsymbol{\theta}} f\)</span></td>
-<td style="text-align: left;">Hessian matrix (second derivatives) with respect to <span class="math inline">\(\boldsymbol{\theta}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\frac{\partial}{\partial \boldsymbol{\theta}}\)</span></td>
-<td style="text-align: left;">Partial derivative operator</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\mathbf{J}_f(\mathbf{x})\)</span></td>
-<td style="text-align: left;">Jacobian matrix of a vector-valued function <span class="math inline">\(f\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\nabla \cdot \mathbf{g}\)</span></td>
-<td style="text-align: left;">Divergence of a vector field <span class="math inline">\(\mathbf{g}\)</span>, <span class="math inline">\(\sum \frac{\partial g_i}{\partial x_i}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Statistical Quantities</strong></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\mathbf{U}(\boldsymbol{\theta})\)</span></td>
-<td style="text-align: left;">Score vector, <span class="math inline">\(\nabla_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta})\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\mathbf{J}(\boldsymbol{\theta})\)</span></td>
-<td style="text-align: left;">Observed Information matrix, <span class="math inline">\(-\nabla^2_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta})\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\mathcal{I}(\boldsymbol{\theta})\)</span></td>
-<td style="text-align: left;">Fisher Information matrix, <span class="math inline">\(E[\mathbf{U}\mathbf{U}^\top] = E[\mathbf{J}]\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(T(\mathbf{X})\)</span></td>
-<td style="text-align: left;">Estimator or statistic</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(m(\boldsymbol{\theta})\)</span></td>
-<td style="text-align: left;">Expectation of an estimator, <span class="math inline">\(E[T(\mathbf{X})]\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\mathbf{D}(\boldsymbol{\theta})\)</span></td>
-<td style="text-align: left;">Jacobian of the expectation vector <span class="math inline">\(m(\boldsymbol{\theta})\)</span></td>
-</tr>
-</tbody>
-</table>
+<section id="course-syllabus" class="level2">
+<h2 class="anchored" data-anchor-id="course-syllabus">Course Syllabus</h2>
+<p><a href="syllabi/syllabus2026.html" class="btn btn-primary" role="button">2026 Winter</a> <a href="syllabi/syllabus2027.html" class="btn btn-primary" role="button">2027 Winter</a></p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
