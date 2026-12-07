@@ -205,36 +205,42 @@ $$L(\theta) = f(x_1, \dots, x_n; \theta)$$
 
 ### Example: Lady Tasting Tea {.unnumbered}
 
-For our Tea Tasting data, the likelihood is proportional to the Binomial probability:
-$$L(\theta) = \binom{n}{k} \theta^k (1-\theta)^{n-k}$$
+For our Tea Tasting data, the likelihood is proportional to the Binomial probability $\binom{n}{k} \theta^k (1-\theta)^{n-k}$. The constant $\binom{n}{k}$ does not involve $\theta$, so we drop it:
+$$L(\theta) = \theta^k (1-\theta)^{n-k}$$
 
 ::: {.panel-tabset}
 ### n=`r n_small` (k=`r k_small`)
 
-Here, $L(\theta) = \binom{`r n_small`}{`r k_small`} \theta^{`r k_small`} (1-\theta)^{`r n_small-k_small`}$.
+Here, $L(\theta) = \theta^{`r k_small`} (1-\theta)^{`r n_small-k_small`}$.
 
 ```{r}
 #| label: lik-table-small
 # Calculate values for table
 theta_pts <- c(0, 0.2, 0.4, 0.6, 0.7, 0.8, 1.0)
-lik_pts <- choose(n_small, k_small) * theta_pts^k_small * (1-theta_pts)^(n_small-k_small)
+lik_pts <- theta_pts^k_small * (1-theta_pts)^(n_small-k_small)
+# the values are small, so the tables show them as a x 10^b
+fmt_lik <- function(x) {
+  if (x == 0) return("$0$")
+  e <- floor(log10(x))
+  sprintf("$%.2f \\times 10^{%d}$", x / 10^e, e)
+}
 ```
 
-| $\theta$ | Calculation $\binom{`r n_small`}{`r k_small`} \theta^{`r k_small`} (1-\theta)^{`r n_small-k_small`}$ | $L(\theta)$ |
+| $\theta$ | Calculation $\theta^{`r k_small`} (1-\theta)^{`r n_small-k_small`}$ | $L(\theta)$ |
 | :--- | :--- | :--- |
-| 0.0 | `r choose(n_small, k_small)` $\times 0^{`r k_small`} \times 1^{`r n_small-k_small`}$ | `r sprintf("%.4f", lik_pts[1])` |
-| 0.2 | `r choose(n_small, k_small)` $\times 0.2^{`r k_small`} \times 0.8^{`r n_small-k_small`}$ | `r sprintf("%.4f", lik_pts[2])` |
-| 0.4 | `r choose(n_small, k_small)` $\times 0.4^{`r k_small`} \times 0.6^{`r n_small-k_small`}$ | `r sprintf("%.4f", lik_pts[3])` |
-| 0.6 | `r choose(n_small, k_small)` $\times 0.6^{`r k_small`} \times 0.4^{`r n_small-k_small`}$ | `r sprintf("%.4f", lik_pts[4])` |
-| 0.7 | `r choose(n_small, k_small)` $\times 0.7^{`r k_small`} \times 0.3^{`r n_small-k_small`}$ | **`r sprintf("%.4f", lik_pts[5])`** (Max) |
-| 0.8 | `r choose(n_small, k_small)` $\times 0.8^{`r k_small`} \times 0.2^{`r n_small-k_small`}$ | `r sprintf("%.4f", lik_pts[6])` |
-| 1.0 | `r choose(n_small, k_small)` $\times 1^{`r k_small`} \times 0^{`r n_small-k_small`}$ | `r sprintf("%.4f", lik_pts[7])` |
+| 0.0 | $0^{`r k_small`} \times 1^{`r n_small-k_small`}$ | `r fmt_lik(lik_pts[1])` |
+| 0.2 | $0.2^{`r k_small`} \times 0.8^{`r n_small-k_small`}$ | `r fmt_lik(lik_pts[2])` |
+| 0.4 | $0.4^{`r k_small`} \times 0.6^{`r n_small-k_small`}$ | `r fmt_lik(lik_pts[3])` |
+| 0.6 | $0.6^{`r k_small`} \times 0.4^{`r n_small-k_small`}$ | `r fmt_lik(lik_pts[4])` |
+| 0.7 | $0.7^{`r k_small`} \times 0.3^{`r n_small-k_small`}$ | **`r fmt_lik(lik_pts[5])`** (Max) |
+| 0.8 | $0.8^{`r k_small`} \times 0.2^{`r n_small-k_small`}$ | `r fmt_lik(lik_pts[6])` |
+| 1.0 | $1^{`r k_small`} \times 0^{`r n_small-k_small`}$ | `r fmt_lik(lik_pts[7])` |
 
 ```{r}
 #| label: fig-likelihood-tea-small
 #| fig-cap: !expr paste("Likelihood Function (n=", n_small, ")")
 
-likelihood_fun <- function(theta) { choose(n_small, k_small) * theta^k_small * (1 - theta)^(n_small-k_small) }
+likelihood_fun <- function(theta) { theta^k_small * (1 - theta)^(n_small-k_small) }
 theta_vals <- seq(0, 1, length.out = 200)
 df <- data.frame(theta = theta_vals, Likelihood = likelihood_fun(theta_vals))
 
@@ -249,32 +255,32 @@ ggplot(df, aes(x = theta, y = Likelihood)) +
 ```
 
 ### n=`r n_large` (k=`r k_large`)
-Here, $L(\theta) = \binom{`r n_large`}{`r k_large`} \theta^{`r k_large`} (1-\theta)^{`r n_large-k_large`}$.
+Here, $L(\theta) = \theta^{`r k_large`} (1-\theta)^{`r n_large-k_large`}$.
 Notice how the likelihood becomes **narrower** (more peaked) with more data, even though the peak remains at 0.7.
 
 ```{r}
 #| label: lik-table-large
 #| echo: false
 # Calculate values for table
-lik_pts_l <- choose(n_large, k_large) * theta_pts^k_large * (1-theta_pts)^(n_large-k_large)
+lik_pts_l <- theta_pts^k_large * (1-theta_pts)^(n_large-k_large)
 ```
 
-| $\theta$ | Calculation $\binom{`r n_large`}{`r k_large`} \theta^{`r k_large`} (1-\theta)^{`r n_large-k_large`}$ | $L(\theta)$ |
+| $\theta$ | Calculation $\theta^{`r k_large`} (1-\theta)^{`r n_large-k_large`}$ | $L(\theta)$ |
 | :--- | :--- | :--- |
-| 0.0 | `r choose(n_large, k_large)` $\times 0^{`r k_large`} \times 1^{`r n_large-k_large`}$ | `r sprintf("%.4f", lik_pts_l[1])` |
-| 0.2 | `r choose(n_large, k_large)` $\times 0.2^{`r k_large`} \times 0.8^{`r n_large-k_large`}$ | `r sprintf("%.4f", lik_pts_l[2])` |
-| 0.4 | `r choose(n_large, k_large)` $\times 0.4^{`r k_large`} \times 0.6^{`r n_large-k_large`}$ | `r sprintf("%.4f", lik_pts_l[3])` |
-| 0.6 | `r choose(n_large, k_large)` $\times 0.6^{`r k_large`} \times 0.4^{`r n_large-k_large`}$ | `r sprintf("%.4f", lik_pts_l[4])` |
-| 0.7 | `r choose(n_large, k_large)` $\times 0.7^{`r k_large`} \times 0.3^{`r n_large-k_large`}$ | **`r sprintf("%.4f", lik_pts_l[5])`** (Max) |
-| 0.8 | `r choose(n_large, k_large)` $\times 0.8^{`r k_large`} \times 0.2^{`r n_large-k_large`}$ | `r sprintf("%.4f", lik_pts_l[6])` |
-| 1.0 | `r choose(n_large, k_large)` $\times 1^{`r k_large`} \times 0^{`r n_large-k_large`}$ | `r sprintf("%.4f", lik_pts_l[7])` |
+| 0.0 | $0^{`r k_large`} \times 1^{`r n_large-k_large`}$ | `r fmt_lik(lik_pts_l[1])` |
+| 0.2 | $0.2^{`r k_large`} \times 0.8^{`r n_large-k_large`}$ | `r fmt_lik(lik_pts_l[2])` |
+| 0.4 | $0.4^{`r k_large`} \times 0.6^{`r n_large-k_large`}$ | `r fmt_lik(lik_pts_l[3])` |
+| 0.6 | $0.6^{`r k_large`} \times 0.4^{`r n_large-k_large`}$ | `r fmt_lik(lik_pts_l[4])` |
+| 0.7 | $0.7^{`r k_large`} \times 0.3^{`r n_large-k_large`}$ | **`r fmt_lik(lik_pts_l[5])`** (Max) |
+| 0.8 | $0.8^{`r k_large`} \times 0.2^{`r n_large-k_large`}$ | `r fmt_lik(lik_pts_l[6])` |
+| 1.0 | $1^{`r k_large`} \times 0^{`r n_large-k_large`}$ | `r fmt_lik(lik_pts_l[7])` |
 
 ```{r}
 #| label: fig-likelihood-tea-large
 #| fig-cap: !expr paste("Likelihood Function (n=", n_large, ")")
 
 
-likelihood_fun <- function(theta) { choose(n_large, k_large) * theta^k_large * (1 - theta)^(n_large-k_large) }
+likelihood_fun <- function(theta) { theta^k_large * (1 - theta)^(n_large-k_large) }
 theta_vals <- seq(0, 1, length.out = 200)
 df <- data.frame(theta = theta_vals, Likelihood = likelihood_fun(theta_vals))
 
