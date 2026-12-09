@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Longhai Li">
-<meta name="dcterms.date" content="2026-12-07">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>7&nbsp; Minimum Variance Estimators – Theory of Statistical Inference</title>
 <style>
@@ -290,7 +290,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 7, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -347,12 +347,12 @@ P_\theta(g_1(T) = g_2(T)) = 1
 <p>for all <span class="math inline">\(\theta \in \Omega\)</span>. Thus, <span class="math inline">\(g_1(T)\)</span> and <span class="math inline">\(g_2(T)\)</span> are identical with probability 1, proving that the unbiased estimator which is a function of <span class="math inline">\(T\)</span> is unique.</p>
 </div>
 <div id="exm-uniform-incomplete" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7.1 (Uniform Distribution (Not Complete))</strong></span> Let <span class="math inline">\(X_1, \dots, X_n \sim \text{Unif}(\theta-1, \theta+1)\)</span>. The statistic <span class="math inline">\(T(X) = (X_{(1)}, X_{(n)})\)</span> is a Minimal Sufficient Statistic. However, it is <strong>not complete</strong>.</p>
+<p><span class="theorem-title"><strong>Example 7.1 (Uniform Distribution (Not Complete))</strong></span> Let <span class="math inline">\(Y_1, \dots, Y_n \sim \text{Unif}(\theta-1, \theta+1)\)</span>. The statistic <span class="math inline">\(T(Y) = (Y_{(1)}, Y_{(n)})\)</span> is a Minimal Sufficient Statistic. However, it is <strong>not complete</strong>.</p>
 <p><strong>Properties of Order Statistics via Transformation</strong></p>
-<p>Instead of deriving the joint distribution of the order statistics using calculus, we can simplify the problem by standardizing the variables. Let <span class="math inline">\(U_i = X_i - \theta\)</span>. The transformed variables <span class="math inline">\(U_1, \dots, U_n\)</span> are independent and identically distributed as <span class="math inline">\(\text{Unif}(-1, 1)\)</span>.</p>
+<p>Instead of deriving the joint distribution of the order statistics using calculus, we can simplify the problem by standardizing the variables. Let <span class="math inline">\(U_i = Y_i - \theta\)</span>. The transformed variables <span class="math inline">\(U_1, \dots, U_n\)</span> are independent and identically distributed as <span class="math inline">\(\text{Unif}(-1, 1)\)</span>.</p>
 <p>The order statistics preserve this additive transformation:</p>
 <p><span class="math display">\[
-X_{(k)} = U_{(k)} + \theta
+Y_{(k)} = U_{(k)} + \theta
 \]</span></p>
 <p>For a uniform distribution on <span class="math inline">\((-1, 1)\)</span>, the expected values of the minimum and maximum order statistics are standard results:</p>
 <p><span class="math display">\[
@@ -362,37 +362,37 @@ E[U_{(1)}] = -\frac{n-1}{n+1}
 <p><span class="math display">\[
 E[U_{(n)}] = \frac{n-1}{n+1}
 \]</span></p>
-<p>Consequently, the expected values for the extreme order statistics of our original sample <span class="math inline">\(X\)</span> are simply shifted by <span class="math inline">\(\theta\)</span>:</p>
+<p>Consequently, the expected values for the extreme order statistics of our original sample <span class="math inline">\(Y\)</span> are simply shifted by <span class="math inline">\(\theta\)</span>:</p>
 <p><span class="math display">\[
-E[X_{(1)}] = \theta - \frac{n-1}{n+1}
+E[Y_{(1)}] = \theta - \frac{n-1}{n+1}
 \]</span></p>
 <p>and</p>
 <p><span class="math display">\[
-E[X_{(n)}] = \theta + \frac{n-1}{n+1}
+E[Y_{(n)}] = \theta + \frac{n-1}{n+1}
 \]</span></p>
 <p>The range <span class="math inline">\(R\)</span> of the sample is invariant to the location shift <span class="math inline">\(\theta\)</span>:</p>
 <p><span class="math display">\[
-R = X_{(n)} - X_{(1)} = U_{(n)} - U_{(1)}
+R = Y_{(n)} - Y_{(1)} = U_{(n)} - U_{(1)}
 \]</span></p>
 <p>Because the distribution of the range depends only on the <span class="math inline">\(U_i\)</span> variables, it has no dependence on <span class="math inline">\(\theta\)</span>, making <span class="math inline">\(R\)</span> an ancillary statistic. Its expected value is directly obtained from the expectations above without needing to integrate the joint density:</p>
 <p><span class="math display">\[
-E[R] = E[X_{(n)}] - E[X_{(1)}] = \frac{n-1}{n+1} - \left(-\frac{n-1}{n+1}\right) = \frac{2(n-1)}{n+1}
+E[R] = E[Y_{(n)}] - E[Y_{(1)}] = \frac{n-1}{n+1} - \left(-\frac{n-1}{n+1}\right) = \frac{2(n-1)}{n+1}
 \]</span></p>
 <p><strong>Two Distinct Unbiased Estimators</strong></p>
-<p>Because the minimal sufficient statistic <span class="math inline">\(T(X) = (X_{(1)}, X_{(n)})\)</span> is not complete, we can construct multiple unbiased estimators for <span class="math inline">\(\theta\)</span> that are purely functions of <span class="math inline">\(T\)</span>:</p>
+<p>Because the minimal sufficient statistic <span class="math inline">\(T(Y) = (Y_{(1)}, Y_{(n)})\)</span> is not complete, we can construct multiple unbiased estimators for <span class="math inline">\(\theta\)</span> that are purely functions of <span class="math inline">\(T\)</span>:</p>
 <ol type="1">
-<li><p><strong>The Midrange Estimator (<span class="math inline">\(W_1\)</span>)</strong> Consider the midrange, <span class="math inline">\(W_1 = \frac{X_{(1)} + X_{(n)}}{2}\)</span>. Using the expectations derived above, we take the expected value:</p>
+<li><p><strong>The Midrange Estimator (<span class="math inline">\(W_1\)</span>)</strong> Consider the midrange, <span class="math inline">\(W_1 = \frac{Y_{(1)} + Y_{(n)}}{2}\)</span>. Using the expectations derived above, we take the expected value:</p>
 <p><span class="math display">\[
-E[W_1] = \frac{E[X_{(1)}] + E[X_{(n)}]}{2} = \frac{\left(\theta - \frac{n-1}{n+1}\right) + \left(\theta + \frac{n-1}{n+1}\right)}{2} = \theta
+E[W_1] = \frac{E[Y_{(1)}] + E[Y_{(n)}]}{2} = \frac{\left(\theta - \frac{n-1}{n+1}\right) + \left(\theta + \frac{n-1}{n+1}\right)}{2} = \theta
 \]</span></p>
 <p>Thus, <span class="math inline">\(W_1\)</span> is an unbiased estimator of <span class="math inline">\(\theta\)</span> and is strictly a function of <span class="math inline">\(T\)</span>.</p></li>
 <li><p><strong>The Adjusted Estimator (<span class="math inline">\(W_2\)</span>)</strong> To elegantly illustrate the consequence of <span class="math inline">\(T\)</span> being incomplete, we can identify a non-trivial function of the statistic that has an expected value of zero. Let <span class="math inline">\(V(T)\)</span> be a function based on the range <span class="math inline">\(R\)</span>. Since we know <span class="math inline">\(E[R] = \frac{2(n-1)}{n+1}\)</span>, the following statistic has a mean of zero for all <span class="math inline">\(\theta\)</span>:</p>
 <p><span class="math display">\[
-V(T) = R - \frac{2(n-1)}{n+1} = X_{(n)} - X_{(1)} - \frac{2(n-1)}{n+1}
+V(T) = R - \frac{2(n-1)}{n+1} = Y_{(n)} - Y_{(1)} - \frac{2(n-1)}{n+1}
 \]</span></p>
 <p>We can now form a new unbiased estimator <span class="math inline">\(W_2\)</span> by adding this zero-mean statistic <span class="math inline">\(V(T)\)</span> to our first estimator <span class="math inline">\(W_1\)</span>:</p>
 <p><span class="math display">\[
-W_2 = W_1 + V(T) = \frac{X_{(1)} + X_{(n)}}{2} + X_{(n)} - X_{(1)} - \frac{2(n-1)}{n+1}
+W_2 = W_1 + V(T) = \frac{Y_{(1)} + Y_{(n)}}{2} + Y_{(n)} - Y_{(1)} - \frac{2(n-1)}{n+1}
 \]</span></p>
 <p>Taking the expectation yields <span class="math inline">\(E[W_2] = E[W_1] + E[V(T)] = \theta + 0 = \theta\)</span>.</p></li>
 </ol>
@@ -426,7 +426,7 @@ f(y|\boldsymbol{\eta}) = h(y) \exp\left( \sum_{j=1}^k \eta_j T_j(y) - A(\boldsym
 <h3 data-number="7.1.3" class="anchored" data-anchor-id="relationship-between-completeness-and-minimality"><span class="header-section-number">7.1.3</span> Relationship Between Completeness and Minimality</h3>
 <p>While sufficiency ensures that a statistic captures all information about <span class="math inline">\(\theta\)</span>, and minimality ensures it does so without redundancy, completeness is a stronger property that guarantees the statistic is “uniquely informative” for unbiased estimation.</p>
 <div id="thm-complete-minimal" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7.1 (Completeness to Minimal Sufficiency)</strong></span> If <span class="math inline">\(T\)</span> is a <strong>complete sufficient statistic</strong> for a family of distributions <span class="math inline">\(\{f(x|\theta) : \theta \in \Theta\}\)</span>, then <span class="math inline">\(T\)</span> is also a <strong>minimal sufficient statistic</strong>.</p>
+<p><span class="theorem-title"><strong>Theorem 7.1 (Completeness to Minimal Sufficiency)</strong></span> If <span class="math inline">\(T\)</span> is a <strong>complete sufficient statistic</strong> for a family of distributions <span class="math inline">\(\{f(y|\theta) : \theta \in \Theta\}\)</span>, then <span class="math inline">\(T\)</span> is also a <strong>minimal sufficient statistic</strong>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>To prove <span class="math inline">\(T\)</span> is minimal sufficient, we must show that for any other sufficient statistic <span class="math inline">\(S\)</span>, <span class="math inline">\(T\)</span> is a function of <span class="math inline">\(S\)</span>.</p>
@@ -451,7 +451,7 @@ g(T) = 0 \implies h(T) = T \quad \text{with probability 1.}
 </div>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-proof-diagram-r" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" style="width: 70% !important; display: block; margin-left: auto; margin-right: auto;">
+<div id="fig-proof-diagram-r" class="quarto-float quarto-figure quarto-figure-center anchored" style="width: 70% !important; display: block; margin-left: auto; margin-right: auto;" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-proof-diagram-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="umvue_files/figure-html/fig-proof-diagram-r-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width: 70% !important; display: block; margin-left: auto; margin-right: auto;" width="576">
@@ -466,7 +466,7 @@ Figure&nbsp;7.1: Logical flow of the proof: Showing T is a function of any suffi
 <p>The relationship between statistics types is visualized by <a href="#fig-stats-hierarchy" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>:</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-stats-hierarchy" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" style="width: 70% !important; display: block; margin-left: auto; margin-right: auto;">
+<div id="fig-stats-hierarchy" class="quarto-float quarto-figure quarto-figure-center anchored" style="width: 70% !important; display: block; margin-left: auto; margin-right: auto;" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stats-hierarchy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="umvue_files/figure-html/fig-stats-hierarchy-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width: 70% !important; display: block; margin-left: auto; margin-right: auto;" width="480">
@@ -480,7 +480,7 @@ Figure&nbsp;7.2: Hierarchy of Statistics: Completeness implies Minimal Sufficien
 </div>
 <div id="exm-minimal-not-complete" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7.2 (Minimal Sufficient Statistic is Not Necessarily Complete)</strong></span> It is important to note that the converse is not generally true: a <strong>minimal sufficient statistic is not necessarily complete</strong>.</p>
-<p>A standard counterexample is a random sample <span class="math inline">\(X_1, \dots, X_n \sim \text{Unif}(\theta-1, \theta+1)\)</span>. For this distribution, the statistic <span class="math inline">\(T(X) = (X_{(1)}, X_{(n)})\)</span> is a minimal sufficient statistic for <span class="math inline">\(\theta\)</span>. However, it is not complete because the range <span class="math inline">\(R = X_{(n)} - X_{(1)}\)</span> is an ancillary statistic. Its distribution does not depend on <span class="math inline">\(\theta\)</span>, meaning we can construct a non-zero function of <span class="math inline">\(T\)</span> that has an expected value of zero for all <span class="math inline">\(\theta\)</span>.</p>
+<p>A standard counterexample is a random sample <span class="math inline">\(Y_1, \dots, Y_n \sim \text{Unif}(\theta-1, \theta+1)\)</span>. For this distribution, the statistic <span class="math inline">\(T(Y) = (Y_{(1)}, Y_{(n)})\)</span> is a minimal sufficient statistic for <span class="math inline">\(\theta\)</span>. However, it is not complete because the range <span class="math inline">\(R = Y_{(n)} - Y_{(1)}\)</span> is an ancillary statistic. Its distribution does not depend on <span class="math inline">\(\theta\)</span>, meaning we can construct a non-zero function of <span class="math inline">\(T\)</span> that has an expected value of zero for all <span class="math inline">\(\theta\)</span>.</p>
 </div>
 </section>
 </section>
@@ -489,10 +489,10 @@ Figure&nbsp;7.2: Hierarchy of Statistics: Completeness implies Minimal Sufficien
 <section id="definition" class="level3" data-number="7.2.1">
 <h3 data-number="7.2.1" class="anchored" data-anchor-id="definition"><span class="header-section-number">7.2.1</span> Definition</h3>
 <div id="def-umvue" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7.2 (Uniformly Minimum Variance Unbiased Estimator (UMVUE))</strong></span> A statistic <span class="math inline">\(T(x)\)</span> is a UMVUE for <span class="math inline">\(\theta\)</span> if:</p>
+<p><span class="theorem-title"><strong>Definition 7.2 (Uniformly Minimum Variance Unbiased Estimator (UMVUE))</strong></span> A statistic <span class="math inline">\(T(y)\)</span> is a UMVUE for <span class="math inline">\(\theta\)</span> if:</p>
 <ol type="1">
-<li><span class="math inline">\(E(T(x)|\theta) = \theta\)</span> for all <span class="math inline">\(\theta\)</span> (Unbiased).</li>
-<li><span class="math inline">\(\text{Var}(T(x)|\theta) \le \text{Var}(d(x)|\theta)\)</span> for all <span class="math inline">\(\theta\)</span> and for all other unbiased estimators <span class="math inline">\(d(x)\)</span>.</li>
+<li><span class="math inline">\(E(T(y)|\theta) = \theta\)</span> for all <span class="math inline">\(\theta\)</span> (Unbiased).</li>
+<li><span class="math inline">\(\text{Var}(T(y)|\theta) \le \text{Var}(d(y)|\theta)\)</span> for all <span class="math inline">\(\theta\)</span> and for all other unbiased estimators <span class="math inline">\(d(y)\)</span>.</li>
 </ol>
 </div>
 </section>
@@ -500,40 +500,40 @@ Figure&nbsp;7.2: Hierarchy of Statistics: Completeness implies Minimal Sufficien
 <h3 data-number="7.2.2" class="anchored" data-anchor-id="rao-blackwell-theorem"><span class="header-section-number">7.2.2</span> Rao-Blackwell Theorem</h3>
 <p>The Rao-Blackwell theorem provides a mechanism for improving an estimator by utilizing a sufficient statistic.</p>
 <div id="thm-rao-blackwell" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7.2 (Rao-Blackwell Theorem)</strong></span> Given that <span class="math inline">\(T\)</span> is a sufficient statistic and <span class="math inline">\(d_1(x)\)</span> is an unbiased estimator (<span class="math inline">\(E[d_1(x)] = \theta\)</span>). Define <span class="math inline">\(g(T) = E[d_1(x) | T]\)</span>. Then:</p>
+<p><span class="theorem-title"><strong>Theorem 7.2 (Rao-Blackwell Theorem)</strong></span> Given that <span class="math inline">\(T\)</span> is a sufficient statistic and <span class="math inline">\(d_1(y)\)</span> is an unbiased estimator (<span class="math inline">\(E[d_1(y)] = \theta\)</span>). Define <span class="math inline">\(g(T) = E[d_1(y) | T]\)</span>. Then:</p>
 <ol type="1">
 <li><span class="math inline">\(g(T)\)</span> is a statistic (independent of <span class="math inline">\(\theta\)</span>).</li>
 <li><span class="math inline">\(E[g(T)] = \theta\)</span> (Unbiased).</li>
-<li><span class="math inline">\(\text{Var}(g(T)) \le \text{Var}(d_1(x))\)</span>.</li>
+<li><span class="math inline">\(\text{Var}(g(T)) \le \text{Var}(d_1(y))\)</span>.</li>
 </ol>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span></p>
 <ol type="1">
-<li><strong>Statistic Property:</strong> By the definition of sufficiency, the conditional distribution of <span class="math inline">\(X\)</span> given <span class="math inline">\(T\)</span> does not depend on <span class="math inline">\(\theta\)</span>. Thus, <span class="math inline">\(g(T) = E[d_1(x)|T]\)</span> does not involve <span class="math inline">\(\theta\)</span> and is a valid statistic.</li>
+<li><strong>Statistic Property:</strong> By the definition of sufficiency, the conditional distribution of <span class="math inline">\(Y\)</span> given <span class="math inline">\(T\)</span> does not depend on <span class="math inline">\(\theta\)</span>. Thus, <span class="math inline">\(g(T) = E[d_1(y)|T]\)</span> does not involve <span class="math inline">\(\theta\)</span> and is a valid statistic.</li>
 <li><strong>Unbiasedness:</strong> By the Law of Iterated Expectations:</li>
 </ol>
 <p><span class="math display">\[
-E[g(T)] = E_T[ E_X(d_1(X)|T) ] = E_X[d_1(X)] = \theta
+E[g(T)] = E_T[ E_Y(d_1(Y)|T) ] = E_Y[d_1(Y)] = \theta
 \]</span></p>
 <ol start="3" type="1">
 <li><strong>Variance Reduction:</strong> Using the Law of Total Variance:</li>
 </ol>
 <p><span class="math display">\[
-\text{Var}(d_1(X)) = \text{Var}(E[d_1(X)|T]) + E[\text{Var}(d_1(X)|T)] = \text{Var}(g(T)) + E[\text{Var}(d_1(X)|T)]
-\]</span> Since <span class="math inline">\(\text{Var}(d_1(X)|T) \ge 0\)</span>, it follows that <span class="math inline">\(E[\text{Var}(d_1(X)|T)] \ge 0\)</span>. Therefore, <span class="math inline">\(\text{Var}(g(T)) \le \text{Var}(d_1(X))\)</span>. Equality holds only if <span class="math inline">\(d_1(X) = g(T)\)</span> almost surely.</p>
+\text{Var}(d_1(Y)) = \text{Var}(E[d_1(Y)|T]) + E[\text{Var}(d_1(Y)|T)] = \text{Var}(g(T)) + E[\text{Var}(d_1(Y)|T)]
+\]</span> Since <span class="math inline">\(\text{Var}(d_1(Y)|T) \ge 0\)</span>, it follows that <span class="math inline">\(E[\text{Var}(d_1(Y)|T)] \ge 0\)</span>. Therefore, <span class="math inline">\(\text{Var}(g(T)) \le \text{Var}(d_1(Y))\)</span>. Equality holds only if <span class="math inline">\(d_1(Y) = g(T)\)</span> almost surely.</p>
 </div>
 </section>
 <section id="lehmann-scheffé-theorem" class="level3" data-number="7.2.3">
 <h3 data-number="7.2.3" class="anchored" data-anchor-id="lehmann-scheffé-theorem"><span class="header-section-number">7.2.3</span> Lehmann-Scheffé Theorem</h3>
 <p>While Rao-Blackwell improves an estimator, Lehmann-Scheffé ensures that we have found the <em>best</em> one.</p>
 <div id="thm-lehmann-scheffe" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7.3 (Lehmann-Scheffé Theorem)</strong></span> If <span class="math inline">\(T\)</span> is a complete and sufficient statistic, and there is an unbiased estimator <span class="math inline">\(d(X)\)</span> such that <span class="math inline">\(E[d(X)] = \theta\)</span>, then <span class="math inline">\(\phi(T) = E[d(X)|T]\)</span> is the unique UMVUE for <span class="math inline">\(\theta\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 7.3 (Lehmann-Scheffé Theorem)</strong></span> If <span class="math inline">\(T\)</span> is a complete and sufficient statistic, and there is an unbiased estimator <span class="math inline">\(d(Y)\)</span> such that <span class="math inline">\(E[d(Y)] = \theta\)</span>, then <span class="math inline">\(\phi(T) = E[d(Y)|T]\)</span> is the unique UMVUE for <span class="math inline">\(\theta\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span></p>
 <ol type="1">
-<li><strong>Existence:</strong> From Rao-Blackwell, <span class="math inline">\(\phi(T)\)</span> is an unbiased estimator with variance at most that of any <span class="math inline">\(d(X)\)</span>.</li>
+<li><strong>Existence:</strong> From Rao-Blackwell, <span class="math inline">\(\phi(T)\)</span> is an unbiased estimator with variance at most that of any <span class="math inline">\(d(Y)\)</span>.</li>
 <li><strong>Uniqueness:</strong> Suppose there exists another unbiased estimator <span class="math inline">\(\psi(T)\)</span> that is also a function of the same complete sufficient statistic <span class="math inline">\(T\)</span>. Then:</li>
 </ol>
 <p><span class="math display">\[
@@ -546,7 +546,7 @@ E[\phi(T) - \psi(T) | \theta] = E[\phi(T)|\theta] - E[\psi(T)|\theta] = \theta -
 <h2 data-number="7.3" class="anchored" data-anchor-id="a-procedure-to-find-umvue"><span class="header-section-number">7.3</span> A Procedure to Find UMVUE</h2>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-umvue-logic" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" style="display: block; margin: auto;width: 90% !important;">
+<div id="fig-umvue-logic" class="quarto-float quarto-figure quarto-figure-center anchored" style="display: block; margin: auto;width: 90% !important;" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-umvue-logic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="umvue_files/figure-html/fig-umvue-logic-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="display: block; margin: auto;width: 90% !important;" width="576">
@@ -559,31 +559,31 @@ Figure&nbsp;7.3: The two paths to finding the UMVUE: (A) Rao-Blackwellization vi
 </div>
 </div>
 <div id="exm-poisson-umvue" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7.3 (Poisson UMVUE for <span class="math inline">\(\lambda^2\)</span>)</strong></span> Let <span class="math inline">\(X_1, \dots, X_n \sim \text{Poisson}(\lambda)\)</span>. <span class="math inline">\(T = \sum X_i\)</span> is complete sufficient. <span class="math inline">\(E[X_1^2 - X_1] = E[X_1^2] - E[X_1] = (\lambda^2 + \lambda) - \lambda = \lambda^2\)</span>. So <span class="math inline">\(d(X) = X_1^2 - X_1\)</span> is unbiased. The UMVUE is <span class="math inline">\(g(T) = E[X_1(X_1-1) | T]\)</span>. Using the moments of <span class="math inline">\(X_1|T \sim \text{Bin}(T, 1/n)\)</span>: <span class="math display">\[g(T) = \frac{T(T-1)}{n^2}\]</span></p>
+<p><span class="theorem-title"><strong>Example 7.3 (Poisson UMVUE for <span class="math inline">\(\lambda^2\)</span>)</strong></span> Let <span class="math inline">\(Y_1, \dots, Y_n \sim \text{Poisson}(\lambda)\)</span>. <span class="math inline">\(T = \sum Y_i\)</span> is complete sufficient. <span class="math inline">\(E[Y_1^2 - Y_1] = E[Y_1^2] - E[Y_1] = (\lambda^2 + \lambda) - \lambda = \lambda^2\)</span>. So <span class="math inline">\(d(Y) = Y_1^2 - Y_1\)</span> is unbiased. The UMVUE is <span class="math inline">\(g(T) = E[Y_1(Y_1-1) | T]\)</span>. Using the moments of <span class="math inline">\(Y_1|T \sim \text{Bin}(T, 1/n)\)</span>: <span class="math display">\[g(T) = \frac{T(T-1)}{n^2}\]</span></p>
 <p><strong>Sol A: Rao-Blackwellization (Conditioning)</strong></p>
 <ol type="1">
-<li><strong>Find a simple unbiased estimator</strong>: Consider <span class="math inline">\(W = X_1(X_1 - 1)\)</span>.</li>
+<li><strong>Find a simple unbiased estimator</strong>: Consider <span class="math inline">\(W = Y_1(Y_1 - 1)\)</span>.</li>
 </ol>
 <p><span class="math display">\[
-E[W] = E[X_1^2] - E[X_1] = (\lambda^2 + \lambda) - \lambda = \lambda^2
+E[W] = E[Y_1^2] - E[Y_1] = (\lambda^2 + \lambda) - \lambda = \lambda^2
 \]</span> Thus, <span class="math inline">\(W\)</span> is unbiased for <span class="math inline">\(\lambda^2\)</span>.</p>
 <ol start="2" type="1">
 <li><p><strong>Condition on the complete sufficient statistic</strong>:</p>
-<p>The UMVUE is <span class="math inline">\(\phi(T) = E[X_1(X_1 - 1) | T]\)</span>. Recall that the conditional distribution of <span class="math inline">\(X_1\)</span> given <span class="math inline">\(T=t\)</span> is <span class="math inline">\(\text{Binomial}(t, 1/n)\)</span>.</p></li>
+<p>The UMVUE is <span class="math inline">\(\phi(T) = E[Y_1(Y_1 - 1) | T]\)</span>. Recall that the conditional distribution of <span class="math inline">\(Y_1\)</span> given <span class="math inline">\(T=t\)</span> is <span class="math inline">\(\text{Binomial}(t, 1/n)\)</span>.</p></li>
 <li><p><strong>Compute the conditional expectation</strong>:</p>
-<p>Using the second factorial moment of a <span class="math inline">\(\text{Binomial}(t, p)\)</span> distribution, <span class="math inline">\(E[Y(Y-1)] = t(t-1)p^2\)</span>: <span class="math display">\[
-\phi(T) = E[X_1(X_1 - 1) | T] = T(T - 1) \left(\frac{1}{n}\right)^2 = \frac{T(T - 1)}{n^2}
+<p>Using the second factorial moment of a <span class="math inline">\(\text{Binomial}(t, p)\)</span> distribution, <span class="math inline">\(E[Z(Z-1)] = t(t-1)p^2\)</span>: <span class="math display">\[
+\phi(T) = E[Y_1(Y_1 - 1) | T] = T(T - 1) \left(\frac{1}{n}\right)^2 = \frac{T(T - 1)}{n^2}
 \]</span></p></li>
 </ol>
 <hr>
 <p><strong>Sol B: The Direct Method (Enforcing Unbiasedness)</strong></p>
 <ol type="1">
 <li><p><strong>Identify the distribution of <span class="math inline">\(T\)</span></strong>:</p>
-<p>Since <span class="math inline">\(X_i \sim \text{Poisson}(\lambda)\)</span>, the sum <span class="math inline">\(T = \sum X_i\)</span> follows: <span class="math display">\[
+<p>Since <span class="math inline">\(Y_i \sim \text{Poisson}(\lambda)\)</span>, the sum <span class="math inline">\(T = \sum Y_i\)</span> follows: <span class="math display">\[
 T \sim \text{Poisson}(n\lambda)
 \]</span></p></li>
 <li><p><strong>Propose a functional form for <span class="math inline">\(g(T)\)</span></strong>:</p>
-<p>For any <span class="math inline">\(Y \sim \text{Poisson}(\mu)\)</span>, <span class="math inline">\(E[Y(Y-1)] = \mu^2\)</span>. Here, <span class="math inline">\(\mu = n\lambda\)</span>, so: <span class="math display">\[
+<p>For any <span class="math inline">\(Z \sim \text{Poisson}(\mu)\)</span>, <span class="math inline">\(E[Z(Z-1)] = \mu^2\)</span>. Here, <span class="math inline">\(\mu = n\lambda\)</span>, so: <span class="math display">\[
 E[T(T-1)] = (n\lambda)^2 = n^2 \lambda^2
 \]</span></p></li>
 <li><p><strong>Adjust for unbiasedness</strong>:</p>
@@ -598,20 +598,20 @@ E\left[ \frac{T(T-1)}{n^2} \right] = \frac{1}{n^2} (n^2 \lambda^2) = \lambda^2
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="example-joint-umvue-in-the-normal-family"><span class="header-section-number">7.3.1</span> Example: Joint UMVUE in the Normal Family</h3>
 <p>The power of the Exponential Family lemma is most evident when dealing with distributions involving multiple parameters, such as the Normal distribution.</p>
 <div id="exm-normal-joint-umvue" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7.4 (Joint UMVUE for <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span>)</strong></span> Let <span class="math inline">\(X_1, \dots, X_n \sim N(\mu, \sigma^2)\)</span> where both parameters are unknown. The joint density can be written in the canonical exponential form:</p>
+<p><span class="theorem-title"><strong>Example 7.4 (Joint UMVUE for <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span>)</strong></span> Let <span class="math inline">\(Y_1, \dots, Y_n \sim N(\mu, \sigma^2)\)</span> where both parameters are unknown. The joint density can be written in the canonical exponential form:</p>
 <p><span class="math display">\[
-f(\mathbf{x}|\mu, \sigma^2) = \underbrace{(2\pi\sigma^2)^{-n/2} \exp\left(-\frac{n\mu^2}{2\sigma^2}\right)}_{C(\boldsymbol{\eta})} \exp\left( \frac{\mu}{\sigma^2}\sum x_i - \frac{1}{2\sigma^2}\sum x_i^2 \right)
+f(\mathbf{y}|\mu, \sigma^2) = \underbrace{(2\pi\sigma^2)^{-n/2} \exp\left(-\frac{n\mu^2}{2\sigma^2}\right)}_{C(\boldsymbol{\eta})} \exp\left( \frac{\mu}{\sigma^2}\sum y_i - \frac{1}{2\sigma^2}\sum y_i^2 \right)
 \]</span></p>
 <ol type="1">
 <li><p><strong>Identify Natural Statistics:</strong></p>
-<p>The natural sufficient statistics are <span class="math inline">\(T_1 = \sum X_i\)</span> and <span class="math inline">\(T_2 = \sum X_i^2\)</span>. Because the natural parameter space contains an open rectangle in <span class="math inline">\(\mathbb{R} \times \mathbb{R}^-\)</span>, the vector <span class="math inline">\((T_1, T_2)\)</span> is <strong>complete and sufficient</strong>.</p></li>
+<p>The natural sufficient statistics are <span class="math inline">\(T_1 = \sum Y_i\)</span> and <span class="math inline">\(T_2 = \sum Y_i^2\)</span>. Because the natural parameter space contains an open rectangle in <span class="math inline">\(\mathbb{R} \times \mathbb{R}^-\)</span>, the vector <span class="math inline">\((T_1, T_2)\)</span> is <strong>complete and sufficient</strong>.</p></li>
 <li><p><strong>Transformation to Common Estimators:</strong></p>
 <p>Any one-to-one mapping of a complete sufficient statistic is also complete and sufficient. We can define: <span class="math display">\[
-\overline{X} = \frac{T_1}{n} \quad \text{and} \quad S^2 = \frac{1}{n-1}\left( T_2 - \frac{T_1^2}{n} \right)
-\]</span> Since <span class="math inline">\((\overline{X}, S^2)\)</span> is a one-to-one function of <span class="math inline">\((T_1, T_2)\)</span>, it is also a <strong>complete sufficient statistic</strong>.</p></li>
+\overline{Y} = \frac{T_1}{n} \quad \text{and} \quad S^2 = \frac{1}{n-1}\left( T_2 - \frac{T_1^2}{n} \right)
+\]</span> Since <span class="math inline">\((\overline{Y}, S^2)\)</span> is a one-to-one function of <span class="math inline">\((T_1, T_2)\)</span>, it is also a <strong>complete sufficient statistic</strong>.</p></li>
 <li><p><strong>Applying Lehmann-Scheffé:</strong></p>
 <ul>
-<li>Since <span class="math inline">\(E[\overline{X}] = \mu\)</span> and <span class="math inline">\(\overline{X}\)</span> is a function of the complete sufficient statistic, <span class="math inline">\(\overline{X}\)</span> is the <strong>UMVUE for <span class="math inline">\(\mu\)</span></strong>.</li>
+<li>Since <span class="math inline">\(E[\overline{Y}] = \mu\)</span> and <span class="math inline">\(\overline{Y}\)</span> is a function of the complete sufficient statistic, <span class="math inline">\(\overline{Y}\)</span> is the <strong>UMVUE for <span class="math inline">\(\mu\)</span></strong>.</li>
 <li>Since <span class="math inline">\(E[S^2] = \sigma^2\)</span> and <span class="math inline">\(S^2\)</span> is a function of the complete sufficient statistic, <span class="math inline">\(S^2\)</span> is the <strong>UMVUE for <span class="math inline">\(\sigma^2\)</span></strong>.</li>
 </ul></li>
 </ol>
@@ -623,13 +623,13 @@ f(\mathbf{x}|\mu, \sigma^2) = \underbrace{(2\pi\sigma^2)^{-n/2} \exp\left(-\frac
 <p><span class="theorem-title"><strong>Example 7.5 (UMVUE for <span class="math inline">\(\log(\sigma^2)\)</span> in the Normal Family)</strong></span> While we saw that no UMVUE exists for <span class="math inline">\(\log(\lambda)\)</span> in the Poisson case, an unbiased estimator for the log-variance <em>does</em> exist in the Normal distribution <span class="math inline">\(N(\mu, \sigma^2)\)</span>.</p>
 <ol type="1">
 <li><p><strong>The Target:</strong> We want to estimate <span class="math inline">\(g(\sigma^2) = \log(\sigma^2)\)</span>.</p></li>
-<li><p><strong>Distributional Fact:</strong> Recall that for a sample of size <span class="math inline">\(n\)</span>, the statistic <span class="math inline">\(Y = \frac{(n-1)S^2}{\sigma^2}\)</span> follows a <span class="math inline">\(\chi^2_{n-1}\)</span> distribution (which is a <span class="math inline">\(\text{Gamma}(\alpha = \frac{n-1}{2}, \beta = 2)\)</span> distribution).</p></li>
+<li><p><strong>Distributional Fact:</strong> Recall that for a sample of size <span class="math inline">\(n\)</span>, the statistic <span class="math inline">\(V = \frac{(n-1)S^2}{\sigma^2}\)</span> follows a <span class="math inline">\(\chi^2_{n-1}\)</span> distribution (which is a <span class="math inline">\(\text{Gamma}(\alpha = \frac{n-1}{2}, \beta = 2)\)</span> distribution).</p></li>
 <li><p><strong>Log-Moments of Gamma:</strong> For a variable <span class="math inline">\(W \sim \text{Gamma}(\alpha, \beta)\)</span>, the expected value of its logarithm is:</p>
 <p><span class="math display">\[
 E[\log(W)] = \psi(\alpha) + \log(\beta)
-\]</span> where <span class="math inline">\(\psi(x) = \frac{d}{dx} \log \Gamma(x)\)</span> is the <strong>digamma function</strong>.</p></li>
+\]</span> where <span class="math inline">\(\psi(y) = \frac{d}{dy} \log \Gamma(y)\)</span> is the <strong>digamma function</strong>.</p></li>
 <li><p><strong>Deriving the Estimator:</strong></p>
-<p>Expanding the expectation of <span class="math inline">\(Y\)</span> and rearranging to isolate <span class="math inline">\(\log(\sigma^2)\)</span>: <span class="math display">\[
+<p>Expanding the expectation of <span class="math inline">\(\log V\)</span> and rearranging to isolate <span class="math inline">\(\log(\sigma^2)\)</span>: <span class="math display">\[
 E\left[ \log(S^2) + \left( \log\left(\frac{n-1}{2}\right) - \psi\left(\frac{n-1}{2}\right) \right) \right] = \log(\sigma^2)
 \]</span></p></li>
 <li><p><strong>Conclusion:</strong></p>
@@ -697,8 +697,8 @@ Table&nbsp;7.1: Positive correction factors <span class="math inline">\(C(n)\)</
 <section id="the-cramér-rao-lower-bound-as-an-optimality-check" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="the-cramér-rao-lower-bound-as-an-optimality-check"><span class="header-section-number">7.4.1</span> The Cramér-Rao Lower Bound as an Optimality Check</h3>
 <p>While the Lehmann-Scheffé theorem provides a constructive path to finding the UMVUE via conditioning on a complete sufficient statistic, the <strong>Cramér-Rao Lower Bound (CRLB)</strong> provides a theoretical variance floor to verify optimality directly.</p>
-<p>Recall that for any unbiased estimator <span class="math inline">\(T(X)\)</span> of <span class="math inline">\(\theta\)</span>, its variance is bounded below by the inverse of the Fisher Information: <span class="math display">\[
-\text{Var}(T(X)) \ge \mathcal{I}_n(\theta)^{-1}
+<p>Recall that for any unbiased estimator <span class="math inline">\(T(Y)\)</span> of <span class="math inline">\(\theta\)</span>, its variance is bounded below by the inverse of the Fisher Information: <span class="math display">\[
+\text{Var}(T(Y)) \ge \mathcal{I}_n(\theta)^{-1}
 \]</span></p>
 <p>If you identify an unbiased estimator whose variance exactly equals <span class="math inline">\(\mathcal{I}_n(\theta)^{-1}\)</span>, you have mathematically proven it is the UMVUE. It has hit the absolute floor of information extraction; no other unbiased estimator can possibly possess a smaller variance.</p>
 </section>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Longhai Li">
-<meta name="dcterms.date" content="2026-12-07">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>6&nbsp; Likelihood-based Tests – Theory of Statistical Inference</title>
 <style>
@@ -323,7 +323,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 7, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -729,16 +729,16 @@ Figure&nbsp;6.1: The geometry of restricted optimization. Blue dot is the unrest
 </div>
 <div id="exm-lrt-normal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6.1</strong></span> <strong>LRT for Normal Mean with Unknown Variance</strong></p>
-<p>Let <span class="math inline">\(X_1, \dots, X_n \overset{i.i.d.}{\sim} N(\mu, \sigma^2)\)</span> where both <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> are unknown. The parameter vector is <span class="math inline">\(\theta = (\mu, \sigma^2)\)</span>. We wish to test: <span class="math display">\[
+<p>Let <span class="math inline">\(Y_1, \dots, Y_n \overset{i.i.d.}{\sim} N(\mu, \sigma^2)\)</span> where both <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> are unknown. The parameter vector is <span class="math inline">\(\theta = (\mu, \sigma^2)\)</span>. We wish to test: <span class="math display">\[
 H_0: \mu = \mu_0 \quad \text{vs} \quad H_1: \mu \neq \mu_0
 \]</span></p>
 <ol type="1">
-<li><p><strong>Find the Maximum Likelihood Estimators:</strong> The log-likelihood function is <span class="math inline">\(\ell(\mu, \sigma^2) = -\frac{n}{2}\ln(2\pi) - \frac{n}{2}\ln(\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (x_i - \mu)^2\)</span>.</p>
+<li><p><strong>Find the Maximum Likelihood Estimators:</strong> The log-likelihood function is <span class="math inline">\(\ell(\mu, \sigma^2) = -\frac{n}{2}\ln(2\pi) - \frac{n}{2}\ln(\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \mu)^2\)</span>.</p>
 <ul>
-<li><p><strong>Unrestricted MLEs (<span class="math inline">\(\hat{\theta}\)</span>):</strong> <span class="math inline">\(\hat{\mu} = \overline{X}, \quad \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \overline{X})^2\)</span>. The maximized log-likelihood is: <span class="math display">\[
+<li><p><strong>Unrestricted MLEs (<span class="math inline">\(\hat{\theta}\)</span>):</strong> <span class="math inline">\(\hat{\mu} = \overline{Y}, \quad \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (Y_i - \overline{Y})^2\)</span>. The maximized log-likelihood is: <span class="math display">\[
 \ell(\hat{\mu}, \hat{\sigma}^2) = -\frac{n}{2}\ln(2\pi) - \frac{n}{2}\ln(\hat{\sigma}^2) - \frac{n}{2}
 \]</span></p></li>
-<li><p><strong>Restricted MLEs (<span class="math inline">\(\hat{\theta}_0\)</span>):</strong> Under <span class="math inline">\(H_0\)</span>, <span class="math inline">\(\hat{\mu}_0 = \mu_0, \quad \hat{\sigma}_0^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \mu_0)^2\)</span>. The restricted maximized log-likelihood is: <span class="math display">\[
+<li><p><strong>Restricted MLEs (<span class="math inline">\(\hat{\theta}_0\)</span>):</strong> Under <span class="math inline">\(H_0\)</span>, <span class="math inline">\(\hat{\mu}_0 = \mu_0, \quad \hat{\sigma}_0^2 = \frac{1}{n}\sum_{i=1}^n (Y_i - \mu_0)^2\)</span>. The restricted maximized log-likelihood is: <span class="math display">\[
 \ell(\hat{\mu}_0, \hat{\sigma}_0^2) = -\frac{n}{2}\ln(2\pi) - \frac{n}{2}\ln(\hat{\sigma}_0^2) - \frac{n}{2}
 \]</span></p></li>
 </ul></li>
@@ -750,12 +750,12 @@ D = 2 \left[ \ell(\hat{\mu}, \hat{\sigma}^2) - \ell(\hat{\mu}_0, \hat{\sigma}_0^
 D = 2 \left[ -\frac{n}{2}\ln(\hat{\sigma}^2) - \left( -\frac{n}{2}\ln(\hat{\sigma}_0^2) \right) \right] = n \ln \left( \frac{\hat{\sigma}_0^2}{\hat{\sigma}^2} \right)
 \]</span></p>
 <ol start="3" type="1">
-<li><strong>Relate to the t-statistic:</strong> Using the sum of squares decomposition <span class="math inline">\(\hat{\sigma}_0^2 = \hat{\sigma}^2 + (\overline{X} - \mu_0)^2\)</span>, we have:</li>
+<li><strong>Relate to the t-statistic:</strong> Using the sum of squares decomposition <span class="math inline">\(\hat{\sigma}_0^2 = \hat{\sigma}^2 + (\overline{Y} - \mu_0)^2\)</span>, we have:</li>
 </ol>
 <p><span class="math display">\[
-\frac{\hat{\sigma}_0^2}{\hat{\sigma}^2} = 1 + \frac{(\overline{X} - \mu_0)^2}{\hat{\sigma}^2}
-\]</span> Substituting the t-statistic <span class="math inline">\(T = \frac{\overline{X} - \mu_0}{S/\sqrt{n}}\)</span>, where <span class="math inline">\(S^2 = \frac{n}{n-1}\hat{\sigma}^2\)</span>, we find: <span class="math display">\[
-\frac{(\overline{X} - \mu_0)^2}{\hat{\sigma}^2} = \frac{T^2}{n-1}
+\frac{\hat{\sigma}_0^2}{\hat{\sigma}^2} = 1 + \frac{(\overline{Y} - \mu_0)^2}{\hat{\sigma}^2}
+\]</span> Substituting the t-statistic <span class="math inline">\(T = \frac{\overline{Y} - \mu_0}{S/\sqrt{n}}\)</span>, where <span class="math inline">\(S^2 = \frac{n}{n-1}\hat{\sigma}^2\)</span>, we find: <span class="math display">\[
+\frac{(\overline{Y} - \mu_0)^2}{\hat{\sigma}^2} = \frac{T^2}{n-1}
 \]</span> Thus, <span class="math inline">\(D\)</span> is a monotone increasing function of <span class="math inline">\(T^2\)</span>: <span class="math display">\[
 D = n \ln \left( 1 + \frac{T^2}{n-1} \right)
 \]</span> Rejecting <span class="math inline">\(H_0\)</span> for large <span class="math inline">\(D\)</span> is equivalent to rejecting for large <span class="math inline">\(|T|\)</span>.</p>
@@ -815,14 +815,14 @@ W = (\hat{\boldsymbol{\theta}}_0 - \boldsymbol{\theta}_0^*)^T \Sigma_{00}^{-1}(\
 </div>
 <div id="exm-wald-normal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6.2</strong></span> <strong>Wald Test for Normal Mean with Unknown Variance</strong></p>
-<p>Let <span class="math inline">\(X_1, \dots, X_n \overset{i.i.d.}{\sim} N(\mu, \sigma^2)\)</span> where both <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> are unknown. The parameter vector is <span class="math inline">\(\boldsymbol{\theta} = (\mu, \sigma^2)^T\)</span>. We wish to test: <span class="math display">\[
+<p>Let <span class="math inline">\(Y_1, \dots, Y_n \overset{i.i.d.}{\sim} N(\mu, \sigma^2)\)</span> where both <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> are unknown. The parameter vector is <span class="math inline">\(\boldsymbol{\theta} = (\mu, \sigma^2)^T\)</span>. We wish to test: <span class="math display">\[
 H_0: \mu = \mu_0 \quad \text{vs} \quad H_1: \mu \neq \mu_0
 \]</span></p>
 <ol type="1">
 <li><strong>Find the Unrestricted MLEs:</strong> Maximizing the full log-likelihood with respect to both parameters yields the unrestricted estimators:</li>
 </ol>
 <p><span class="math display">\[
-\hat{\mu} = \overline{X}, \quad \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \overline{X})^2
+\hat{\mu} = \overline{Y}, \quad \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (Y_i - \overline{Y})^2
 \]</span> Our unrestricted parameter estimate is <span class="math inline">\(\hat{\boldsymbol{\theta}} = (\hat{\mu}, \hat{\sigma}^2)^T\)</span>.</p>
 <ol start="2" type="1">
 <li><strong>Determine the Marginal Covariance at the MLE:</strong> The expected Fisher Information matrix for a Normal distribution is diagonal:</li>
@@ -838,11 +838,11 @@ H_0: \mu = \mu_0 \quad \text{vs} \quad H_1: \mu \neq \mu_0
 <p><span class="math display">\[
 W = (\hat{\mu} - \mu_0)^T \Sigma_{00}^{-1}(\hat{\boldsymbol{\theta}}) (\hat{\mu} - \mu_0)
 \]</span> Substituting our values: <span class="math display">\[
-W = (\overline{X} - \mu_0) \left( \frac{n}{\hat{\sigma}^2} \right) (\overline{X} - \mu_0) = \frac{n(\overline{X} - \mu_0)^2}{\hat{\sigma}^2}
+W = (\overline{Y} - \mu_0) \left( \frac{n}{\hat{\sigma}^2} \right) (\overline{Y} - \mu_0) = \frac{n(\overline{Y} - \mu_0)^2}{\hat{\sigma}^2}
 \]</span></p>
 <ol start="4" type="1">
 <li><p><strong>Contrast with the Score Statistic:</strong></p>
-<p>By Wald’s Theorem, this statistic follows a <span class="math inline">\(\chi^2_1\)</span> distribution asymptotically. Note the critical difference from the Score test derived previously. The Wald statistic uses the unrestricted variance estimator <span class="math inline">\(\hat{\sigma}^2\)</span>, whereas the Score statistic uses the restricted variance estimator <span class="math inline">\(\hat{\sigma}_0^2 = \frac{1}{n}\sum (X_i - \mu_0)^2\)</span>. Because <span class="math inline">\(\hat{\sigma}_0^2 \ge \hat{\sigma}^2\)</span>, it guarantees that mathematically <span class="math inline">\(W \ge S\)</span> for this model.</p></li>
+<p>By Wald’s Theorem, this statistic follows a <span class="math inline">\(\chi^2_1\)</span> distribution asymptotically. Note the critical difference from the Score test derived previously. The Wald statistic uses the unrestricted variance estimator <span class="math inline">\(\hat{\sigma}^2\)</span>, whereas the Score statistic uses the restricted variance estimator <span class="math inline">\(\hat{\sigma}_0^2 = \frac{1}{n}\sum (Y_i - \mu_0)^2\)</span>. Because <span class="math inline">\(\hat{\sigma}_0^2 \ge \hat{\sigma}^2\)</span>, it guarantees that mathematically <span class="math inline">\(W \ge S\)</span> for this model.</p></li>
 </ol>
 </div>
 </section>
@@ -895,29 +895,29 @@ S \xrightarrow{d} \chi^2_q
 </div>
 <div id="exm-score-normal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6.3</strong></span> <strong>Score Test for Normal Mean with Unknown Variance</strong></p>
-<p>Let <span class="math inline">\(X_1, \dots, X_n \overset{i.i.d.}{\sim} N(\mu, \sigma^2)\)</span> where both <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> are unknown. The parameter vector is <span class="math inline">\(\boldsymbol{\theta} = (\mu, \sigma^2)^T\)</span>. We wish to test: <span class="math display">\[
+<p>Let <span class="math inline">\(Y_1, \dots, Y_n \overset{i.i.d.}{\sim} N(\mu, \sigma^2)\)</span> where both <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^2\)</span> are unknown. The parameter vector is <span class="math inline">\(\boldsymbol{\theta} = (\mu, \sigma^2)^T\)</span>. We wish to test: <span class="math display">\[
 H_0: \mu = \mu_0 \quad \text{vs} \quad H_1: \mu \neq \mu_0
 \]</span></p>
 <ol type="1">
 <li><strong>Find the Restricted MLEs:</strong> Under <span class="math inline">\(H_0\)</span>, we fix <span class="math inline">\(\mu = \mu_0\)</span>. Maximizing the restricted log-likelihood with respect to the nuisance parameter <span class="math inline">\(\sigma^2\)</span> yields:</li>
 </ol>
 <p><span class="math display">\[
-\hat{\sigma}_0^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \mu_0)^2
+\hat{\sigma}_0^2 = \frac{1}{n}\sum_{i=1}^n (Y_i - \mu_0)^2
 \]</span> The restricted parameter vector is <span class="math inline">\(\hat{\boldsymbol{\theta}}_0 = (\mu_0, \hat{\sigma}_0^2)^T\)</span>.</p>
 <ol start="2" type="1">
 <li><strong>Evaluate the Full Score Vector:</strong> The full log-likelihood function for the normal sample is:</li>
 </ol>
 <p><span class="math display">\[
-\ell(\mu, \sigma^2) = -\frac{n}{2}\ln(2\pi) - \frac{n}{2}\ln(\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (X_i - \mu)^2
+\ell(\mu, \sigma^2) = -\frac{n}{2}\ln(2\pi) - \frac{n}{2}\ln(\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (Y_i - \mu)^2
 \]</span></p>
 <p>The total Score vector <span class="math inline">\(\mathbf{U}(\boldsymbol{\theta})\)</span> is the gradient with respect to both parameters: <span class="math display">\[
-\mathbf{U}(\mu, \sigma^2) = \begin{pmatrix} U_\mu(\mu, \sigma^2) \\ U_{\sigma^2}(\mu, \sigma^2) \end{pmatrix} = \begin{pmatrix} \frac{n(\overline{X} - \mu)}{\sigma^2} \\ -\frac{n}{2\sigma^2} + \frac{1}{2\sigma^4}\sum_{i=1}^n (X_i - \mu)^2 \end{pmatrix}
+\mathbf{U}(\mu, \sigma^2) = \begin{pmatrix} U_\mu(\mu, \sigma^2) \\ U_{\sigma^2}(\mu, \sigma^2) \end{pmatrix} = \begin{pmatrix} \frac{n(\overline{Y} - \mu)}{\sigma^2} \\ -\frac{n}{2\sigma^2} + \frac{1}{2\sigma^4}\sum_{i=1}^n (Y_i - \mu)^2 \end{pmatrix}
 \]</span></p>
 <p>Now we evaluate this full vector at the restricted MLE <span class="math inline">\(\hat{\boldsymbol{\theta}}_0 = (\mu_0, \hat{\sigma}_0^2)^T\)</span>: <span class="math display">\[
-\mathbf{U}(\hat{\boldsymbol{\theta}}_0) = \begin{pmatrix} \frac{n(\overline{X} - \mu_0)}{\hat{\sigma}_0^2} \\ -\frac{n}{2\hat{\sigma}_0^2} + \frac{1}{2\hat{\sigma}_0^4}\sum_{i=1}^n (X_i - \mu_0)^2 \end{pmatrix}
+\mathbf{U}(\hat{\boldsymbol{\theta}}_0) = \begin{pmatrix} \frac{n(\overline{Y} - \mu_0)}{\hat{\sigma}_0^2} \\ -\frac{n}{2\hat{\sigma}_0^2} + \frac{1}{2\hat{\sigma}_0^4}\sum_{i=1}^n (Y_i - \mu_0)^2 \end{pmatrix}
 \]</span></p>
-<p>Because <span class="math inline">\(\hat{\sigma}_0^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \mu_0)^2\)</span>, the second component perfectly cancels out. By definition, the score for the nuisance parameter evaluated at the restricted MLE is zero: <span class="math display">\[
-\mathbf{U}(\hat{\boldsymbol{\theta}}_0) = \begin{pmatrix} \frac{n(\overline{X} - \mu_0)}{\hat{\sigma}_0^2} \\ 0 \end{pmatrix}
+<p>Because <span class="math inline">\(\hat{\sigma}_0^2 = \frac{1}{n}\sum_{i=1}^n (Y_i - \mu_0)^2\)</span>, the second component perfectly cancels out. By definition, the score for the nuisance parameter evaluated at the restricted MLE is zero: <span class="math display">\[
+\mathbf{U}(\hat{\boldsymbol{\theta}}_0) = \begin{pmatrix} \frac{n(\overline{Y} - \mu_0)}{\hat{\sigma}_0^2} \\ 0 \end{pmatrix}
 \]</span></p>
 <ol start="3" type="1">
 <li><strong>Determine the Marginal Covariance:</strong> The expected Fisher Information matrix for a Normal distribution is diagonal because the mean and variance are orthogonal parameters:</li>
@@ -933,13 +933,13 @@ H_0: \mu = \mu_0 \quad \text{vs} \quad H_1: \mu \neq \mu_0
 <p><span class="math display">\[
 S = U_\mu(\hat{\boldsymbol{\theta}}_0)^T \Sigma_{00}(\hat{\boldsymbol{\theta}}_0) U_\mu(\hat{\boldsymbol{\theta}}_0)
 \]</span> <span class="math display">\[
-S = \left( \frac{n(\overline{X} - \mu_0)}{\hat{\sigma}_0^2} \right) \left( \frac{\hat{\sigma}_0^2}{n} \right) \left( \frac{n(\overline{X} - \mu_0)}{\hat{\sigma}_0^2} \right) = \frac{n(\overline{X} - \mu_0)^2}{\hat{\sigma}_0^2}
+S = \left( \frac{n(\overline{Y} - \mu_0)}{\hat{\sigma}_0^2} \right) \left( \frac{\hat{\sigma}_0^2}{n} \right) \left( \frac{n(\overline{Y} - \mu_0)}{\hat{\sigma}_0^2} \right) = \frac{n(\overline{Y} - \mu_0)^2}{\hat{\sigma}_0^2}
 \]</span></p>
 <ol start="5" type="1">
 <li><strong>Asymptotic Distribution:</strong> By the Score Theorem, since we are testing <span class="math inline">\(q=1\)</span> parameter restriction, the statistic follows a <span class="math inline">\(\chi^2_1\)</span> distribution:</li>
 </ol>
 <p><span class="math display">\[
-S = \frac{n(\overline{X} - \mu_0)^2}{\hat{\sigma}_0^2} \xrightarrow{d} \chi^2_1
+S = \frac{n(\overline{Y} - \mu_0)^2}{\hat{\sigma}_0^2} \xrightarrow{d} \chi^2_1
 \]</span> This is highly analogous to the squared t-statistic, but specifically uses the variance estimated under the null hypothesis constraint.</p>
 </div>
 </section>

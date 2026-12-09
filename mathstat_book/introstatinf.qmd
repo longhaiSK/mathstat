@@ -25,33 +25,33 @@ k_large <- round(n_large * 0.7)
 
 ## Population Model (Data Model)
 
-We begin with observations (units) $X_1, X_2, \dots, X_n$. These may be vectors. We regard these observations as a realization of random variables.
+We begin with observations (units) $Y_1, Y_2, \dots, Y_n$. These may be vectors. We regard these observations as a realization of random variables.
 
 ::: {#def-population-distribution}
 ### Population Distribution
-We assume that $X_1, X_2, \dots, X_n \sim f(x)$.
-The function $f(x)$ is called the **population distribution**.
+We assume that $Y_1, Y_2, \dots, Y_n \sim f(y)$.
+The function $f(y)$ is called the **population distribution**.
 :::
 
 **Assumptions and Scope **
 
-For simplicity, we often assume the data are Independent and Identically Distributed (i.i.d.). The assumption of identical distribution can be relaxed to regression settings in which the distributions of $x_i$'s are independent but dependent on covariate $x_i$. 
+For simplicity, we often assume the data are Independent and Identically Distributed (i.i.d.). The assumption of identical distribution can be relaxed to regression settings in which the distributions of $y_i$'s are independent but depend on covariate $x_i$. 
 
-In **Parametric Statistics**, we assume $f(x)$ is of a known analytic form but involves unknown parameters.  
+In **Parametric Statistics**, we assume $f(y)$ is of a known analytic form but involves unknown parameters.  
 
 ::: {#exm-normal-distribution}
 ### Parametric Model: Normal
 Consider the Normal distribution:
-$$f(x; \theta) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+$$f(y; \theta) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(y-\mu)^2}{2\sigma^2}}$$
 Here, the parameter space is $\Theta = \{ (\mu, \sigma^2) : \mu \in \mathbb{R}, \sigma \in [0, +\infty) \}$.
-The goal is to learn aspects of the unknown $\theta$ from observations $X_1, \dots, X_n$.
+The goal is to learn aspects of the unknown $\theta$ from observations $Y_1, \dots, Y_n$.
 :::
 
 ::: {#exm-bernoulli-distribution}
 ### Parametric Model: Bernoulli
-Consider a sequence of binary outcomes (e.g., Success/Failure) where each $X_i \in \{0, 1\}$. We assume $X_i \sim \text{Bernoulli}(\theta)$.
+Consider a sequence of binary outcomes (e.g., Success/Failure) where each $Y_i \in \{0, 1\}$. We assume $Y_i \sim \text{Bernoulli}(\theta)$.
 The probability mass function is:
-$$f(x; \theta) = \theta^x (1-\theta)^{1-x}$$
+$$f(y; \theta) = \theta^y (1-\theta)^{1-y}$$
 Here, the parameter space is $\Theta = [0, 1]$, where $\theta$ represents the probability of success.
 :::
 
@@ -60,10 +60,10 @@ Here, the parameter space is $\Theta = [0, 1]$, where $\theta$ represents the pr
 There is a fundamental distinction between probability and statistics regarding the parameter $\theta$. We can visualize this using a "shooting target" analogy:
 
 * **$\theta$ (The Center):** The true, unknown bullseye location.
-* **$x$ (The Shots):** The observed holes on the target board.
+* **$y$ (The Shots):** The observed holes on the target board.
 
-* **Probability (Deductive):** The center $\theta$ is **known**. We predict where the shots $x$ will land.
-* **Statistics (Inductive):** The shots $x$ are **observed** on the board. The center $\theta$ is unknown. We hypothesize different potential centers to see which one best explains the shots.
+* **Probability (Deductive):** The center $\theta$ is **known**. We predict where the shots $y$ will land.
+* **Statistics (Inductive):** The shots $y$ are **observed** on the board. The center $\theta$ is unknown. We hypothesize different potential centers to see which one best explains the shots.
 
 ```{r}
 #| label: fig-prob-vs-stat-base
@@ -148,20 +148,20 @@ To illustrate the concepts of statistical inference, we consider the famous expe
 
 A lady claims she can distinguish whether milk was poured into the cup before or after the tea. To test this claim, we prepare $n$ cups of tea.
 
-* **Random Variable:** Let $X_i=1$ if she identifies the cup correctly, and $0$ otherwise.
+* **Random Variable:** Let $Y_i=1$ if she identifies the cup correctly, and $0$ otherwise.
 * **Parameter:** Let $\theta$ be the probability that she correctly identifies a cup.
-* **The Data:** Suppose we observe that she identifies **70%** of cups correctly ($\bar{x} = 0.7$), which is a summary of the observed vector of $x_i$, for example, 
+* **The Data:** Suppose we observe that she identifies **70%** of cups correctly ($\bar{y} = 0.7$), which is a summary of the observed vector of $y_i$, for example, 
 
-$$x=(0,1,1,0, 1,1,0,1,1,1)$$
+$$y=(0,1,1,0, 1,1,0,1,1,1)$$
 
 ::: {.panel-tabset}
 ### Small Sample (n=`r n_small`)
 We observe **`r k_small` out of `r n_small`** correct ($k=`r k_small`$).
-$$\bar{x} = `r k_small/n_small`$$
+$$\bar{y} = `r k_small/n_small`$$
 
 ### Large Sample (n=`r n_large`)
 We observe **`r k_large` out of `r n_large`** correct ($k=`r k_large`$).
-$$\bar{x} = `r k_large/n_large`$$
+$$\bar{y} = `r k_large/n_large`$$
 :::
 
 ## Questions to Answer in Statistical Inference
@@ -169,7 +169,7 @@ $$\bar{x} = `r k_large/n_large`$$
 Using this example, we identify the four main types of statistical inference.
 
 ##### Point Estimation {.unnumbered}
-We want to use a single number to capture the parameter: $\hat{\theta} = \theta(X_1, \dots, X_n)$.
+We want to use a single number to capture the parameter: $\hat{\theta} = \theta(Y_1, \dots, Y_n)$.
 
 * *Tea Example:* Our best guess for her success rate is $\hat{\theta} = 0.7$.
 
@@ -181,7 +181,7 @@ We want to test a theory about the parameter: $H_0$ vs $H_1$.
 ##### Model Assessment {.unnumbered}
 We want to test a theory about the parameter: $H_0$ vs $H_1$.
 
-* *Example:* Can we use a reduced model? What level of complexity of $f(x; \theta)$ is necessary?
+* *Example:* Can we use a reduced model? What level of complexity of $f(y; \theta)$ is necessary?
 
 ##### Interval Estimation {.unnumbered}
 We want to construct an interval likely to contain the parameter: $\theta \in (L, U)$.
@@ -199,8 +199,8 @@ The bridge between probability and statistics is the Likelihood Function.
 
 ::: {#def-likelihood}
 ### Likelihood Function
-Let $f(x_1, \dots, x_n; \theta)$ be the joint probability density (or mass) function of the data given the parameter $\theta$. When we view this function as a function of $\theta$ for fixed observed data $x_1, \dots, x_n$, we call it the **likelihood function**, denoted $L(\theta)$.
-$$L(\theta) = f(x_1, \dots, x_n; \theta)$$
+Let $f(y_1, \dots, y_n; \theta)$ be the joint probability density (or mass) function of the data given the parameter $\theta$. When we view this function as a function of $\theta$ for fixed observed data $y_1, \dots, y_n$, we call it the **likelihood function**, denoted $L(\theta)$.
+$$L(\theta) = f(y_1, \dots, y_n; \theta)$$
 :::
 
 ### Example: Lady Tasting Tea {.unnumbered}
@@ -297,7 +297,7 @@ ggplot(df, aes(x = theta, y = Likelihood)) +
 
 #### Questions {.unnumbered}
 
-* Is an estimator like $\bar x$, which is called Maximum Likelihood Estimator (MLE), a good estimator in general?
+* Is an estimator like $\bar y$, which is called Maximum Likelihood Estimator (MLE), a good estimator in general?
 * What do you discover from actually observing the two likelihood unctions of different sample size $n$?
 * Is the likelihood function central to all inference problems?
 * What are the essential 'parameters' of the likelihood function?
@@ -307,12 +307,12 @@ There are two primary frameworks for "How" to perform these inferences.
 
 ## Frequentist Inference
 
-* **Concept:** $\theta$ is unknown but fixed; Data $X$ is random.
+* **Concept:** $\theta$ is unknown but fixed; Data $Y$ is random.
 * **Sampling Distribution:** We analyze how $\hat{\theta}$ behaves under hypothetical repeated sampling.
 
 ### Example: Frequentist Test of Lady Tasting Tea {.unnumbered}
 We test $H_0: \theta=0.5$ (Guessing) vs $H_1: \theta > 0.5$ (Skill).
-We analyze the behavior of $\bar{X}$ assuming $H_0$ is true. The rejection region (one-sided) is shaded red.
+We analyze the behavior of $\bar{Y}$ assuming $H_0$ is true. The rejection region (one-sided) is shaded red.
 
 ::: {.panel-tabset}
 
@@ -326,15 +326,15 @@ We calculate the P-value: Probability of observing $\ge `r k_small`$ correct out
 true_theta <- 0.5; 
 k_vals <- 0:n_small
 probs <- dbinom(k_vals, size=n_small, prob=true_theta)
-df_exact <- data.frame(x_bar = k_vals/n_small, prob = probs)
+df_exact <- data.frame(ybar = k_vals/n_small, prob = probs)
 
 # One-sided rejection region
-df_exact$color_group <- ifelse(df_exact$x_bar >= k_small/n_small, "Extreme", "Normal")
+df_exact$color_group <- ifelse(df_exact$ybar >= k_small/n_small, "Extreme", "Normal")
 p_val <- sum(df_exact$prob[df_exact$color_group == "Extreme"])
 
 # Plot
 ggplot() +
-  geom_segment(data=df_exact, aes(x=x_bar, xend=x_bar, y=0, yend=prob, color=color_group), 
+  geom_segment(data=df_exact, aes(x=ybar, xend=ybar, y=0, yend=prob, color=color_group), 
                size=5, alpha=0.8) +
   scale_color_manual(values=c("Extreme"="red", "Normal"="darkgreen"), guide="none") +
   geom_vline(xintercept = k_small/n_small, color = "blue", size = 1) +
@@ -343,7 +343,7 @@ ggplot() +
            hjust = 1, color="red", fontface="bold") +
   labs(title = TeX(paste0("Sampling Distribution ($n=", n_small, "$)")),
        subtitle = TeX(r'(Testing $H_0: \theta=0.5$ vs $H_1: \theta > 0.5$)'),
-       x = TeX(r'(Sample Mean $\bar{x}$)'), y = "Probability Mass") +
+       x = TeX(r'(Sample Mean $\bar{y}$)'), y = "Probability Mass") +
   theme_minimal()
 ```
 
@@ -358,14 +358,14 @@ With a larger sample size, the same proportion (0.7) provides **stronger evidenc
 true_theta <- 0.5; 
 k_vals <- 0:n_large
 probs <- dbinom(k_vals, size=n_large, prob=true_theta)
-df_exact <- data.frame(x_bar = k_vals/n_large, prob = probs)
+df_exact <- data.frame(ybar = k_vals/n_large, prob = probs)
 
 # One-sided rejection region
-df_exact$color_group <- ifelse(df_exact$x_bar >= k_large/n_large, "Extreme", "Normal")
+df_exact$color_group <- ifelse(df_exact$ybar >= k_large/n_large, "Extreme", "Normal")
 p_val <- sum(df_exact$prob[df_exact$color_group == "Extreme"])
 
 ggplot() +
-  geom_segment(data=df_exact, aes(x=x_bar, xend=x_bar, y=0, yend=prob, color=color_group), 
+  geom_segment(data=df_exact, aes(x=ybar, xend=ybar, y=0, yend=prob, color=color_group), 
                size=4, alpha=0.8) +
   scale_color_manual(values=c("Extreme"="red", "Normal"="darkgreen"), guide="none") +
   geom_vline(xintercept = k_large/n_large, color = "blue", size = 1) +
@@ -374,7 +374,7 @@ ggplot() +
            hjust = 1, color="red", fontface="bold") +
   labs(title = TeX(paste0("Sampling Distribution ($n=", n_large, "$)")),
        subtitle = TeX(r'(Testing $H_0: \theta=0.5$ vs $H_1: \theta > 0.5$)'),
-       x = TeX(r'(Sample Mean $\bar{x}$)'), y = "Probability Mass") +
+       x = TeX(r'(Sample Mean $\bar{y}$)'), y = "Probability Mass") +
   theme_minimal()
 ```
 :::
@@ -423,7 +423,7 @@ ggplot(df_bayes, aes(x = Theta, y = Density, color = Type, linetype = Type)) +
   scale_color_manual(values = c("blue", "gray")) +
   scale_linetype_manual(values = c("solid", "dashed")) +
   annotate("label", x = 0.1, y = 2, 
-           label = TeX(paste0("$P(\\theta > 0.5 | x) = ", round(prob_skill, 3), "$")), 
+           label = TeX(paste0("$P(\\theta > 0.5 | y) = ", round(prob_skill, 3), "$")), 
            hjust = 0, color="blue", fontface="bold") +
   labs(title = TeX(paste0("Bayesian Update ($n=", n_small, "$)")),
        x = TeX(r'($\theta$)'), y = "Density") +
@@ -454,7 +454,7 @@ ggplot(df_bayes, aes(x = Theta, y = Density, color = Type, linetype = Type)) +
   scale_color_manual(values = c("blue", "gray")) +
   scale_linetype_manual(values = c("solid", "dashed")) +
   annotate("label", x = 0.1, y = 2.5, 
-           label = TeX(paste0("$P(\\theta > 0.5 | x) = ", round(prob_skill, 3), "$")), 
+           label = TeX(paste0("$P(\\theta > 0.5 | y) = ", round(prob_skill, 3), "$")), 
            hjust = 0, color="blue", fontface="bold") +
   labs(title = TeX(paste0("Bayesian Update ($n=", n_large, "$)")),
        x = TeX(r'($\theta$)'), y = "Density") +
@@ -465,7 +465,7 @@ ggplot(df_bayes, aes(x = Theta, y = Density, color = Type, linetype = Type)) +
 ### Questions to Answer
 We will also tackle the specific technical challenges involved in Bayesian analysis.
 
-* **Posterior Derivation:** How do we derive the posterior distribution $f(\theta|x)$ for various likelihoods and priors?
+* **Posterior Derivation:** How do we derive the posterior distribution $f(\theta|y)$ for various likelihoods and priors?
 * **Comparing with Other methods:** Are Bayesain methods good or not or general inference?
 * **Computation:** When the posterior cannot be derived analytically, how do we use computational techniques like Markov Chain Monte Carlo (MCMC) to sample from it?
 * **Summarization:** How do we construct Credible Intervals (e.g., Highest Posterior Density regions) from posterior samples?

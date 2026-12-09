@@ -10,16 +10,16 @@ A hierarchical model decomposes a complex joint distribution into a series of co
 
 $$
 \begin{aligned}
-\text{Level 1 (Data Likelihood):} & \quad X_i | \mu_i, \sigma^2 \sim f(x_i | \mu_i, \sigma^2) \\
+\text{Level 1 (Data Likelihood):} & \quad Y_i | \mu_i, \sigma^2 \sim f(y_i | \mu_i, \sigma^2) \\
 \text{Level 2 (Parameters):} & \quad \mu_i | \theta, \tau^2 \sim \pi(\mu_i | \theta, \tau^2) \\
 \text{Level 3 (Hyperparameters):} & \quad \theta, \tau^2 \sim \pi(\theta, \tau^2)
 \end{aligned}
 $$
 
-The goal is to compute the joint posterior distribution of all unobserved parameters given the data $X = \{X_1, \dots, X_n\}$:
+The goal is to compute the joint posterior distribution of all unobserved parameters given the data $Y = \{Y_1, \dots, Y_n\}$:
 
 $$
-p(\boldsymbol{\mu}, \theta, \tau^2 | X) \propto \left[ \prod_{i=1}^n f(x_i | \mu_i, \sigma^2) \pi(\mu_i | \theta, \tau^2) \right] \pi(\theta, \tau^2)
+p(\boldsymbol{\mu}, \theta, \tau^2 | Y) \propto \left[ \prod_{i=1}^n f(y_i | \mu_i, \sigma^2) \pi(\mu_i | \theta, \tau^2) \right] \pi(\theta, \tau^2)
 $$
 
 
@@ -51,10 +51,10 @@ The following tree diagram illustrates the conditional dependencies. Note that t
 \node (dots) [right=of mu2] {$\dots$};
 \node[latent] (mun) [right=of dots] {$\mu_n$};
 
-% Bottom Level: Data (X)
-\node[obs] (x1) [below=of mu1] {$X_1$};
-\node[obs] (x2) [below=of mu2] {$X_2$};
-\node[obs] (xn) [below=of mun] {$X_n$};
+% Bottom Level: Data (Y)
+\node[obs] (x1) [below=of mu1] {$Y_1$};
+\node[obs] (x2) [below=of mu2] {$Y_2$};
+\node[obs] (xn) [below=of mun] {$Y_n$};
 
 % Edges
 \draw[-latex, thick] (theta) -- (mu1);
@@ -71,7 +71,7 @@ The following tree diagram illustrates the conditional dependencies. Note that t
 
 ### MCMC Estimation
 
-In hierarchical models, the joint posterior distribution $p(\boldsymbol{\mu}, \theta | X)$ often lacks a closed-form analytical solution due to the integration required for the normalizing constant. We use **Markov Chain Monte Carlo (MCMC)** to draw sequence of samples $\{\boldsymbol{\mu}^{(t)}, \theta^{(t)}\}$ that converge to the target posterior distribution.
+In hierarchical models, the joint posterior distribution $p(\boldsymbol{\mu}, \theta | Y)$ often lacks a closed-form analytical solution due to the integration required for the normalizing constant. We use **Markov Chain Monte Carlo (MCMC)** to draw sequence of samples $\{\boldsymbol{\mu}^{(t)}, \theta^{(t)}\}$ that converge to the target posterior distribution.
 
 #### Gibbs Sampling Algorithm
 ::: {#alg-gibbs-sampling}
@@ -96,9 +96,9 @@ $$
 
 To apply the general Gibbs sampling framework $\theta_1, \theta_2, \dots, \theta_k$ to our specific hierarchical model, we identify the variables as follows:
 
-* **Data Observations ($X_i$):** These are the known, measured values at the lowest level of the hierarchy (e.g., test scores of students in school $i$). In the Gibbs sampler, these remain fixed and condition the updates of the parameters.
+* **Data Observations ($Y_i$):** These are the known, measured values at the lowest level of the hierarchy (e.g., test scores of students in school $i$). In the Gibbs sampler, these remain fixed and condition the updates of the parameters.
 
-* **Group-Level Parameters ($\theta_1 = \mu_i$):** These represent the latent means for each specific group or cluster. In the update step, $\mu_i$ acts as the first block of variables. It is updated by "compromising" between the local data $X_i$ and the global characteristic $\theta$.
+* **Group-Level Parameters ($\theta_1 = \mu_i$):** These represent the latent means for each specific group or cluster. In the update step, $\mu_i$ acts as the first block of variables. It is updated by "compromising" between the local data $Y_i$ and the global characteristic $\theta$.
 
 * **Global Hyperparameter ($\theta_2 = \theta$):** This represents the common mean across all groups. It acts as the second block in the sampler. Its update depends on the current state of all $\mu_i$ values, effectively "pooling" information from all groups to estimate the overall population center.
 
@@ -106,9 +106,9 @@ To apply the general Gibbs sampling framework $\theta_1, \theta_2, \dots, \theta
 
 In the hierarchical tree structure provided earlier, let our parameter vector be $(\mu_i, \theta)$. The "orthogonality" of the updates becomes clear when we derive the full conditionals for a Gaussian case:
 
-* **Case $\theta_1 = \mu_i$:** Sample $\mu_i^{(t+1)}$ from $p(\mu_i | X_i, \theta^{(t)})$. This is a normal distribution with:
+* **Case $\theta_1 = \mu_i$:** Sample $\mu_i^{(t+1)}$ from $p(\mu_i | Y_i, \theta^{(t)})$. This is a normal distribution with:
 $$
-\mu_i^{(t+1)} \sim N\left( \frac{\tau^2 X_i + \sigma^2 \theta^{(t)}}{\sigma^2 + \tau^2}, \frac{\sigma^2 \tau^2}{\sigma^2 + \tau^2} \right)
+\mu_i^{(t+1)} \sim N\left( \frac{\tau^2 Y_i + \sigma^2 \theta^{(t)}}{\sigma^2 + \tau^2}, \frac{\sigma^2 \tau^2}{\sigma^2 + \tau^2} \right)
 $$
 
 * **Case $\theta_2 = \theta$:** Sample $\theta^{(t+1)}$ from $p(\theta | \boldsymbol{\mu}^{(t+1)})$. Assuming a flat prior $\pi(\theta) \propto 1$:
@@ -129,7 +129,7 @@ When the full conditional distributions are not easy to sample from, we use the 
 * **Propose:** Draw a candidate state $\theta^*$ from a proposal distribution $q(\theta^* | \theta^{(t)})$.
 * **Accept/Reject:** Calculate the acceptance probability:
 $$
-\alpha = \min \left( 1, \frac{p(\theta^* | X) q(\theta^{(t)} | \theta^*)}{p(\theta^{(t)} | X) q(\theta^* | \theta^{(t)})} \right)
+\alpha = \min \left( 1, \frac{p(\theta^* | Y) q(\theta^{(t)} | \theta^*)}{p(\theta^{(t)} | Y) q(\theta^* | \theta^{(t)})} \right)
 $$
 * Set $\theta^{(t+1)} = \theta^*$ with probability $\alpha$; otherwise, set $\theta^{(t+1)} = \theta^{(t)}$.
 
@@ -185,23 +185,23 @@ For a set of $i = 1, \dots, 17$ players (including McGwire and Sosa), we observe
 
 ### Transforming Data
 
-We utilize the pre-season home runs ($y_i$) and at-bats ($n_i$) for 17 players. The data is transformed using a variance-stabilizing transformation to approximate a normal distribution with known variance $\sigma^2 = 1$.
+We utilize the pre-season home runs ($h_i$) and at-bats ($n_i$) for 17 players. The data is transformed using a variance-stabilizing transformation to approximate a normal distribution with known variance $\sigma^2 = 1$.
 
 $$
-x_i = \sqrt{n_i} \arcsin\left( 2 \frac{y_i}{n_i} - 1 \right)
+y_i = \sqrt{n_i} \arcsin\left( 2 \frac{h_i}{n_i} - 1 \right)
 $$
 
 The goal is to estimate the latent parameter $\mu_i$ for each player and compare it to the "true" regular season performance.
 
 ### True Season Parameter ($\mu_i$ or $p_i^{season}$)
 
-To validate our estimates, we define the "true" parameter value $\mu_i$ using the player's performance over the full competitive season. Let $Y_i$ be the total home runs and $N_i$ be the total at-bats in the regular season. The true transformed rate is calculated as:
+To validate our estimates, we define the "true" parameter value $\mu_i$ using the player's performance over the full competitive season. Let $H_i$ be the total home runs and $N_i$ be the total at-bats in the regular season. The true transformed rate is calculated as:
 
 $$
-\mu_i^{\text{season}} = \sqrt{n_i} \arcsin\left( 2 \frac{Y_i}{N_i} - 1 \right)
+\mu_i^{\text{season}} = \sqrt{n_i} \arcsin\left( 2 \frac{H_i}{N_i} - 1 \right)
 $$
 
-Note that while we use the season-long probability ($Y_i/N_i$), we scale it by the pre-season sample size ($\sqrt{n_i}$). This ensures that $\mu_i^{\text{season}}$ is on the same scale as our observations $x_i$, allowing for direct comparison of the estimation error.
+Note that while we use the season-long probability ($H_i/N_i$), we scale it by the pre-season sample size ($\sqrt{n_i}$). This ensures that $\mu_i^{\text{season}}$ is on the same scale as our observations $y_i$, allowing for direct comparison of the estimation error.
 
 ```{r}
 #| label: setup-data
@@ -216,25 +216,25 @@ library(tidyr)
 
 # 1. Input Raw Data
 ni <- c(58, 59, 74, 84, 69, 63, 60, 54, 53, 60, 66, 66, 72, 64, 42, 38, 58)
-yi <- c(7, 9, 4, 7, 3, 6, 2, 10, 2, 2, 4, 3, 2, 5, 3, 2, 6)
+hi <- c(7, 9, 4, 7, 3, 6, 2, 10, 2, 2, 4, 3, 2, 5, 3, 2, 6)
 Ni <- c(509, 643, 633, 645, 606, 555, 619, 609, 552, 540, 561, 440, 585, 531, 454, 504, 244)
-Yi <- c(70, 66, 56, 46, 45, 44, 43, 40, 37, 34, 32, 30, 29, 28, 23, 21, 15)
+Hi <- c(70, 66, 56, 46, 45, 44, 43, 40, 37, 34, 32, 30, 29, 28, 23, 21, 15)
 
 # 2. Calculate Derived Values
-p_pre   <- yi / ni                        # Pre-season Probability
-x       <- sqrt(ni) * asin(2 * p_pre - 1) # Transformed Pre-season (x_i)
+p_pre   <- hi / ni                        # Pre-season Probability
+y       <- sqrt(ni) * asin(2 * p_pre - 1) # Transformed Pre-season (y_i)
 
-p_season <- Yi / Ni                       # Season Probability
+p_season <- Hi / Ni                       # Season Probability
 true_mu  <- sqrt(ni) * asin(2 * p_season - 1) # Transformed Season (mu_i)
 
 # 3. Create Main Data Frame
 baseball_data <- data.frame(
   Player = 1:17,
-  Pre_HR = yi,
+  Pre_HR = hi,
   Pre_AtBats = ni,
   p_pre = round(p_pre, 3),
-  x = x,
-  Season_HR = Yi,
+  y = y,
+  Season_HR = Hi,
   Season_AtBats = Ni,
   p_season = p_season,
   true_mu = true_mu
@@ -242,8 +242,8 @@ baseball_data <- data.frame(
 
 # 4. Display the Data
 knitr::kable(baseball_data, 
-             col.names = c("Player", "$y_i$", "$n_i$", "$p_i^{\\text{pre}}$", "$x_i$", 
-                           "$Y_i$", "$N_i$", "$p_i^{\\text{seas}}$", "$\\mu_i$"),
+             col.names = c("Player", "$h_i$", "$n_i$", "$p_i^{\\text{pre}}$", "$y_i$", 
+                           "$H_i$", "$N_i$", "$p_i^{\\text{seas}}$", "$\\mu_i$"),
              align = "c",
              digits = 3,
              caption = "1998 MLB Statistics: Raw Counts, Probabilities, and Transformed Data")
@@ -257,14 +257,14 @@ In this analysis, we model the home run strike rates of 17 Major League Baseball
 
 The Maximum Likelihood Estimator (MLE) assumes each player's performance is independent. It relies solely on the observed pre-season data.
 
-$$ \hat{\mu}_i^{MLE} = X_i $$
+$$ \hat{\mu}_i^{MLE} = Y_i $$
 
 ```{r}
 #| label: method-mle
 #| echo: true
 
 # Simple Estimate Is Just the Data Itself
-mu_mle <- baseball_data$x
+mu_mle <- baseball_data$y
 
 # MSE Calculation (transformed Scale)
 mse_mle <- mean((mu_mle - baseball_data$true_mu)^2)
@@ -272,9 +272,9 @@ mse_mle <- mean((mu_mle - baseball_data$true_mu)^2)
 
 #### Method 2: Empirical Bayes (james-stein)
 
-The James-Stein estimator introduces a global mean $\bar{X}$ and shrinks individual estimates toward it. This assumes the players come from a common population distribution.
+The James-Stein estimator introduces a global mean $\bar{Y}$ and shrinks individual estimates toward it. This assumes the players come from a common population distribution.
 
-$$ \hat{\mu}_i^{JS} = \bar{X} + \left( 1 - \frac{k-3}{\sum (X_i - \bar{X})^2} \right) (X_i - \bar{X}) $$
+$$ \hat{\mu}_i^{JS} = \bar{Y} + \left( 1 - \frac{k-3}{\sum (Y_i - \bar{Y})^2} \right) (Y_i - \bar{Y}) $$
 
 where $k=17$ is the number of players.
 
@@ -282,11 +282,11 @@ where $k=17$ is the number of players.
 #| label: method-js
 #| echo: true
 
-theta_hat <- mean(baseball_data$x)
-S <- sum((baseball_data$x - theta_hat)^2)
+theta_hat <- mean(baseball_data$y)
+S <- sum((baseball_data$y - theta_hat)^2)
 shrinkage_factor <- 1 - (14 / S)
 
-mu_js <- theta_hat + shrinkage_factor * (baseball_data$x - theta_hat)
+mu_js <- theta_hat + shrinkage_factor * (baseball_data$y - theta_hat)
 
 # MSE Calculation (transformed Scale)
 mse_js <- mean((mu_js - baseball_data$true_mu)^2)
@@ -298,7 +298,7 @@ We use a hierarchical Bayesian model where parameters are treated as random vari
 
 $$
 \begin{aligned}
-X_i &\sim N(\mu_i, 1) \\
+Y_i &\sim N(\mu_i, 1) \\
 \mu_i &\sim N(\theta, \tau^2) \\
 \theta &\sim N(0, 10) \\
 \tau &\sim \text{Cauchy}(0, 2)
@@ -312,10 +312,10 @@ $$
 #| message: false
 #| warning: false
 
-baseball_data$sei <- rep(1, length(baseball_data$x))
-# Fit Random Intercept Model: X | Se(1) ~ 1 + (1|player)
+baseball_data$sei <- rep(1, length(baseball_data$y))
+# Fit Random Intercept Model: Y | Se(1) ~ 1 + (1|player)
 fit_brms <- brm(
-  formula = x | se(sei, sigma = TRUE) ~ 1 + (1 | Player),
+  formula = y | se(sei, sigma = TRUE) ~ 1 + (1 | Player),
   data = baseball_data,
   prior = c(
     prior(normal(0, 10), class = "Intercept"),
@@ -337,7 +337,7 @@ mse_brms <- mean((mu_brms - baseball_data$true_mu)^2)
 
 **Full Comparison of Estimates (Transformed Scale)**
 
-The following table presents the transformed data ($x_i$) and the true season parameter ($\mu_i$) alongside the estimates from the three methods. The rows are sorted by $x_i$ to visualize how the shrinkage methods (James-Stein and Bayesian) pull the estimates away from the extremes and toward the population mean compared to the raw MLE.
+The following table presents the transformed data ($y_i$) and the true season parameter ($\mu_i$) alongside the estimates from the three methods. The rows are sorted by $y_i$ to visualize how the shrinkage methods (James-Stein and Bayesian) pull the estimates away from the extremes and toward the population mean compared to the raw MLE.
 
 ```{r}
 #| label: tbl-estimates-sorted
@@ -347,28 +347,28 @@ The following table presents the transformed data ($x_i$) and the true season pa
 df_estimates <- data.frame(
   Player = 1:17,
   ni = baseball_data$Pre_AtBats,       
-  x_i = baseball_data$x,               # MLE Estimate (Raw Data)
+  y_i = baseball_data$y,               # MLE Estimate (Raw Data)
   mu_js = mu_js,                       # James-Stein Estimate
   mu_bayes = mu_brms,                  # Fully Bayesian Estimate
   mu_true = baseball_data$true_mu      # True Season Parameter
 )
 
 # 2. Sort by X_i (ascending)
-df_sorted <- df_estimates[order(df_estimates$x_i), ]
+df_sorted <- df_estimates[order(df_estimates$y_i), ]
 
 # 3. Display the Table
 df_display_mu <- df_sorted
 df_display_mu[, 3:6] <- round(df_display_mu[, 3:6], 3)
 
-knitr::kable(df_display_mu[, c("Player", "x_i", "mu_js", "mu_bayes", "mu_true")],
+knitr::kable(df_display_mu[, c("Player", "y_i", "mu_js", "mu_bayes", "mu_true")],
              row.names = FALSE,
-             col.names = c("Player", "$x_i$ (MLE)", "$\\hat{\\mu}_{JS}$", 
+             col.names = c("Player", "$y_i$ (MLE)", "$\\hat{\\mu}_{JS}$", 
                            "$\\hat{\\mu}_{Bayes}$", "$\\mu_{true}$"),
              align = "c",
-             caption = "Comparison of Estimates (Sorted by Pre-season $x_i$)")
+             caption = "Comparison of Estimates (Sorted by Pre-season $y_i$)")
 ```
 
-**Plots of Squared Errors (Sorted by $x_i$)**
+**Plots of Squared Errors (Sorted by $y_i$)**
 
 This plot displays the Squared Error for each player. The x-axis represents the players sorted from lowest pre-season performance to highest.
 
@@ -379,7 +379,7 @@ This plot displays the Squared Error for each player. The x-axis represents the 
 #| fig-height: 5
 
 # Calculate Squared Errors Using the SORTED Dataframe
-err_mle  <- (df_sorted$x_i - df_sorted$mu_true)^2
+err_mle  <- (df_sorted$y_i - df_sorted$mu_true)^2
 err_js   <- (df_sorted$mu_js - df_sorted$mu_true)^2
 err_brms <- (df_sorted$mu_bayes - df_sorted$mu_true)^2
 
@@ -583,7 +583,7 @@ inv_trans <- function(mu, n) { 0.5 * (sin(mu / sqrt(n)) + 1) }
 
 # Convert Transformed Estimates Back to Probability Scale
 # (Assuming mu_js and mu_brms were defined in previous logic)
-p_mle    <- inv_trans(baseball_data$x, baseball_data$Pre_AtBats)
+p_mle    <- inv_trans(baseball_data$y, baseball_data$Pre_AtBats)
 p_js     <- inv_trans(mu_js, baseball_data$Pre_AtBats)
 p_normal <- inv_trans(mu_brms, baseball_data$Pre_AtBats) 
 

@@ -14,27 +14,27 @@ format:
 
 ### Likelihood and Log-Likelihood
 
-Let $f(\mathbf{x}|\boldsymbol{\theta})$ be the joint probability density function (or mass function) of the data $\mathbf{X} = (X_1, \dots, X_n)$. 
+Let $f(\mathbf{y}|\boldsymbol{\theta})$ be the joint probability density function (or mass function) of the data $\mathbf{Y} = (Y_1, \dots, Y_n)$. 
 
 1. **Joint Likelihood Function:**
 
-   When viewed as a function of the parameter $\boldsymbol{\theta}$ given fixed data $\mathbf{x}$, it is called the likelihood function:
+   When viewed as a function of the parameter $\boldsymbol{\theta}$ given fixed data $\mathbf{y}$, it is called the likelihood function:
    $$
-   L(\boldsymbol{\theta}; \mathbf{x}) = f(\mathbf{x}|\boldsymbol{\theta})
+   L(\boldsymbol{\theta}; \mathbf{y}) = f(\mathbf{y}|\boldsymbol{\theta})
    $$
 
 2. **Joint Log-Likelihood:**
 
    It is usually easier to maximize the natural logarithm of the likelihood:
    $$
-   \ell(\boldsymbol{\theta}; \mathbf{x}) = \log L(\boldsymbol{\theta}; \mathbf{x})
+   \ell(\boldsymbol{\theta}; \mathbf{y}) = \log L(\boldsymbol{\theta}; \mathbf{y})
    $$
 
 3. **Independent Observations:**
 
-   If the observations $X_1, \dots, X_n$ are independent, the joint likelihood factors into a product of individual densities. Let $\ell(\boldsymbol{\theta}; x_i) = \log f(x_i|\boldsymbol{\theta})$ denote the log-likelihood for a **single observation**. The total log-likelihood is strictly the sum of the individual log-likelihoods:
+   If the observations $Y_1, \dots, Y_n$ are independent, the joint likelihood factors into a product of individual densities. Let $\ell(\boldsymbol{\theta}; y_i) = \log f(y_i|\boldsymbol{\theta})$ denote the log-likelihood for a **single observation**. The total log-likelihood is strictly the sum of the individual log-likelihoods:
    $$
-   \ell(\boldsymbol{\theta}; \mathbf{x}) = \sum_{i=1}^n \ell(\boldsymbol{\theta}; x_i)
+   \ell(\boldsymbol{\theta}; \mathbf{y}) = \sum_{i=1}^n \ell(\boldsymbol{\theta}; y_i)
    $$
 
 :::
@@ -46,7 +46,7 @@ Let $f(\mathbf{x}|\boldsymbol{\theta})$ be the joint probability density functio
 **Maximum Likelihood Estimator (MLE):**
 The MLE $\hat{\boldsymbol{\theta}}_{\text{MLE}}$ is the value in the parameter space $\Theta$ that maximizes the likelihood (and equivalently, the log-likelihood) function:
 $$
-\hat{\boldsymbol{\theta}}_{\text{MLE}}(\mathbf{x}) = \operatorname*{argmax}_{\boldsymbol{\theta} \in \Theta} \ell(\boldsymbol{\theta}; \mathbf{x})
+\hat{\boldsymbol{\theta}}_{\text{MLE}}(\mathbf{y}) = \operatorname*{argmax}_{\boldsymbol{\theta} \in \Theta} \ell(\boldsymbol{\theta}; \mathbf{y})
 $$
 
 :::
@@ -55,26 +55,26 @@ $$
 
 ### Score Function
 
-The score function is defined as the gradient of the log-likelihood with respect to the parameter vector $\boldsymbol{\theta}$. Finding the MLE often involves solving the score equation $\mathbf{U}(\boldsymbol{\theta}; \mathbf{x}) = \mathbf{0}$.
+The score function is defined as the gradient of the log-likelihood with respect to the parameter vector $\boldsymbol{\theta}$. Finding the MLE often involves solving the score equation $\mathbf{U}(\boldsymbol{\theta}; \mathbf{y}) = \mathbf{0}$.
 
 1. **Total Score Function ($\mathbf{U}$):**
 
    $$
-   \mathbf{U}(\boldsymbol{\theta}; \mathbf{x}) = \nabla_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; \mathbf{x})
+   \mathbf{U}(\boldsymbol{\theta}; \mathbf{y}) = \nabla_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; \mathbf{y})
    $$
 
 2. **Single Observation Score ($\mathbf{u}_i$):**
 
-   For a single independent observation $x_i$, its score is:
+   For a single independent observation $y_i$, its score is:
    $$
-   \mathbf{u}(\boldsymbol{\theta}; x_i) = \nabla_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; x_i)
+   \mathbf{u}(\boldsymbol{\theta}; y_i) = \nabla_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; y_i)
    $$
 
 3. **Sum for Independent Data:**
 
    By the linearity of the derivative operator, the total score function for independent observations is the sum of the individual score functions:
    $$
-   \mathbf{U}(\boldsymbol{\theta}; \mathbf{x}) = \sum_{i=1}^n \mathbf{u}(\boldsymbol{\theta}; x_i)
+   \mathbf{U}(\boldsymbol{\theta}; \mathbf{y}) = \sum_{i=1}^n \mathbf{u}(\boldsymbol{\theta}; y_i)
    $$
 
 :::
@@ -89,19 +89,19 @@ The Fisher Information measures the curvature of the log-likelihood surface and,
 
    This is the negative Hessian matrix of the log-likelihood, evaluated at the observed data.
 
-   * **Total:** $\mathbf{J}_n(\boldsymbol{\theta}; \mathbf{x}) = - \nabla^2_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; \mathbf{x})$
-   * **Single Observation:** $\mathbf{J}_1(\boldsymbol{\theta}; x_i) = - \nabla^2_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; x_i)$
+   * **Total:** $\mathbf{J}_n(\boldsymbol{\theta}; \mathbf{y}) = - \nabla^2_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; \mathbf{y})$
+   * **Single Observation:** $\mathbf{J}_1(\boldsymbol{\theta}; y_i) = - \nabla^2_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; y_i)$
    * **Sum for Independent Data:**
      $$
-     \mathbf{J}_n(\boldsymbol{\theta}; \mathbf{x}) = \sum_{i=1}^n \mathbf{J}_1(\boldsymbol{\theta}; x_i)
+     \mathbf{J}_n(\boldsymbol{\theta}; \mathbf{y}) = \sum_{i=1}^n \mathbf{J}_1(\boldsymbol{\theta}; y_i)
      $$
 
 2. **Expected Fisher Information ($\mathcal{I}$):**
 
    This is the covariance matrix of the score vector, which simplifies to the expected value of the observed Fisher information. It is a deterministic $p \times p$ matrix.
 
-   * **Total:** $\mathcal{I}_n(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \mathbf{J}_n(\boldsymbol{\theta}; \mathbf{X}) \right]$
-   * **Single Observation:** $\mathcal{I}_1(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \mathbf{J}_1(\boldsymbol{\theta}; X_i) \right]$
+   * **Total:** $\mathcal{I}_n(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \mathbf{J}_n(\boldsymbol{\theta}; \mathbf{Y}) \right]$
+   * **Single Observation:** $\mathcal{I}_1(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \mathbf{J}_1(\boldsymbol{\theta}; Y_i) \right]$
    * **Sum for Independent Data:**
      $$
      \mathcal{I}_n(\boldsymbol{\theta}) = \sum_{i=1}^n \mathcal{I}_1(\boldsymbol{\theta})
@@ -116,24 +116,24 @@ The Fisher Information measures the curvature of the log-likelihood surface and,
 
 #### Example: Normal Distribution (Exact Asymptotics)
 
-Let $X_1, \dots, X_n \overset{iid}{\sim} N(\theta, \sigma^2)$ with $\sigma^2$ known. We explicitly derive the key quantities and map them to the four general asymptotic results under $H_0: \theta = \theta_0$.
+Let $Y_1, \dots, Y_n \overset{iid}{\sim} N(\theta, \sigma^2)$ with $\sigma^2$ known. We explicitly derive the key quantities and map them to the four general asymptotic results under $H_0: \theta = \theta_0$.
 
 1. Derivation of Key Quantities
 
     * **Log-Likelihood:**
-        Using the identity $\sum (x_i - \theta)^2 = \sum (x_i - \overline{x})^2 + n(\overline{x} - \theta)^2$, the log-likelihood is a perfect quadratic centered at $\overline{x}$:
+        Using the identity $\sum (y_i - \theta)^2 = \sum (y_i - \overline{y})^2 + n(\overline{y} - \theta)^2$, the log-likelihood is a perfect quadratic centered at $\overline{y}$:
         $$
-        \ell(\theta) = \underbrace{-\frac{n}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (x_i - \overline{x})^2}_{C} - \frac{n}{2\sigma^2}(\theta - \overline{x})^2
+        \ell(\theta) = \underbrace{-\frac{n}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \overline{y})^2}_{C} - \frac{n}{2\sigma^2}(\theta - \overline{y})^2
         $$
 
     * **Score Function ($U_n$):**
         Differentiating with respect to $\theta$:
         $$
-        U_n(\theta) = \ell'(\theta) = \frac{n}{\sigma^2}(\overline{X}_n - \theta)
+        U_n(\theta) = \ell'(\theta) = \frac{n}{\sigma^2}(\overline{Y}_n - \theta)
         $$
 
     * **Maximum Likelihood Estimator ($\hat{\theta}_n$):**
-        Setting $U_n(\hat{\theta}) = 0 \implies \hat{\theta}_n = \overline{X}_n$.
+        Setting $U_n(\hat{\theta}) = 0 \implies \hat{\theta}_n = \overline{Y}_n$.
 
     * **Fisher Information ($\mathcal{I}_n$):**
         Taking the negative second derivative:
@@ -147,7 +147,7 @@ Let $X_1, \dots, X_n \overset{iid}{\sim} N(\theta, \sigma^2)$ with $\sigma^2$ kn
     We now illustrate the four main theorems using these derived forms under $H_0: \theta = \theta_0$:
 
     1. **Consistency:**
-        The MLE $\hat{\theta}_n = \overline{X}_n \xrightarrow{p} \theta_0$ by the Weak Law of Large Numbers.
+        The MLE $\hat{\theta}_n = \overline{Y}_n \xrightarrow{p} \theta_0$ by the Weak Law of Large Numbers.
 
     2. **Asymptotic Normality of the Score:**
         Evaluated at the null, the score follows a Normal distribution exactly:
@@ -162,19 +162,19 @@ Let $X_1, \dots, X_n \overset{iid}{\sim} N(\theta, \sigma^2)$ with $\sigma^2$ kn
         $$
 
     4. **Wilks' Theorem (Deviance):**
-        The Deviance is defined as $D = 2[\ell(\hat{\theta}) - \ell(\theta_0)]$.Using the quadratic form of the log-likelihood derived above, we can directly compute the values at the MLE ($\hat{\theta} = \overline{x}$) and the null ($\theta_0$):
+        The Deviance is defined as $D = 2[\ell(\hat{\theta}) - \ell(\theta_0)]$.Using the quadratic form of the log-likelihood derived above, we can directly compute the values at the MLE ($\hat{\theta} = \overline{y}$) and the null ($\theta_0$):
 
-        * $\ell(\hat{\theta}) = C - \frac{n}{2\sigma^2}(\overline{x} - \overline{x})^2 = C$
-        * $\ell(\theta_0) = C - \frac{n}{2\sigma^2}(\theta_0 - \overline{x})^2$
+        * $\ell(\hat{\theta}) = C - \frac{n}{2\sigma^2}(\overline{y} - \overline{y})^2 = C$
+        * $\ell(\theta_0) = C - \frac{n}{2\sigma^2}(\theta_0 - \overline{y})^2$
         
         Substituting these into the Deviance formula directly yields:
         $$
-        D = 2 \left[ C - \left( C - \frac{n}{2\sigma^2}(\overline{x} - \theta_0)^2 \right) \right] = \frac{n}{\sigma^2}(\overline{x} - \theta_0)^2
+        D = 2 \left[ C - \left( C - \frac{n}{2\sigma^2}(\overline{y} - \theta_0)^2 \right) \right] = \frac{n}{\sigma^2}(\overline{y} - \theta_0)^2
         $$
         
         Rearranging this expression reveals the square of a standard Normal variable ($Z$):
         $$
-        D = \left( \frac{\overline{X}_n - \theta_0}{\sigma/\sqrt{n}} \right)^2 = Z^2 \sim \chi^2_1
+        D = \left( \frac{\overline{Y}_n - \theta_0}{\sigma/\sqrt{n}} \right)^2 = Z^2 \sim \chi^2_1
         $$
         This confirms that for the Normal distribution, the $\chi^2_1$ distribution of the Deviance is exact for any sample size $n$.
 
@@ -185,13 +185,13 @@ Let $X_1, \dots, X_n \overset{iid}{\sim} N(\theta, \sigma^2)$ with $\sigma^2$ kn
 ::: {#exm-uniform-mle-boundary}
 
 
-Let $X_1, \dots, X_n \overset{iid}{\sim} \operatorname{\text{Unif}}(0, \theta)$. The likelihood is:
+Let $Y_1, \dots, Y_n \overset{iid}{\sim} \operatorname{\text{Unif}}(0, \theta)$. The likelihood is:
 $$
-L(\theta; \mathbf{x}) = \frac{1}{\theta^n} I(x_{(n)} \le \theta)
+L(\theta; \mathbf{y}) = \frac{1}{\theta^n} I(y_{(n)} \le \theta)
 $$
-This function strictly decreases for $\theta \ge x_{(n)}$ and is zero otherwise. Thus:
+This function strictly decreases for $\theta \ge y_{(n)}$ and is zero otherwise. Thus:
 $$
-\hat{\theta}_{\text{MLE}} = x_{(n)}
+\hat{\theta}_{\text{MLE}} = y_{(n)}
 $$
 Note that the Score equation approach fails here because the support depends on $\theta$, making the log-likelihood discontinuous at the boundary.
 
@@ -474,13 +474,13 @@ legend("bottomright", legend = c("NR Path", "True Beta"),
 ::: {#thm-lln}
 
 ### Weak Law of Large Numbers (WLLN)
-Let $X_1, \dots, X_n$ be independent and identically distributed (i.i.d.) random variables with mean $E[X_i] = \mu$ and finite variance $\text{Var}(X_i) = \sigma^2 < \infty$.
+Let $Y_1, \dots, Y_n$ be independent and identically distributed (i.i.d.) random variables with mean $E[Y_i] = \mu$ and finite variance $\text{Var}(Y_i) = \sigma^2 < \infty$.
 
-Then, the sample mean $\overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$ converges in probability to $\mu$:
+Then, the sample mean $\overline{Y}_n = \frac{1}{n}\sum_{i=1}^n Y_i$ converges in probability to $\mu$:
 $$
-\overline{X}_n \xrightarrow{p} \mu \quad \text{as } n \to \infty
+\overline{Y}_n \xrightarrow{p} \mu \quad \text{as } n \to \infty
 $$
-Formal definition: For any $\epsilon > 0$, $\lim_{n \to \infty} P(|\overline{X}_n - \mu| > \epsilon) = 0$.
+Formal definition: For any $\epsilon > 0$, $\lim_{n \to \infty} P(|\overline{Y}_n - \mu| > \epsilon) = 0$.
 
 :::
 
@@ -490,11 +490,11 @@ Formal definition: For any $\epsilon > 0$, $\lim_{n \to \infty} P(|\overline{X}_
 ::: {#thm-clt}
 
 ### Central Limit Theorem for IID Cases
-Let $X_1, \dots, X_n$ be i.i.d. random variables with mean $E[X_i] = \mu$ and finite variance $0 < \text{Var}(X_i) = \sigma^2 < \infty$.
+Let $Y_1, \dots, Y_n$ be i.i.d. random variables with mean $E[Y_i] = \mu$ and finite variance $0 < \text{Var}(Y_i) = \sigma^2 < \infty$.
 
-Then, the random variable $\sqrt{n}(\overline{X}_n - \mu)$ converges in distribution to a normal distribution with mean 0 and variance $\sigma^2$:
+Then, the random variable $\sqrt{n}(\overline{Y}_n - \mu)$ converges in distribution to a normal distribution with mean 0 and variance $\sigma^2$:
 $$
-\sqrt{n}(\overline{X}_n - \mu) \xrightarrow{d} N(0, \sigma^2)
+\sqrt{n}(\overline{Y}_n - \mu) \xrightarrow{d} N(0, \sigma^2)
 $$
 
 :::
@@ -507,7 +507,7 @@ $$
 ### Lindeberg-Feller CLT (For Non-Identical Distributions)
 This variation is crucial for regression analysis (e.g., OLS properties with fixed regressors) where variables are independent but **not** identically distributed.
 
-Let $X_1, \dots, X_n$ be independent random variables with $E[X_i] = \mu_i$ and $\text{Var}(X_i) = \sigma_i^2$.
+Let $Y_1, \dots, Y_n$ be independent random variables with $E[Y_i] = \mu_i$ and $\text{Var}(Y_i) = \sigma_i^2$.
 Define the **average variance** $\tilde{\sigma}_n^2$:
 $$
 \tilde{\sigma}_n^2 = \frac{1}{n} \sum_{i=1}^n \sigma_i^2
@@ -516,12 +516,12 @@ $$
 If the **Lindeberg Condition** holds:
 For every $\epsilon > 0$,
 $$
-\lim_{n \to \infty} \frac{1}{n \tilde{\sigma}_n^2} \sum_{i=1}^n E\left[ (X_i - \mu_i)^2 \cdot I\left( |X_i - \mu_i| > \epsilon \sqrt{n \tilde{\sigma}_n^2} \right) \right] = 0
+\lim_{n \to \infty} \frac{1}{n \tilde{\sigma}_n^2} \sum_{i=1}^n E\left[ (Y_i - \mu_i)^2 \cdot I\left( |Y_i - \mu_i| > \epsilon \sqrt{n \tilde{\sigma}_n^2} \right) \right] = 0
 $$
 
 Then the standardized sum converges to a standard normal:
 $$
-\frac{\sum_{i=1}^n (X_i - \mu_i)}{\sqrt{n \tilde{\sigma}_n^2}} \xrightarrow{d} N(0, 1)
+\frac{\sum_{i=1}^n (Y_i - \mu_i)}{\sqrt{n \tilde{\sigma}_n^2}} \xrightarrow{d} N(0, 1)
 $$
 
 :::
@@ -532,13 +532,13 @@ $$
 
 ### Approximating Distribution for Sample Mean (Non-i.i.d.)
 
-Under the conditions of the Lindeberg-Feller CLT, we can derive the asymptotic distribution for the sample mean $\overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$.
+Under the conditions of the Lindeberg-Feller CLT, we can derive the asymptotic distribution for the sample mean $\overline{Y}_n = \frac{1}{n}\sum_{i=1}^n Y_i$.
 
 Let $\overline{\mu}_n = \frac{1}{n}\sum_{i=1}^n \mu_i$ be the average mean. Note that the denominator in the CLT is simply $\sqrt{n} \tilde{\sigma}_n$.
 
 The standardized sum converges to $N(0,1)$:
 $$
-\frac{\sum (X_i - \mu_i)}{\sqrt{n \tilde{\sigma}_n^2}} = \frac{n(\overline{X}_n - \overline{\mu}_n)}{\sqrt{n} \tilde{\sigma}_n} = \frac{\sqrt{n}(\overline{X}_n - \overline{\mu}_n)}{\tilde{\sigma}_n} \xrightarrow{d} N(0, 1)
+\frac{\sum (Y_i - \mu_i)}{\sqrt{n \tilde{\sigma}_n^2}} = \frac{n(\overline{Y}_n - \overline{\mu}_n)}{\sqrt{n} \tilde{\sigma}_n} = \frac{\sqrt{n}(\overline{Y}_n - \overline{\mu}_n)}{\tilde{\sigma}_n} \xrightarrow{d} N(0, 1)
 $$
 
 This implies the following **approximate distributions** for large $n$:
@@ -546,16 +546,16 @@ This implies the following **approximate distributions** for large $n$:
 1. **For the Sample Mean:**
 
     $$
-    \overline{X}_n \overset{\cdot}{\sim} N\left(\overline{\mu}_n, \frac{\tilde{\sigma}_n^2}{n}\right)
+    \overline{Y}_n \overset{\cdot}{\sim} N\left(\overline{\mu}_n, \frac{\tilde{\sigma}_n^2}{n}\right)
     $$
 
 2. **For the Scaled Difference (Root-n consistency):**
 
     $$
-    \sqrt{n}(\overline{X}_n - \overline{\mu}_n) \overset{\cdot}{\sim} N\left(0, \tilde{\sigma}_n^2\right)
+    \sqrt{n}(\overline{Y}_n - \overline{\mu}_n) \overset{\cdot}{\sim} N\left(0, \tilde{\sigma}_n^2\right)
     $$
 
-*Note: If all $X_i$ share the same mean $\mu$, simply replace $\overline{\mu}_n$ with $\mu$.*
+*Note: If all $Y_i$ share the same mean $\mu$, simply replace $\overline{\mu}_n$ with $\mu$.*
 
 :::
 
@@ -661,10 +661,10 @@ $$
 
 ### Asymptotic Normality of Sample Variance and Its Logarithm
 
-Let $X_1, \dots, X_n \overset{iid}{\sim} \mathcal{N}(\mu, \sigma^2)$. We wish to derive the asymptotic distribution of the maximum likelihood estimator for variance, $\hat{\sigma}^2$, its logarithm, and their corresponding Cumulative Distribution Functions (CDFs). The estimator is defined as:
+Let $Y_1, \dots, Y_n \overset{iid}{\sim} \mathcal{N}(\mu, \sigma^2)$. We wish to derive the asymptotic distribution of the maximum likelihood estimator for variance, $\hat{\sigma}^2$, its logarithm, and their corresponding Cumulative Distribution Functions (CDFs). The estimator is defined as:
 
 $$
-\hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \overline{X})^2
+\hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (Y_i - \overline{Y})^2
 $$
 
 1. **Algebraic Expansion**
@@ -672,25 +672,25 @@ $$
    We rewrite the estimator by adding and subtracting the true mean $\mu$:
 
    $$
-   \sum_{i=1}^n (X_i - \overline{X})^2 = \sum_{i=1}^n ((X_i - \mu) - (\overline{X} - \mu))^2
+   \sum_{i=1}^n (Y_i - \overline{Y})^2 = \sum_{i=1}^n ((Y_i - \mu) - (\overline{Y} - \mu))^2
    $$
 
    Expanding the square yields:
 
    $$
-   \sum_{i=1}^n (X_i - \overline{X})^2 = \sum_{i=1}^n (X_i - \mu)^2 - 2(\overline{X} - \mu)\sum_{i=1}^n(X_i - \mu) + n(\overline{X} - \mu)^2
+   \sum_{i=1}^n (Y_i - \overline{Y})^2 = \sum_{i=1}^n (Y_i - \mu)^2 - 2(\overline{Y} - \mu)\sum_{i=1}^n(Y_i - \mu) + n(\overline{Y} - \mu)^2
    $$
 
-   Since $\sum_{i=1}^n(X_i - \mu) = n(\overline{X} - \mu)$:
+   Since $\sum_{i=1}^n(Y_i - \mu) = n(\overline{Y} - \mu)$:
 
    $$
-   \sum_{i=1}^n (X_i - \overline{X})^2 = \sum_{i=1}^n (X_i - \mu)^2 - n(\overline{X} - \mu)^2
+   \sum_{i=1}^n (Y_i - \overline{Y})^2 = \sum_{i=1}^n (Y_i - \mu)^2 - n(\overline{Y} - \mu)^2
    $$
 
    Dividing by $n$, we get:
 
    $$
-   \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \mu)^2 - (\overline{X} - \mu)^2
+   \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (Y_i - \mu)^2 - (\overline{Y} - \mu)^2
    $$
 
 2. **Scaling by $\sqrt{n}$**
@@ -698,21 +698,21 @@ $$
    We rearrange to look at the pivotal quantity $\sqrt{n}(\hat{\sigma}^2 - \sigma^2)$:
 
    $$
-   \sqrt{n}(\hat{\sigma}^2 - \sigma^2) = \sqrt{n}\left( \frac{1}{n}\sum_{i=1}^n (X_i - \mu)^2 - \sigma^2 \right) - \sqrt{n}(\overline{X} - \mu)^2
+   \sqrt{n}(\hat{\sigma}^2 - \sigma^2) = \sqrt{n}\left( \frac{1}{n}\sum_{i=1}^n (Y_i - \mu)^2 - \sigma^2 \right) - \sqrt{n}(\overline{Y} - \mu)^2
    $$
 
 3. **Applying Convergence Theorems for $\hat{\sigma}^2$**
 
-   Let $W_i = (X_i - \mu)^2$. Since $X_i \sim \mathcal{N}(\mu, \sigma^2)$, the scaled variable $W_i/\sigma^2 \sim \chi^2_1$. The moments of $W_i$ are $E[W_i] = \sigma^2$ and $\text{Var}(W_i) = 2\sigma^4$. By the standard Central Limit Theorem:
+   Let $W_i = (Y_i - \mu)^2$. Since $Y_i \sim \mathcal{N}(\mu, \sigma^2)$, the scaled variable $W_i/\sigma^2 \sim \chi^2_1$. The moments of $W_i$ are $E[W_i] = \sigma^2$ and $\text{Var}(W_i) = 2\sigma^4$. By the standard Central Limit Theorem:
 
    $$
-   \sqrt{n}(\overline{W} - E[W_i]) = \sqrt{n}\left( \frac{1}{n}\sum_{i=1}^n (X_i - \mu)^2 - \sigma^2 \right) \xrightarrow{d} \mathcal{N}(0, 2\sigma^4)
+   \sqrt{n}(\overline{W} - E[W_i]) = \sqrt{n}\left( \frac{1}{n}\sum_{i=1}^n (Y_i - \mu)^2 - \sigma^2 \right) \xrightarrow{d} \mathcal{N}(0, 2\sigma^4)
    $$
 
-   Consider the term $\sqrt{n}(\overline{X} - \mu)^2$. We can rewrite this as:
+   Consider the term $\sqrt{n}(\overline{Y} - \mu)^2$. We can rewrite this as:
 
    $$
-   \underbrace{\sqrt{n}(\overline{X} - \mu)}_{\xrightarrow{d} \mathcal{N}(0, \sigma^2)} \cdot \underbrace{(\overline{X} - \mu)}_{\xrightarrow{p} 0 \text{ by WLLN}}
+   \underbrace{\sqrt{n}(\overline{Y} - \mu)}_{\xrightarrow{d} \mathcal{N}(0, \sigma^2)} \cdot \underbrace{(\overline{Y} - \mu)}_{\xrightarrow{p} 0 \text{ by WLLN}}
    $$
 
    By Slutsky's Theorem, the product converges in distribution to $0$. Combining the terms, we establish the asymptotic distribution for the sample variance:
@@ -723,7 +723,7 @@ $$
 
 4. **Applying the Delta Method for $\log(\hat{\sigma}^2)$**
 
-   To find the asymptotic distribution of $\log(\hat{\sigma}^2)$, we apply the Univariate Delta Method using the transformation $g(x) = \log(x)$, with derivative $g'(x) = \frac{1}{x}$. Evaluating the derivative at the true parameter value $\sigma^2$ gives $g'(\sigma^2) = \frac{1}{\sigma^2}$. By the Delta Method, the asymptotic variance is $[g'(\sigma^2)]^2 (2\sigma^4)$. Calculating this gives:
+   To find the asymptotic distribution of $\log(\hat{\sigma}^2)$, we apply the Univariate Delta Method using the transformation $g(t) = \log(t)$, with derivative $g'(t) = \frac{1}{t}$. Evaluating the derivative at the true parameter value $\sigma^2$ gives $g'(\sigma^2) = \frac{1}{\sigma^2}$. By the Delta Method, the asymptotic variance is $[g'(\sigma^2)]^2 (2\sigma^4)$. Calculating this gives:
 
    $$
    \left(\frac{1}{\sigma^2}\right)^2 (2\sigma^4) = 2
@@ -737,10 +737,10 @@ $$
 
 5. **Exact CDF based on $\chi^2$**
 
-   The scaled sum of squared deviations follows a Chi-squared distribution with $n-1$ degrees of freedom, $\frac{n\hat{\sigma}^2}{\sigma^2} \sim \chi^2_{n-1}$. The exact CDF of $\hat{\sigma}^2$ evaluated at $x$ is:
+   The scaled sum of squared deviations follows a Chi-squared distribution with $n-1$ degrees of freedom, $\frac{n\hat{\sigma}^2}{\sigma^2} \sim \chi^2_{n-1}$. The exact CDF of $\hat{\sigma}^2$ evaluated at $y$ is:
 
    $$
-   P(\hat{\sigma}^2 \le x) = P\left(\frac{n\hat{\sigma}^2}{\sigma^2} \le \frac{nx}{\sigma^2}\right) = F_{\chi^2_{n-1}}\left(\frac{nx}{\sigma^2}\right)
+   P(\hat{\sigma}^2 \le t) = P\left(\frac{n\hat{\sigma}^2}{\sigma^2} \le \frac{nt}{\sigma^2}\right) = F_{\chi^2_{n-1}}\left(\frac{nt}{\sigma^2}\right)
    $$
 
 6. **Asymptotic Normal CDF for $\hat{\sigma}^2$**
@@ -748,15 +748,15 @@ $$
    Using the asymptotic normal distribution from Step 3, for a finite sample size $n$, we approximate $\hat{\sigma}^2 \approx \mathcal{N}(\sigma^2, \frac{2\sigma^4}{n})$. The approximate CDF is:
 
    $$
-   P(\hat{\sigma}^2 \le x) \approx \Phi\left(\frac{x - \sigma^2}{\sqrt{2\sigma^4/n}}\right)
+   P(\hat{\sigma}^2 \le t) \approx \Phi\left(\frac{t - \sigma^2}{\sqrt{2\sigma^4/n}}\right)
    $$
 
 7. **Asymptotic Normal CDF based on $\log(\hat{\sigma}^2)$**
 
-   Using the asymptotic distribution from Step 4, for a finite sample size $n$, we approximate $\log(\hat{\sigma}^2) \approx \mathcal{N}(\log(\sigma^2), \frac{2}{n})$. To find the CDF for $\hat{\sigma}^2$ itself evaluated at $x > 0$:
+   Using the asymptotic distribution from Step 4, for a finite sample size $n$, we approximate $\log(\hat{\sigma}^2) \approx \mathcal{N}(\log(\sigma^2), \frac{2}{n})$. To find the CDF for $\hat{\sigma}^2$ itself evaluated at $y > 0$:
 
    $$
-   P(\hat{\sigma}^2 \le x) = P(\log(\hat{\sigma}^2) \le \log(x)) \approx \Phi\left(\frac{\log(x) - \log(\sigma^2)}{\sqrt{2/n}}\right)
+   P(\hat{\sigma}^2 \le t) = P(\log(\hat{\sigma}^2) \le \log(t)) \approx \Phi\left(\frac{\log(t) - \log(\sigma^2)}{\sqrt{2/n}}\right)
    $$
 
 :::
@@ -980,9 +980,9 @@ theta_seq <- seq(-3, 3, length.out = 200)
 
 # Expected log-likelihood M(theta) for N(theta, 1) when true theta = 0
 
-# M(theta) = -0.5 * log(2*pi) - 0.5 * E[(X - theta)^2]
+# M(theta) = -0.5 * log(2*pi) - 0.5 * E[(Y - theta)^2]
 
-# Since E[X^2]=1 and E[X]=0, E[(X-theta)^2] = 1 + theta^2
+# Since E[Y^2]=1 and E[Y]=0, E[(Y-theta)^2] = 1 + theta^2
 m_theta <- -0.5 * log(2 * pi) - 0.5 * (1 + theta_seq^2)
 
 # 2. Setup Plot (No axes, no box)
@@ -1000,12 +1000,12 @@ cols <- c("#EF9A9A", "#B71C1C") # Light red for small n, dark red for larger n
 
 for(i in 1:length(n_val)){
    # Generate data from N(0, 1)
-   x_samp <- rnorm(n_val[i], mean = theta_0, sd = 1)
+   y_samp <- rnorm(n_val[i], mean = theta_0, sd = 1)
    
    # Calculate M_n(theta) for each theta in the sequence
-   # M_n(theta) = (1/n) * sum(log f(x_i | theta))
+   # M_n(theta) = (1/n) * sum(log f(y_i | theta))
    m_n <- sapply(theta_seq, function(t) {
-      mean(-0.5 * log(2 * pi) - 0.5 * (x_samp - t)^2)
+      mean(-0.5 * log(2 * pi) - 0.5 * (y_samp - t)^2)
    })
    
    lines(theta_seq, m_n, col = cols[i], lwd = 1.5)
@@ -1564,25 +1564,25 @@ In the limit as $n \to \infty$ (or exactly for the Normal distribution), the log
 
 #### Example: Normal Distribution with Unknown Variance ($N(\mu, \sigma^2)$)
 
-Let $X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)$. The parameter vector is $\boldsymbol{\theta} = (\mu, \sigma^2)^T$. We assume both parameters are unknown.
+Let $Y_1, \dots, Y_n \overset{iid}{\sim} N(\mu, \sigma^2)$. The parameter vector is $\boldsymbol{\theta} = (\mu, \sigma^2)^T$. We assume both parameters are unknown.
 
 1. Derivation of Key Quantities
 
 * **Log-Likelihood:**
     $$
-    \ell(\boldsymbol{\theta}) = -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log(\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (x_i - \mu)^2
+    \ell(\boldsymbol{\theta}) = -\frac{n}{2}\log(2\pi) - \frac{n}{2}\log(\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \mu)^2
     $$
 
 * **Score Vector $\mathbf{U}(\boldsymbol{\theta})$:**
     Gradient w.r.t $\mu$ and $\sigma^2$:
     $$
-    \mathbf{U}(\boldsymbol{\theta}) = \begin{pmatrix} \frac{\partial \ell}{\partial \mu} \\ \frac{\partial \ell}{\partial \sigma^2} \end{pmatrix} = \begin{pmatrix} \frac{1}{\sigma^2}\sum (x_i - \mu) \\ -\frac{n}{2\sigma^2} + \frac{1}{2\sigma^4}\sum (x_i - \mu)^2 \end{pmatrix}
+    \mathbf{U}(\boldsymbol{\theta}) = \begin{pmatrix} \frac{\partial \ell}{\partial \mu} \\ \frac{\partial \ell}{\partial \sigma^2} \end{pmatrix} = \begin{pmatrix} \frac{1}{\sigma^2}\sum (y_i - \mu) \\ -\frac{n}{2\sigma^2} + \frac{1}{2\sigma^4}\sum (y_i - \mu)^2 \end{pmatrix}
     $$
 
 * **Maximum Likelihood Estimator ($\hat{\boldsymbol{\theta}}$):**
     Solving $\mathbf{U}(\hat{\boldsymbol{\theta}}) = \mathbf{0}$:
     $$
-    \hat{\mu} = \overline{X}, \quad \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \overline{X})^2
+    \hat{\mu} = \overline{Y}, \quad \hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^n (Y_i - \overline{Y})^2
     $$
 
 * **Fisher Information Matrix $\mathcal{I}_n(\boldsymbol{\theta})$:**
@@ -1619,11 +1619,11 @@ Based on the general theory, we state the asymptotic distributions for the MLE, 
 We check if these asymptotic approximations match the exact finite-sample properties.
 
 * **For the Mean ($\mu$):**
-    * **Score:** $U_\mu = \frac{n}{\sigma^2}(\overline{X} - \mu)$. Since $\overline{X}$ is Normal, $U_\mu$ is **exactly Normal** for any $n$.
-    * **MLE:** $\hat{\mu} = \overline{X}$ is **exactly Normal** for any $n$.
+    * **Score:** $U_\mu = \frac{n}{\sigma^2}(\overline{Y} - \mu)$. Since $\overline{Y}$ is Normal, $U_\mu$ is **exactly Normal** for any $n$.
+    * **MLE:** $\hat{\mu} = \overline{Y}$ is **exactly Normal** for any $n$.
 
 * **For the Variance ($\sigma^2$):**
-    * **Score:** $U_{\sigma^2} = \frac{1}{2\sigma^4} \left( \sum (X_i - \mu)^2 - n\sigma^2 \right)$. The term $\sum (X_i - \mu)^2$ follows a scaled Chi-squared distribution ($\sigma^2 \chi^2_n$).
+    * **Score:** $U_{\sigma^2} = \frac{1}{2\sigma^4} \left( \sum (Y_i - \mu)^2 - n\sigma^2 \right)$. The term $\sum (Y_i - \mu)^2$ follows a scaled Chi-squared distribution ($\sigma^2 \chi^2_n$).
     * **Verification:** The Score is **not exactly Normal** (it is a shifted Gamma/Chi-squared). However, by the Central Limit Theorem, as $n \to \infty$, a Chi-squared random variable converges to Normality. Thus, the property holds **asymptotically**.
 
 * **For the Deviance ($D$):**
@@ -1657,20 +1657,20 @@ z_score_sigma2 <- numeric(n_sim)
 deviance_vals <- numeric(n_sim)
 
 for(i in 1:n_sim) {
-  x <- rnorm(n, mean = mu_true, sd = sqrt(sigma_sq_true))
+  y <- rnorm(n, mean = mu_true, sd = sqrt(sigma_sq_true))
   
   # 1. Calculate MLEs
-  mu_hat <- mean(x)
+  mu_hat <- mean(y)
   # MLE for variance uses n, not n-1
-  sigma2_hat <- mean((x - mu_hat)^2) 
+  sigma2_hat <- mean((y - mu_hat)^2) 
   
   # 2. Standardized MLEs (Wald Statistics)
   z_mle_mu[i] <- (mu_hat - mu_true) * sqrt(I_mu)
   z_mle_sigma2[i] <- (sigma2_hat - sigma_sq_true) * sqrt(I_sigma2)
   
   # 3. Score for Sigma^2 at Truth
-  # U_sigma2 = -n/(2*sigma^2) + sum(x-mu)^2 / (2*sigma^4)
-  rss_true <- sum((x - mu_true)^2)
+  # U_sigma2 = -n/(2*sigma^2) + sum(y-mu)^2 / (2*sigma^4)
+  rss_true <- sum((y - mu_true)^2)
   u_sigma2 <- -n/(2*sigma_sq_true) + rss_true/(2*sigma_sq_true^2)
   z_score_sigma2[i] <- u_sigma2 / sqrt(I_sigma2)
   

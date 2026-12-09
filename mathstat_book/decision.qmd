@@ -28,16 +28,16 @@ In decision theory, we formalize the process of making decisions under uncertain
     The set of all possible states of nature or values that the parameter can take.
     $\theta \in \Theta$ (e.g., mean, variance).
 
-2.  **Sample Space ($\mathcal{X}$):**
-    The space where the data $X$ lies.
-    Example: $X = (X_1, X_2, \dots, X_n)$ where $X_i \in \mathbb{R}$. So $\mathcal{X} \in \mathbb{R}^n$.
+2.  **Sample Space ($\mathcal{Y}$):**
+    The space where the data $Y$ lies.
+    Example: $Y = (Y_1, Y_2, \dots, Y_n)$ where $Y_i \in \mathbb{R}$. So $\mathcal{Y} \in \mathbb{R}^n$.
 
 3.  **Family of Probability Distributions:**
-    $\{P_\theta(x) : \theta \in \Theta\}$.
-    This describes how likely we are to see the data $X$ given a specific parameter $\theta$.
+    $\{P_\theta(y) : \theta \in \Theta\}$.
+    This describes how likely we are to see the data $Y$ given a specific parameter $\theta$.
 
-    * If $X$ is continuous: $P_\theta(x) = f(x, \theta)$ (Probability Density Function).
-    * If $X$ is discrete: $P_\theta(x) = f(x, \theta)$ (Probability Mass Function).
+    * If $Y$ is continuous: $P_\theta(y) = f(y, \theta)$ (Probability Density Function).
+    * If $Y$ is discrete: $P_\theta(y) = f(y, \theta)$ (Probability Mass Function).
 
 4.  **Action Space ($\mathcal{A}$):**
     The set of all actions or decisions available to the experimenter.
@@ -49,12 +49,12 @@ In decision theory, we formalize the process of making decisions under uncertain
 ## Decision Rules and Risk Functions
 
 ### Decision Rule
-A decision rule is a function $d: \mathcal{X} \rightarrow \mathcal{A}$. It dictates the action $d(x)$ we take when we observe data $x$.
+A decision rule is a function $d: \mathcal{Y} \rightarrow \mathcal{A}$. It dictates the action $d(y)$ we take when we observe data $y$.
 
 ### Risk Function
 The risk function is the expected loss for a given decision rule $d$ as a function of the parameter $\theta$.
 
-$$R(\theta, d) = E_\theta[L(\theta, d(X))]$$
+$$R(\theta, d) = E_\theta[L(\theta, d(Y))]$$
 
 ## Examples of Decision Problems
 
@@ -72,7 +72,7 @@ We want to estimate a parameter $\theta$.
 
 * **Action Space:** $\mathcal{A} = \Theta$.
 * **Loss Function (Squared Error):** $L(\theta, a) = (\theta - a)^2$.
-* **Risk Function (MSE):** $R(\theta, d) = \text{Var}(\bar{x}) + \text{Bias}^2$.
+* **Risk Function (MSE):** $R(\theta, d) = \text{Var}(\bar{y}) + \text{Bias}^2$.
 
 ### Example 3: Interval Estimation
 We want to estimate a range for the parameter.
@@ -98,43 +98,43 @@ You consult your Great Aunt. She inspects the Left Drawer first, then the Right.
 
 ### Risk Calculation for Deterministic Rules
 
-We consider four deterministic rules $d(X)$. We calculate the risk ($R_1$ for $\theta=1$ and $R_2$ for $\theta=2$) for each.
+We consider four deterministic rules $d(Y)$. We calculate the risk ($R_1$ for $\theta=1$ and $R_2$ for $\theta=2$) for each.
 
 **Rule $d_1$ (Always Left)**
 
-| State | Component | $X=1$ | $X=2$ | Risk (Sum) |
+| State | Component | $Y=1$ | $Y=2$ | Risk (Sum) |
 | :--- | :--- | :---: | :---: | :---: |
 | **$\theta=1$** | Loss $L(1, d)$ | 0 | 0 | |
-| | Prob $P(X \mid \theta=1)$ | 1 | 0 | **$R_1 = 0$** |
+| | Prob $P(Y \mid \theta=1)$ | 1 | 0 | **$R_1 = 0$** |
 | **$\theta=2$** | Loss $L(2, d)$ | 1 | 1 | |
-| | Prob $P(X \mid \theta=2)$ | 0.5 | 0.5 | **$R_2 = 1$** |
+| | Prob $P(Y \mid \theta=2)$ | 0.5 | 0.5 | **$R_2 = 1$** |
 
 **Rule $d_2$ (Always Right)**
 
-| State | Component | $X=1$ | $X=2$ | Risk (Sum) |
+| State | Component | $Y=1$ | $Y=2$ | Risk (Sum) |
 | :--- | :--- | :---: | :---: | :---: |
 | **$\theta=1$** | Loss $L(1, d)$ | 1 | 1 | |
-| | Prob $P(X \mid \theta=1)$ | 1 | 0 | **$R_1 = 1$** |
+| | Prob $P(Y \mid \theta=1)$ | 1 | 0 | **$R_1 = 1$** |
 | **$\theta=2$** | Loss $L(2, d)$ | 0 | 0 | |
-| | Prob $P(X \mid \theta=2)$ | 0.5 | 0.5 | **$R_2 = 0$** |
+| | Prob $P(Y \mid \theta=2)$ | 0.5 | 0.5 | **$R_2 = 0$** |
 
 **Rule $d_3$ (Follow Aunt)**
 
-| State | Component | $X=1$ | $X=2$ | Risk (Sum) |
+| State | Component | $Y=1$ | $Y=2$ | Risk (Sum) |
 | :--- | :--- | :---: | :---: | :---: |
 | **$\theta=1$** | Loss $L(1, d)$ | 0 | 1 | |
-| | Prob $P(X \mid \theta=1)$ | 1 | 0 | **$R_1 = 0$** |
+| | Prob $P(Y \mid \theta=1)$ | 1 | 0 | **$R_1 = 0$** |
 | **$\theta=2$** | Loss $L(2, d)$ | 1 | 0 | |
-| | Prob $P(X \mid \theta=2)$ | 0.5 | 0.5 | **$R_2 = 0.5$** |
+| | Prob $P(Y \mid \theta=2)$ | 0.5 | 0.5 | **$R_2 = 0.5$** |
 
 **Rule $d_4$ (Do Opposite)**
 
-| State | Component | $X=1$ | $X=2$ | Risk (Sum) |
+| State | Component | $Y=1$ | $Y=2$ | Risk (Sum) |
 | :--- | :--- | :---: | :---: | :---: |
 | **$\theta=1$** | Loss $L(1, d)$ | 1 | 0 | |
-| | Prob $P(X \mid \theta=1)$ | 1 | 0 | **$R_1 = 1$** |
+| | Prob $P(Y \mid \theta=1)$ | 1 | 0 | **$R_1 = 1$** |
 | **$\theta=2$** | Loss $L(2, d)$ | 0 | 1 | |
-| | Prob $P(X \mid \theta=2)$ | 0.5 | 0.5 | **$R_2 = 0.5$** |
+| | Prob $P(Y \mid \theta=2)$ | 0.5 | 0.5 | **$R_2 = 0.5$** |
 
 ## Principles for Choosing a Decision Rule
 
@@ -571,12 +571,12 @@ The theorem above provides a practical recipe for identifying Minimax rules, par
 ::: {#exm-normal-mean}
 #### The Normal Mean
 
-Consider a single observation $X \sim N(\theta, 1)$ with squared error loss $L(\theta, \delta) = (\theta - \delta)^2$. We suspect the sample mean (in this case, just $X$ itself) is the Minimax estimator.
+Consider a single observation $Y \sim N(\theta, 1)$ with squared error loss $L(\theta, \delta) = (\theta - \delta)^2$. We suspect the sample mean (in this case, just $Y$ itself) is the Minimax estimator.
 
 **Step 1: Candidate Rule**
 
-Let $\delta_0(X) = X$. The risk is the variance of the estimator:
-$$ R(\theta, \delta_0) = E[(\theta - X)^2] = \text{Var}(X) = 1 $$
+Let $\delta_0(Y) = Y$. The risk is the variance of the estimator:
+$$ R(\theta, \delta_0) = E[(\theta - Y)^2] = \text{Var}(Y) = 1 $$
 Since the risk is constant (1) for all $\theta$, $\sup_\theta R(\theta, \delta_0) = 1$.
 
 **Step 2: Sequence of Priors**
@@ -585,7 +585,7 @@ We choose a sequence of Normal priors $\pi_n \sim N(0, n)$. As $n$ increases, th
 
 **Step 3: Bayes Risks**
 
-For a Normal prior $\theta \sim N(0, \tau^2)$ and data $X \sim N(\theta, \sigma^2)$, the Bayes risk is known to be:
+For a Normal prior $\theta \sim N(0, \tau^2)$ and data $Y \sim N(\theta, \sigma^2)$, the Bayes risk is known to be:
 $$ r(\pi, \delta_\pi) = \frac{\sigma^2 \tau^2}{\sigma^2 + \tau^2} $$
 Substituting our values ($\sigma^2=1, \tau^2=n$):
 $$ r(\pi_n, \delta_n) = \frac{1 \cdot n}{1 + n} = \frac{n}{n+1} $$
@@ -596,7 +596,7 @@ We take the limit of the sequence of Bayes risks:
 $$ \lim_{n \to \infty} r(\pi_n, \delta_n) = \lim_{n \to \infty} \frac{n}{n+1} = 1 $$
 Comparing this to our candidate:
 $$ \sup_{\theta} R(\theta, \delta_0) = 1 \le 1 $$
-The condition holds. Therefore, $\delta_0(X) = X$ is the Minimax estimator for $\theta$.
+The condition holds. Therefore, $\delta_0(Y) = Y$ is the Minimax estimator for $\theta$.
 :::
 
 ### Bayes Rule as a Working Horse to Find a Minimax Rule

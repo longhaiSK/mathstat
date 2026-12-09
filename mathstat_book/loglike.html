@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Longhai Li">
-<meta name="dcterms.date" content="2026-12-07">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>3&nbsp; Likelihood Theory – Theory of Statistical Inference</title>
 <style>
@@ -287,7 +287,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#differentiated-log-likelihood" id="toc-differentiated-log-likelihood" class="nav-link" data-scroll-target="#differentiated-log-likelihood"><span class="header-section-number">3.5</span> Differentiated Log Likelihood</a>
   <ul>
-  <li><a href="#mean-and-covariance-of-score-vector-uboldsymbolthetamathbfx." id="toc-mean-and-covariance-of-score-vector-uboldsymbolthetamathbfx." class="nav-link" data-scroll-target="#mean-and-covariance-of-score-vector-uboldsymbolthetamathbfx."><span class="header-section-number">3.5.1</span> Mean and Covariance of Score Vector <span class="math inline">\(U(\boldsymbol{\theta};\mathbf{X})\)</span>.</a></li>
+  <li><a href="#mean-and-covariance-of-score-vector-uboldsymbolthetamathbfy." id="toc-mean-and-covariance-of-score-vector-uboldsymbolthetamathbfy." class="nav-link" data-scroll-target="#mean-and-covariance-of-score-vector-uboldsymbolthetamathbfy."><span class="header-section-number">3.5.1</span> Mean and Covariance of Score Vector <span class="math inline">\(U(\boldsymbol{\theta};\mathbf{Y})\)</span>.</a></li>
   <li><a href="#alternative-proof-of-crlb" id="toc-alternative-proof-of-crlb" class="nav-link" data-scroll-target="#alternative-proof-of-crlb"><span class="header-section-number">3.5.2</span> Alternative Proof of CRLB</a></li>
   </ul></li>
   <li><a href="#exponential-families" id="toc-exponential-families" class="nav-link" data-scroll-target="#exponential-families"><span class="header-section-number">3.6</span> Exponential Families</a>
@@ -352,7 +352,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 7, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -369,9 +369,9 @@ window.Quarto = {
 <section id="regular-families" class="level3" data-number="3.1.1">
 <h3 data-number="3.1.1" class="anchored" data-anchor-id="regular-families"><span class="header-section-number">3.1.1</span> Regular Families</h3>
 <div id="def-regular-family" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3.1 (Regular Families)</strong></span> A family of probability density functions is said to be a <strong>Regular Family</strong> if the support <span class="math inline">\(\{\mathbf{x} : f(\mathbf{x}|\boldsymbol{\theta}) &gt; 0\}\)</span> does not depend on the parameter vector <span class="math inline">\(\boldsymbol{\theta}\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 3.1 (Regular Families)</strong></span> A family of probability density functions is said to be a <strong>Regular Family</strong> if the support <span class="math inline">\(\{\mathbf{y} : f(\mathbf{y}|\boldsymbol{\theta}) &gt; 0\}\)</span> does not depend on the parameter vector <span class="math inline">\(\boldsymbol{\theta}\)</span>.</p>
 <p>This condition allows for the interchange of differentiation and integration: <span class="math display">\[
-\nabla_{\boldsymbol{\theta}} \int \exp\{\ell(\boldsymbol{\theta}; \mathbf{x})\} d\mathbf{x} = \int \nabla_{\boldsymbol{\theta}} \exp\{\ell(\boldsymbol{\theta}; \mathbf{x})\} d\mathbf{x}
+\nabla_{\boldsymbol{\theta}} \int \exp\{\ell(\boldsymbol{\theta}; \mathbf{y})\} d\mathbf{y} = \int \nabla_{\boldsymbol{\theta}} \exp\{\ell(\boldsymbol{\theta}; \mathbf{y})\} d\mathbf{y}
 \]</span></p>
 </div>
 </section>
@@ -382,16 +382,16 @@ window.Quarto = {
 <p><span class="theorem-title"><strong>Definition 3.2</strong></span> &nbsp;</p>
 <ol type="1">
 <li><p><strong>Score Vector (</strong><span class="math inline">\(\mathbf{U}\)</span>): The gradient of the log-likelihood. It is a random column vector of dimension <span class="math inline">\(p \times 1\)</span>. <span class="math display">\[
-\mathbf{U}(\boldsymbol{\theta}; \mathbf{X}) = \nabla \ell(\boldsymbol{\theta}; \mathbf{X}) = \frac{\partial \ell(\boldsymbol{\theta}; \mathbf{X})}{\partial \boldsymbol{\theta}} =
+\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y}) = \nabla \ell(\boldsymbol{\theta}; \mathbf{Y}) = \frac{\partial \ell(\boldsymbol{\theta}; \mathbf{Y})}{\partial \boldsymbol{\theta}} =
 \begin{bmatrix}
-\frac{\partial \ell(\boldsymbol{\theta}; \mathbf{X})}{\partial \theta_1} \\[6pt]
-\frac{\partial \ell(\boldsymbol{\theta}; \mathbf{X})}{\partial \theta_2} \\[6pt]
+\frac{\partial \ell(\boldsymbol{\theta}; \mathbf{Y})}{\partial \theta_1} \\[6pt]
+\frac{\partial \ell(\boldsymbol{\theta}; \mathbf{Y})}{\partial \theta_2} \\[6pt]
 \vdots \\[6pt]
-\frac{\partial \ell(\boldsymbol{\theta}; \mathbf{X})}{\partial \theta_p}
+\frac{\partial \ell(\boldsymbol{\theta}; \mathbf{Y})}{\partial \theta_p}
 \end{bmatrix}
 \]</span></p></li>
 <li><p><strong>Observed Information Matrix (</strong><span class="math inline">\(\mathbf{J}\)</span>): The negative Hessian of the log-likelihood. It is a symmetric random matrix of dimension <span class="math inline">\(p \times p\)</span>, measuring the curvature of the log-likelihood surface. <span class="math display">\[
-\mathbf{J}(\boldsymbol{\theta}; \mathbf{X}) = - \nabla^2 \ell(\boldsymbol{\theta}; \mathbf{X}) = - \frac{\partial^2 \ell(\boldsymbol{\theta}; \mathbf{X})}{\partial \boldsymbol{\theta} \partial \boldsymbol{\theta}^T} = -
+\mathbf{J}(\boldsymbol{\theta}; \mathbf{Y}) = - \nabla^2 \ell(\boldsymbol{\theta}; \mathbf{Y}) = - \frac{\partial^2 \ell(\boldsymbol{\theta}; \mathbf{Y})}{\partial \boldsymbol{\theta} \partial \boldsymbol{\theta}^T} = -
 \begin{bmatrix}
 \frac{\partial^2 \ell}{\partial \theta_1^2} &amp; \frac{\partial^2 \ell}{\partial \theta_1 \partial \theta_2} &amp; \cdots &amp; \frac{\partial^2 \ell}{\partial \theta_1 \partial \theta_p} \\[8pt]
 \frac{\partial^2 \ell}{\partial \theta_2 \partial \theta_1} &amp; \frac{\partial^2 \ell}{\partial \theta_2^2} &amp; \cdots &amp; \frac{\partial^2 \ell}{\partial \theta_2 \partial \theta_p} \\[8pt]
@@ -400,7 +400,7 @@ window.Quarto = {
 \end{bmatrix}
 \]</span></p></li>
 <li><p><strong>(Expected) Fisher Information Matrix (</strong><span class="math inline">\(\mathcal{I}\)</span>): The covariance matrix of the score vector. It is a deterministic <span class="math inline">\(p \times p\)</span> matrix (for a fixed <span class="math inline">\(\boldsymbol{\theta}\)</span>). <span class="math display">\[
-\mathcal{I}(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \mathbf{J}(\boldsymbol{\theta}; \mathbf{X}) \right]
+\mathcal{I}(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \mathbf{J}(\boldsymbol{\theta}; \mathbf{Y}) \right]
 \]</span></p></li>
 </ol>
 </div>
@@ -411,53 +411,53 @@ window.Quarto = {
 <section id="exponential-likelihood" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="exponential-likelihood"><span class="header-section-number">3.2.1</span> Exponential Likelihood</h3>
 <div id="exm-exponential-crlb" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.1</strong></span> Let <span class="math inline">\(X_1, \dots, X_n \overset{iid}{\sim} \operatorname{Exp}(\theta)\)</span>, where the density is <span class="math inline">\(f(x|\theta) = \frac{1}{\theta} e^{-x/\theta}\)</span>. We use this setting to explore the theoretical connections provided by <strong>Bartlett’s Identities</strong> and the <strong>Cramér-Rao Lower Bound (CRLB)</strong>.</p>
+<p><span class="theorem-title"><strong>Example 3.1</strong></span> Let <span class="math inline">\(Y_1, \dots, Y_n \overset{iid}{\sim} \operatorname{Exp}(\theta)\)</span>, where the density is <span class="math inline">\(f(y|\theta) = \frac{1}{\theta} e^{-y/\theta}\)</span>. We use this setting to explore the theoretical connections provided by <strong>Bartlett’s Identities</strong> and the <strong>Cramér-Rao Lower Bound (CRLB)</strong>.</p>
 <ol type="1">
 <li><p><strong>The Score Function (<span class="math inline">\(U\)</span>)</strong></p>
 <p>The Score function is the gradient of the log-likelihood. Bartlett’s first identity suggests that the expected score at the true parameter value is zero, providing the intuition for finding the maximum likelihood estimator (MLE) by setting <span class="math inline">\(U(\theta) = 0\)</span>.</p>
 <p>The log-likelihood function is: <span class="math display">\[
-\ell(\theta; \mathbf{x}) = \sum_{i=1}^n \left( -\log \theta - \frac{x_i}{\theta} \right) = -n \log \theta - \frac{1}{\theta} \sum_{i=1}^n x_i
+\ell(\theta; \mathbf{y}) = \sum_{i=1}^n \left( -\log \theta - \frac{y_i}{\theta} \right) = -n \log \theta - \frac{1}{\theta} \sum_{i=1}^n y_i
 \]</span></p>
 <p>The Score function is: <span class="math display">\[
-U(\theta; \mathbf{x}) = \frac{\partial \ell}{\partial \theta} = -\frac{n}{\theta} + \frac{\sum x_i}{\theta^2}
+U(\theta; \mathbf{y}) = \frac{\partial \ell}{\partial \theta} = -\frac{n}{\theta} + \frac{\sum y_i}{\theta^2}
 \]</span></p>
-<p><strong>Bartlett’s First Identity Check:</strong> <span class="math display">\[E[U] = -\frac{n}{\theta} + \frac{1}{\theta^2} \sum E[X_i] = -\frac{n}{\theta} + \frac{n\theta}{\theta^2} = 0\]</span> (Verified)</p></li>
+<p><strong>Bartlett’s First Identity Check:</strong> <span class="math display">\[E[U] = -\frac{n}{\theta} + \frac{1}{\theta^2} \sum E[Y_i] = -\frac{n}{\theta} + \frac{n\theta}{\theta^2} = 0\]</span> (Verified)</p></li>
 <li><p><strong>Fisher Information (<span class="math inline">\(\mathcal{I}(\theta)\)</span>)</strong></p>
 <p>Bartlett’s second identity connects the variance of the Score to the curvature (expected Hessian) of the log-likelihood. This curvature is the Fisher Information.</p>
 <ul>
 <li><p><strong>Method A: Negative Expected Hessian</strong> <span class="math display">\[
-U'(\theta) = \frac{\partial U}{\partial \theta} = \frac{n}{\theta^2} - \frac{2\sum x_i}{\theta^3}
+U'(\theta) = \frac{\partial U}{\partial \theta} = \frac{n}{\theta^2} - \frac{2\sum y_i}{\theta^3}
 \]</span> <span class="math display">\[
 \mathcal{I}(\theta) = -E[U'(\theta)] = -\left( \frac{n}{\theta^2} - \frac{2 n \theta}{\theta^3} \right) = \frac{n}{\theta^2}
 \]</span></p></li>
 <li><p><strong>Method B: Variance of the Score</strong> <span class="math display">\[
-\text{Var}(U) = \text{Var}\left( -\frac{n}{\theta} + \frac{\sum X_i}{\theta^2} \right) = \frac{1}{\theta^4} \text{Var}\left( \sum X_i \right)
-\]</span> Since <span class="math inline">\(\text{Var}(X_i) = \theta^2\)</span>: <span class="math display">\[
+\text{Var}(U) = \text{Var}\left( -\frac{n}{\theta} + \frac{\sum Y_i}{\theta^2} \right) = \frac{1}{\theta^4} \text{Var}\left( \sum Y_i \right)
+\]</span> Since <span class="math inline">\(\text{Var}(Y_i) = \theta^2\)</span>: <span class="math display">\[
 \text{Var}(U) = \frac{1}{\theta^4} (n \theta^2) = \frac{n}{\theta^2}
 \]</span></p></li>
 </ul>
 <p><strong>Result:</strong> <span class="math inline">\(\text{Var}(U) = \mathcal{I}(\theta)\)</span>. (Identity Verified)</p></li>
 <li><p><strong>Cramer-Rao Lower Bound (CRLB)</strong></p>
-<p>The CRLB states that the variance of any unbiased estimator is bounded below by the inverse of the Fisher Information. We test the efficiency of the sample mean <span class="math inline">\(T(\mathbf{X}) = \bar{X}\)</span>.</p>
+<p>The CRLB states that the variance of any unbiased estimator is bounded below by the inverse of the Fisher Information. We test the efficiency of the sample mean <span class="math inline">\(T(\mathbf{Y}) = \bar{Y}\)</span>.</p>
 <ul>
-<li><strong>Expectation:</strong> <span class="math inline">\(m(\theta) = E[\bar{X}] = \theta\)</span>. Thus, <span class="math inline">\(T\)</span> is unbiased and <span class="math inline">\(m'(\theta) = 1\)</span>.</li>
+<li><strong>Expectation:</strong> <span class="math inline">\(m(\theta) = E[\bar{Y}] = \theta\)</span>. Thus, <span class="math inline">\(T\)</span> is unbiased and <span class="math inline">\(m'(\theta) = 1\)</span>.</li>
 <li><strong>Actual Variance:</strong> <span class="math display">\[
-\text{Var}(T(\mathbf{X})) = \text{Var}(\bar{X}) = \frac{\text{Var}(X)}{n} = \frac{\theta^2}{n}
+\text{Var}(T(\mathbf{Y})) = \text{Var}(\bar{Y}) = \frac{\text{Var}(Y)}{n} = \frac{\theta^2}{n}
 \]</span></li>
 <li><strong>Theoretical Lower Bound:</strong> <span class="math display">\[
 \text{CRLB} = \frac{[m'(\theta)]^2}{\mathcal{I}(\theta)} = \frac{1^2}{n/\theta^2} = \frac{\theta^2}{n}
 \]</span></li>
 </ul>
-<p><strong>Conclusion:</strong> Since <span class="math inline">\(\text{Var}(T(\mathbf{X})) = \text{CRLB}\)</span>, the estimator <span class="math inline">\(\bar{X}\)</span> exhausts the information in the sample and is an <strong>efficient estimator</strong> for <span class="math inline">\(\theta\)</span>.</p></li>
+<p><strong>Conclusion:</strong> Since <span class="math inline">\(\text{Var}(T(\mathbf{Y})) = \text{CRLB}\)</span>, the estimator <span class="math inline">\(\bar{Y}\)</span> exhausts the information in the sample and is an <strong>efficient estimator</strong> for <span class="math inline">\(\theta\)</span>.</p></li>
 </ol>
 </div>
 </section>
 <section id="cauchy-likelihood-r-illustration" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="cauchy-likelihood-r-illustration"><span class="header-section-number">3.2.2</span> Cauchy Likelihood (R Illustration)</h3>
 <p>To illustrate the concepts visually, we use the <strong>Cauchy distribution</strong>, known for its heavy tails. We assume a known scale of 1 and estimate the location parameter <span class="math inline">\(\theta\)</span>.</p>
-<p>The probability density function is <span class="math inline">\(f(x; \theta) = \frac{1}{\pi (1 + (x-\theta)^2)}\)</span>.</p>
+<p>The probability density function is <span class="math inline">\(f(y; \theta) = \frac{1}{\pi (1 + (y-\theta)^2)}\)</span>.</p>
 <p>The <strong>Score Function</strong> <span class="math inline">\(U(\theta)\)</span> is the derivative of the log-likelihood with respect to <span class="math inline">\(\theta\)</span>: <span class="math display">\[
-U(\theta; \mathbf{x}) = \sum_{i=1}^n \frac{2(x_i - \theta)}{1 + (x_i - \theta)^2}
+U(\theta; \mathbf{y}) = \sum_{i=1}^n \frac{2(y_i - \theta)}{1 + (y_i - \theta)^2}
 \]</span></p>
 <p>We visualize the Log-Likelihoods (dashed lines) and Score functions (solid lines) for two different sample sizes (<span class="math inline">\(n=10\)</span> and <span class="math inline">\(n=20\)</span>) using a true parameter <span class="math inline">\(\theta^* = 0\)</span>.</p>
 <ul>
@@ -476,13 +476,13 @@ U(\theta; \mathbf{x}) = \sum_{i=1}^n \frac{2(x_i - \theta)}{1 + (x_i - \theta)^2
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>theta_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(theta_true<span class="dv">-2</span>, theta_true<span class="sc">+</span><span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">300</span>) </span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Define functions for Cauchy (scale=1)</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Log Likelihood: sum( log( 1 / (pi * (1 + (x-theta)^2)) ) )</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Log Likelihood: sum( log( 1 / (pi * (1 + (y-theta)^2)) ) )</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>log_lik_fn <span class="ot">&lt;-</span> <span class="cf">function</span>(theta, data) {</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(<span class="fu">dt</span>(data <span class="sc">-</span> theta, <span class="at">df =</span> <span class="dv">1</span>, <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Score Function: Gradient of log-likelihood</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># d/d_theta [ -log(1 + (x-theta)^2) ] = 2(x-theta) / (1 + (x-theta)^2)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># d/d_theta [ -log(1 + (y-theta)^2) ] = 2(y-theta) / (1 + (y-theta)^2)</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>score_fn <span class="ot">&lt;-</span> <span class="cf">function</span>(theta, data) {</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>( (<span class="dv">2</span> <span class="sc">*</span> (data <span class="sc">-</span> theta)) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> (data <span class="sc">-</span> theta)<span class="sc">^</span><span class="dv">2</span>) )</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>}</span>
@@ -595,53 +595,53 @@ U(\theta; \mathbf{x}) = \sum_{i=1}^n \frac{2(x_i - \theta)}{1 + (x_i - \theta)^2
 <section id="bartletts-identities-mean-and-covariance-of-score-vector" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="bartletts-identities-mean-and-covariance-of-score-vector"><span class="header-section-number">3.3</span> Bartlett’s Identities: Mean and Covariance of Score Vector</h2>
 <div id="thm-score-identities" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3.1 (Bartlett’s Identities: Mean and Covariance of Score Vector)</strong></span> Let <span class="math inline">\(\{f(\mathbf{x}|\boldsymbol{\theta}) : \boldsymbol{\theta} \in \Theta\}\)</span> be a regular family of probability density functions. The following identities hold relating the moments of the score vector <span class="math inline">\(\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})\)</span> and the observed information matrix <span class="math inline">\(\mathbf{J}(\boldsymbol{\theta}; \mathbf{X})\)</span>:</p>
+<p><span class="theorem-title"><strong>Theorem 3.1 (Bartlett’s Identities: Mean and Covariance of Score Vector)</strong></span> Let <span class="math inline">\(\{f(\mathbf{y}|\boldsymbol{\theta}) : \boldsymbol{\theta} \in \Theta\}\)</span> be a regular family of probability density functions. The following identities hold relating the moments of the score vector <span class="math inline">\(\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})\)</span> and the observed information matrix <span class="math inline">\(\mathbf{J}(\boldsymbol{\theta}; \mathbf{Y})\)</span>:</p>
 <ol type="1">
 <li><p><strong>First Moment Identity:</strong> The expected score is zero vector. <span class="math display">\[
-E_{\boldsymbol{\theta}} [ \mathbf{U}(\boldsymbol{\theta}; \mathbf{X}) ] = \mathbf{0}
+E_{\boldsymbol{\theta}} [ \mathbf{U}(\boldsymbol{\theta}; \mathbf{Y}) ] = \mathbf{0}
 \]</span></p></li>
 <li><p><strong>Second Moment Identity:</strong> The expected observed information equals to the covariance of the score vector (Fisher Information). <span class="math display">\[
-\text{Cov}_{\boldsymbol{\theta}} \left( \mathbf{U}(\boldsymbol{\theta}; \mathbf{X}) \right) = E_{\boldsymbol{\theta}} [ \mathbf{J}(\boldsymbol{\theta}; \mathbf{X}) ] = \mathcal{I}(\boldsymbol{\theta})
+\text{Cov}_{\boldsymbol{\theta}} \left( \mathbf{U}(\boldsymbol{\theta}; \mathbf{Y}) \right) = E_{\boldsymbol{\theta}} [ \mathbf{J}(\boldsymbol{\theta}; \mathbf{Y}) ] = \mathcal{I}(\boldsymbol{\theta})
 \]</span></p></li>
 </ol>
 </div>
 <div id="rem-score-moments" class="proof remark">
-<p><span class="proof-title"><em>Remark 3.1</em>. </span>The only assumption in the theorem above is that the families are regular. Therefore, we do not need to assume the log-likelihood <span class="math inline">\(\ell(\boldsymbol{\theta})\)</span> is “well-behaved” (e.g., approximately quadratic or independence within <span class="math inline">\(\mathbf{X}\)</span>) for these two identities to hold.</p>
+<p><span class="proof-title"><em>Remark 3.1</em>. </span>The only assumption in the theorem above is that the families are regular. Therefore, we do not need to assume the log-likelihood <span class="math inline">\(\ell(\boldsymbol{\theta})\)</span> is “well-behaved” (e.g., approximately quadratic or independence within <span class="math inline">\(\mathbf{Y}\)</span>) for these two identities to hold.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span></p>
 <ol type="1">
-<li><p>Proof of the First Moment Identity We start with the fundamental property that a density function integrates to 1 over the sample space of <span class="math inline">\(\mathbf{X}\)</span>: <span class="math display">\[
-\int f(\mathbf{x}|\boldsymbol{\theta}) \, d\mathbf{x} = 1
+<li><p>Proof of the First Moment Identity We start with the fundamental property that a density function integrates to 1 over the sample space of <span class="math inline">\(\mathbf{Y}\)</span>: <span class="math display">\[
+\int f(\mathbf{y}|\boldsymbol{\theta}) \, d\mathbf{y} = 1
 \]</span> Differentiating both sides with respect to the parameter vector <span class="math inline">\(\boldsymbol{\theta}\)</span>: <span class="math display">\[
-\nabla_{\boldsymbol{\theta}} \int f(\mathbf{x}|\boldsymbol{\theta}) \, d\mathbf{x} = \mathbf{0}
+\nabla_{\boldsymbol{\theta}} \int f(\mathbf{y}|\boldsymbol{\theta}) \, d\mathbf{y} = \mathbf{0}
 \]</span> Assuming regularity allows us to interchange differentiation and integration: <span class="math display">\[
-\int \nabla_{\boldsymbol{\theta}} f(\mathbf{x}|\boldsymbol{\theta}) \, d\mathbf{x} = \mathbf{0}
-\]</span> Using the identity <span class="math inline">\(\nabla_{\boldsymbol{\theta}} f(\mathbf{x}|\boldsymbol{\theta}) = f(\mathbf{x}|\boldsymbol{\theta}) \nabla_{\boldsymbol{\theta}} \log f(\mathbf{x}|\boldsymbol{\theta}) = f(\mathbf{x}|\boldsymbol{\theta}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{x})\)</span>: <span class="math display">\[
-\int \mathbf{U}(\boldsymbol{\theta}; \mathbf{x}) f(\mathbf{x}|\boldsymbol{\theta}) \, d\mathbf{x} = \mathbf{0}
+\int \nabla_{\boldsymbol{\theta}} f(\mathbf{y}|\boldsymbol{\theta}) \, d\mathbf{y} = \mathbf{0}
+\]</span> Using the identity <span class="math inline">\(\nabla_{\boldsymbol{\theta}} f(\mathbf{y}|\boldsymbol{\theta}) = f(\mathbf{y}|\boldsymbol{\theta}) \nabla_{\boldsymbol{\theta}} \log f(\mathbf{y}|\boldsymbol{\theta}) = f(\mathbf{y}|\boldsymbol{\theta}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{y})\)</span>: <span class="math display">\[
+\int \mathbf{U}(\boldsymbol{\theta}; \mathbf{y}) f(\mathbf{y}|\boldsymbol{\theta}) \, d\mathbf{y} = \mathbf{0}
 \]</span> This is precisely the definition of the expectation: <span class="math display">\[
-E_{\boldsymbol{\theta}} [ \mathbf{U}(\boldsymbol{\theta}; \mathbf{X}) ] = \mathbf{0}
+E_{\boldsymbol{\theta}} [ \mathbf{U}(\boldsymbol{\theta}; \mathbf{Y}) ] = \mathbf{0}
 \]</span></p></li>
-<li><p>Proof of the Second Moment Identity We differentiate the result of the First Moment Identity <span class="math inline">\((E[\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})]=\mathbf{0})\)</span> with respect to <span class="math inline">\(\boldsymbol{\theta}^T\)</span>. <span class="math display">\[
-\nabla_{\boldsymbol{\theta}^T} \int \mathbf{U}(\boldsymbol{\theta}; \mathbf{x}) f(\mathbf{x}|\boldsymbol{\theta}) \, d\mathbf{x} = \mathbf{0}
+<li><p>Proof of the Second Moment Identity We differentiate the result of the First Moment Identity <span class="math inline">\((E[\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})]=\mathbf{0})\)</span> with respect to <span class="math inline">\(\boldsymbol{\theta}^T\)</span>. <span class="math display">\[
+\nabla_{\boldsymbol{\theta}^T} \int \mathbf{U}(\boldsymbol{\theta}; \mathbf{y}) f(\mathbf{y}|\boldsymbol{\theta}) \, d\mathbf{y} = \mathbf{0}
 \]</span> Applying the product rule inside the integral (remembering <span class="math inline">\(\mathbf{U}\)</span> is a vector): <span class="math display">\[
-\int \left[ \left( \nabla_{\boldsymbol{\theta}^T} \mathbf{U}(\boldsymbol{\theta}; \mathbf{x}) \right) f(\mathbf{x}|\boldsymbol{\theta}) + \mathbf{U}(\boldsymbol{\theta}; \mathbf{x}) \left( \nabla_{\boldsymbol{\theta}^T} f(\mathbf{x}|\boldsymbol{\theta}) \right) \right] d\mathbf{x} = \mathbf{0}
+\int \left[ \left( \nabla_{\boldsymbol{\theta}^T} \mathbf{U}(\boldsymbol{\theta}; \mathbf{y}) \right) f(\mathbf{y}|\boldsymbol{\theta}) + \mathbf{U}(\boldsymbol{\theta}; \mathbf{y}) \left( \nabla_{\boldsymbol{\theta}^T} f(\mathbf{y}|\boldsymbol{\theta}) \right) \right] d\mathbf{y} = \mathbf{0}
 \]</span></p>
 <p>We analyze the two terms in the bracket:</p>
 <ul>
-<li><strong>Term 1:</strong> <span class="math inline">\(\nabla_{\boldsymbol{\theta}^T} \mathbf{U}(\boldsymbol{\theta}; \mathbf{x})\)</span> is the Jacobian of the score, which is the Hessian of the log-likelihood, <span class="math inline">\(\nabla^2 \ell(\boldsymbol{\theta}; \mathbf{x})\)</span>. By definition, this is <span class="math inline">\(-\mathbf{J}(\boldsymbol{\theta}; \mathbf{x})\)</span>.</li>
-<li><strong>Term 2:</strong> We use the identity <span class="math inline">\(\nabla_{\boldsymbol{\theta}^T} f(\mathbf{x}|\boldsymbol{\theta}) = f(\mathbf{x}|\boldsymbol{\theta}) (\nabla_{\boldsymbol{\theta}} \log f(\mathbf{x}|\boldsymbol{\theta}))^T = f(\mathbf{x}|\boldsymbol{\theta}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{x})^T\)</span>.</li>
+<li><strong>Term 1:</strong> <span class="math inline">\(\nabla_{\boldsymbol{\theta}^T} \mathbf{U}(\boldsymbol{\theta}; \mathbf{y})\)</span> is the Jacobian of the score, which is the Hessian of the log-likelihood, <span class="math inline">\(\nabla^2 \ell(\boldsymbol{\theta}; \mathbf{y})\)</span>. By definition, this is <span class="math inline">\(-\mathbf{J}(\boldsymbol{\theta}; \mathbf{y})\)</span>.</li>
+<li><strong>Term 2:</strong> We use the identity <span class="math inline">\(\nabla_{\boldsymbol{\theta}^T} f(\mathbf{y}|\boldsymbol{\theta}) = f(\mathbf{y}|\boldsymbol{\theta}) (\nabla_{\boldsymbol{\theta}} \log f(\mathbf{y}|\boldsymbol{\theta}))^T = f(\mathbf{y}|\boldsymbol{\theta}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{y})^T\)</span>.</li>
 </ul>
 <p>Substituting these back into the integral: <span class="math display">\[
-\int \left[ -\mathbf{J}(\boldsymbol{\theta}; \mathbf{x}) f(\mathbf{x}|\boldsymbol{\theta}) + \mathbf{U}(\boldsymbol{\theta}; \mathbf{x}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{x})^T f(\mathbf{x}|\boldsymbol{\theta}) \right] d\mathbf{x} = \mathbf{0}
+\int \left[ -\mathbf{J}(\boldsymbol{\theta}; \mathbf{y}) f(\mathbf{y}|\boldsymbol{\theta}) + \mathbf{U}(\boldsymbol{\theta}; \mathbf{y}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{y})^T f(\mathbf{y}|\boldsymbol{\theta}) \right] d\mathbf{y} = \mathbf{0}
 \]</span> This simplifies to expectations: <span class="math display">\[
--E_{\boldsymbol{\theta}} [ \mathbf{J}(\boldsymbol{\theta}; \mathbf{X}) ] + E_{\boldsymbol{\theta}} [ \mathbf{U}(\boldsymbol{\theta}; \mathbf{X}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{X})^T ] = \mathbf{0}
+-E_{\boldsymbol{\theta}} [ \mathbf{J}(\boldsymbol{\theta}; \mathbf{Y}) ] + E_{\boldsymbol{\theta}} [ \mathbf{U}(\boldsymbol{\theta}; \mathbf{Y}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})^T ] = \mathbf{0}
 \]</span> Rearranging gives: <span class="math display">\[
-E_{\boldsymbol{\theta}} [ \mathbf{J}(\boldsymbol{\theta}; \mathbf{X}) ] = E_{\boldsymbol{\theta}} [ \mathbf{U}(\boldsymbol{\theta}; \mathbf{X}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{X})^T ]
-\]</span> Finally, recall the definition of the covariance matrix for a random vector with zero mean. Since <span class="math inline">\(E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})] = \mathbf{0}\)</span>, we have: <span class="math display">\[
-\text{Cov}_{\boldsymbol{\theta}}(\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})) = E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})^T] - E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})]E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})]^T = E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})\mathbf{U}(\boldsymbol{\theta}; \mathbf{X})^T]
+E_{\boldsymbol{\theta}} [ \mathbf{J}(\boldsymbol{\theta}; \mathbf{Y}) ] = E_{\boldsymbol{\theta}} [ \mathbf{U}(\boldsymbol{\theta}; \mathbf{Y}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})^T ]
+\]</span> Finally, recall the definition of the covariance matrix for a random vector with zero mean. Since <span class="math inline">\(E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})] = \mathbf{0}\)</span>, we have: <span class="math display">\[
+\text{Cov}_{\boldsymbol{\theta}}(\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})) = E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})^T] - E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})]E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})]^T = E_{\boldsymbol{\theta}}[\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})^T]
 \]</span> Therefore, we conclude: <span class="math display">\[
-\text{Cov}_{\boldsymbol{\theta}}(\mathbf{U}(\boldsymbol{\theta}; \mathbf{X}))=E_{\boldsymbol{\theta}} [ \mathbf{J}(\boldsymbol{\theta}; \mathbf{X}) ] = \mathcal{I}(\boldsymbol{\theta})
+\text{Cov}_{\boldsymbol{\theta}}(\mathbf{U}(\boldsymbol{\theta}; \mathbf{Y}))=E_{\boldsymbol{\theta}} [ \mathbf{J}(\boldsymbol{\theta}; \mathbf{Y}) ] = \mathcal{I}(\boldsymbol{\theta})
 \]</span></p></li>
 </ol>
 </div>
@@ -653,55 +653,55 @@ E_{\boldsymbol{\theta}} [ \mathbf{J}(\boldsymbol{\theta}; \mathbf{X}) ] = E_{\bo
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="the-score-covariance-identity"><span class="header-section-number">3.4.1</span> The Score Covariance Identity</h3>
 <p>The following theorem establishes a fundamental relationship between the sensitivity of an estimator’s expectation to the parameter <span class="math inline">\(\boldsymbol{\theta}\)</span> and its covariance with the Score function. This identity is the engine behind the Cramer-Rao Lower Bound.</p>
 <div id="thm-score-covariance" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3.2 (Covariance of Estimator and Score)</strong></span> Let <span class="math inline">\(T(\mathbf{X})\)</span> be any estimator with finite variance, and let <span class="math inline">\(\mathbf{U}(\boldsymbol{\theta}) = \nabla_{\boldsymbol{\theta}} \log f(\mathbf{X}|\boldsymbol{\theta})\)</span> be the Score function. Under standard regularity conditions, the covariance between the estimator and the score is equal to the derivative of the estimator’s expectation: <span class="math display">\[
-\text{Cov}_{\boldsymbol{\theta}}(T(\mathbf{X}), \mathbf{U}(\boldsymbol{\theta})) = \nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[T(\mathbf{X})]
+<p><span class="theorem-title"><strong>Theorem 3.2 (Covariance of Estimator and Score)</strong></span> Let <span class="math inline">\(T(\mathbf{Y})\)</span> be any estimator with finite variance, and let <span class="math inline">\(\mathbf{U}(\boldsymbol{\theta}) = \nabla_{\boldsymbol{\theta}} \log f(\mathbf{Y}|\boldsymbol{\theta})\)</span> be the Score function. Under standard regularity conditions, the covariance between the estimator and the score is equal to the derivative of the estimator’s expectation: <span class="math display">\[
+\text{Cov}_{\boldsymbol{\theta}}(T(\mathbf{Y}), \mathbf{U}(\boldsymbol{\theta})) = \nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[T(\mathbf{Y})]
 \]</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We evaluate the covariance term explicitly. By definition: <span class="math display">\[
 \begin{aligned}
-\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) &amp;= E_{\boldsymbol{\theta}}[T(\mathbf{X}) \mathbf{U}] - E_{\boldsymbol{\theta}}[T]E_{\boldsymbol{\theta}}[\mathbf{U}]
+\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) &amp;= E_{\boldsymbol{\theta}}[T(\mathbf{Y}) \mathbf{U}] - E_{\boldsymbol{\theta}}[T]E_{\boldsymbol{\theta}}[\mathbf{U}]
 \end{aligned}
 \]</span> Recall that the expected score is zero (<span class="math inline">\(E_{\boldsymbol{\theta}}[\mathbf{U}] = \mathbf{0}\)</span>). Thus, the second term vanishes: <span class="math display">\[
 \begin{aligned}
-\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) &amp;= E_{\boldsymbol{\theta}}\left[ T(\mathbf{X}) \nabla_{\boldsymbol{\theta}} \log f(\mathbf{X}|\boldsymbol{\theta}) \right] - m(\boldsymbol{\theta}) \cdot \mathbf{0} \\
-&amp;= \int T(\mathbf{x}) \left( \nabla_{\boldsymbol{\theta}} \log f(\mathbf{x}|\boldsymbol{\theta}) \right) f(\mathbf{x}|\boldsymbol{\theta}) \, d\mathbf{x}
+\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) &amp;= E_{\boldsymbol{\theta}}\left[ T(\mathbf{Y}) \nabla_{\boldsymbol{\theta}} \log f(\mathbf{Y}|\boldsymbol{\theta}) \right] - m(\boldsymbol{\theta}) \cdot \mathbf{0} \\
+&amp;= \int T(\mathbf{y}) \left( \nabla_{\boldsymbol{\theta}} \log f(\mathbf{y}|\boldsymbol{\theta}) \right) f(\mathbf{y}|\boldsymbol{\theta}) \, d\mathbf{y}
 \end{aligned}
 \]</span> Using the logarithmic derivative identity <span class="math inline">\((\nabla_{\boldsymbol{\theta}} \log f) f = \frac{1}{f} (\nabla_{\boldsymbol{\theta}} f) f = \nabla_{\boldsymbol{\theta}} f\)</span>: <span class="math display">\[
 \begin{aligned}
-\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) &amp;= \int T(\mathbf{x}) \nabla_{\boldsymbol{\theta}} f(\mathbf{x}|\boldsymbol{\theta}) \, d\mathbf{x}
+\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) &amp;= \int T(\mathbf{y}) \nabla_{\boldsymbol{\theta}} f(\mathbf{y}|\boldsymbol{\theta}) \, d\mathbf{y}
 \end{aligned}
 \]</span> Invoking the regularity condition that allows the interchange of derivative and integral, we move the derivative outside: <span class="math display">\[
-\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) = \nabla_{\boldsymbol{\theta}} \int T(\mathbf{x}) f(\mathbf{x}|\boldsymbol{\theta}) \, d\mathbf{x} = \nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[T(\mathbf{X})]
+\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) = \nabla_{\boldsymbol{\theta}} \int T(\mathbf{y}) f(\mathbf{y}|\boldsymbol{\theta}) \, d\mathbf{y} = \nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[T(\mathbf{Y})]
 \]</span> which yields the result: <span id="eq-cov-T-Score"><span class="math display">\[
 \boxed{\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) = \nabla m(\boldsymbol{\theta})}
 \tag{3.1}\]</span></span></p>
 </div>
 <div id="thm-crlb" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3.3 (Cramer-Rao Lower Bound for Scalar Estimator)</strong></span> Let <span class="math inline">\(\mathbf{X}\)</span> be a random variable with probability density function (or probability mass function) <span class="math inline">\(f(\mathbf{x}|\boldsymbol{\theta})\)</span>, where <span class="math inline">\(\boldsymbol{\theta} \in \Theta\)</span> is a vector unknown parameter. Let <span class="math inline">\(T(\mathbf{X})\)</span> be any estimator with finite variance, and let <span class="math inline">\(m(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}}[T(\mathbf{X})]\)</span> denote its expectation.</p>
+<p><span class="theorem-title"><strong>Theorem 3.3 (Cramer-Rao Lower Bound for Scalar Estimator)</strong></span> Let <span class="math inline">\(\mathbf{Y}\)</span> be a random variable with probability density function (or probability mass function) <span class="math inline">\(f(\mathbf{y}|\boldsymbol{\theta})\)</span>, where <span class="math inline">\(\boldsymbol{\theta} \in \Theta\)</span> is a vector unknown parameter. Let <span class="math inline">\(T(\mathbf{Y})\)</span> be any estimator with finite variance, and let <span class="math inline">\(m(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}}[T(\mathbf{Y})]\)</span> denote its expectation.</p>
 <p>Assume the following <strong>regularity conditions</strong> hold:</p>
 <ol type="1">
-<li>The support of <span class="math inline">\(\mathbf{X}\)</span>, denoted <span class="math inline">\(\mathcal{X} = \{\mathbf{x} : f(\mathbf{x}|\boldsymbol{\theta}) &gt; 0\}\)</span>, does not depend on <span class="math inline">\(\boldsymbol{\theta}\)</span>.</li>
-<li>The differentiation with respect to <span class="math inline">\(\boldsymbol{\theta}\)</span> and integration (or summation) with respect to <span class="math inline">\(\mathbf{x}\)</span> can be interchanged.</li>
+<li>The support of <span class="math inline">\(\mathbf{Y}\)</span>, denoted <span class="math inline">\(\mathcal{Y} = \{\mathbf{y} : f(\mathbf{y}|\boldsymbol{\theta}) &gt; 0\}\)</span>, does not depend on <span class="math inline">\(\boldsymbol{\theta}\)</span>.</li>
+<li>The differentiation with respect to <span class="math inline">\(\boldsymbol{\theta}\)</span> and integration (or summation) with respect to <span class="math inline">\(\mathbf{y}\)</span> can be interchanged.</li>
 </ol>
-<p>Then, the variance of <span class="math inline">\(T(\mathbf{X})\)</span> satisfies: <span class="math display">\[
-\text{Var}_{\boldsymbol{\theta}}(T(\mathbf{X})) \ge \frac{[\nabla m(\boldsymbol{\theta})]^2}{\mathcal{I}(\boldsymbol{\theta})}
-\]</span> where <span class="math inline">\(\mathcal{I}(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \left( \nabla_{\boldsymbol{\theta}} \log f(\mathbf{X}|\boldsymbol{\theta}) \right)^2 \right]\)</span> is the Fisher Information.</p>
-<p><strong>Particular Case:</strong> If <span class="math inline">\(T(\mathbf{X})\)</span> is an <strong>unbiased</strong> estimator of <span class="math inline">\(\boldsymbol{\theta}\)</span> (i.e., <span class="math inline">\(m(\boldsymbol{\theta}) = \boldsymbol{\theta}\)</span> and <span class="math inline">\(\nabla m(\boldsymbol{\theta})=\mathbf{I}\)</span>), then: <span class="math display">\[
-\text{Var}_{\boldsymbol{\theta}}(T(\mathbf{X})) \ge \frac{1}{\mathcal{I}(\boldsymbol{\theta})}
+<p>Then, the variance of <span class="math inline">\(T(\mathbf{Y})\)</span> satisfies: <span class="math display">\[
+\text{Var}_{\boldsymbol{\theta}}(T(\mathbf{Y})) \ge \frac{[\nabla m(\boldsymbol{\theta})]^2}{\mathcal{I}(\boldsymbol{\theta})}
+\]</span> where <span class="math inline">\(\mathcal{I}(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \left( \nabla_{\boldsymbol{\theta}} \log f(\mathbf{Y}|\boldsymbol{\theta}) \right)^2 \right]\)</span> is the Fisher Information.</p>
+<p><strong>Particular Case:</strong> If <span class="math inline">\(T(\mathbf{Y})\)</span> is an <strong>unbiased</strong> estimator of <span class="math inline">\(\boldsymbol{\theta}\)</span> (i.e., <span class="math inline">\(m(\boldsymbol{\theta}) = \boldsymbol{\theta}\)</span> and <span class="math inline">\(\nabla m(\boldsymbol{\theta})=\mathbf{I}\)</span>), then: <span class="math display">\[
+\text{Var}_{\boldsymbol{\theta}}(T(\mathbf{Y})) \ge \frac{1}{\mathcal{I}(\boldsymbol{\theta})}
 \]</span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{U} = \nabla_{\boldsymbol{\theta}} \log f(\mathbf{X}|\boldsymbol{\theta})\)</span> be the Score function. From the properties of the Score function under the stated regularity conditions, we know that the score has mean zero and variance equal to the Fisher Information: <span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{U} = \nabla_{\boldsymbol{\theta}} \log f(\mathbf{Y}|\boldsymbol{\theta})\)</span> be the Score function. From the properties of the Score function under the stated regularity conditions, we know that the score has mean zero and variance equal to the Fisher Information: <span class="math display">\[
 E_{\boldsymbol{\theta}}[\mathbf{U}] = \mathbf{0} \quad \text{and} \quad \text{Var}_{\boldsymbol{\theta}}(\mathbf{U}) = \mathcal{I}(\boldsymbol{\theta})
-\]</span> Consider the covariance between the estimator <span class="math inline">\(T(\mathbf{X})\)</span> and the Score <span class="math inline">\(\mathbf{U}\)</span>. By the Cauchy-Schwarz inequality: <span class="math display">\[
+\]</span> Consider the covariance between the estimator <span class="math inline">\(T(\mathbf{Y})\)</span> and the Score <span class="math inline">\(\mathbf{U}\)</span>. By the Cauchy-Schwarz inequality: <span class="math display">\[
 [\text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U})]^2 \le \text{Var}_{\boldsymbol{\theta}}(T) \text{Var}_{\boldsymbol{\theta}}(\mathbf{U})
 \]</span> Using the <strong>Score Covariance Identity</strong> (<a href="#thm-score-covariance" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>), we substitute the explicit form of the covariance: <span class="math display">\[
 \text{Cov}_{\boldsymbol{\theta}}(T, \mathbf{U}) = \nabla m(\boldsymbol{\theta})
 \]</span> Substituting this result and <span class="math inline">\(\text{Var}_{\boldsymbol{\theta}}(\mathbf{U}) = \mathcal{I}(\boldsymbol{\theta})\)</span> back into the covariance inequality: <span class="math display">\[
 [\nabla m(\boldsymbol{\theta})]^2 \le \text{Var}_{\boldsymbol{\theta}}(T) \cdot \mathcal{I}(\boldsymbol{\theta})
 \]</span> Rearranging the terms yields the desired lower bound: <span class="math display">\[
-\text{Var}_{\boldsymbol{\theta}}(T(\mathbf{X})) \ge \frac{[\nabla m(\boldsymbol{\theta})]^2}{\mathcal{I}(\boldsymbol{\theta})}
+\text{Var}_{\boldsymbol{\theta}}(T(\mathbf{Y})) \ge \frac{[\nabla m(\boldsymbol{\theta})]^2}{\mathcal{I}(\boldsymbol{\theta})}
 \]</span></p>
 </div>
 <p><a href="#fig-fisher-info" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> illustrates the relationship between the curvature of the log-likelihood (Fisher Information) and the variance of the estimator. A sharper peak implies higher information and lower variance.</p>
@@ -722,7 +722,7 @@ Figure&nbsp;3.1: Fisher Information: Curvature vs.&nbsp;Variance
 <div id="rem-crlb-generality" class="proof remark">
 <p><span class="proof-title"><em>Remark 3.2</em> (Generality of the Lower Bound). </span>The power of the Cramer-Rao Lower Bound lies in its independence from the specific method of estimation. It relies solely on the properties of the underlying probability model (specifically, the curvature of the log-likelihood function) and the bias of the estimator. Consequently, it provides a universal benchmark for precision:</p>
 <ol type="1">
-<li><strong>Fundamental Limit:</strong> It represents the limit of “extractable information” about <span class="math inline">\(\boldsymbol{\theta}\)</span> contained in the data <span class="math inline">\(\mathbf{X}\)</span>. No matter how clever the estimation algorithm is (e.g., Method of Moments, Bayes estimators, etc.), the variance cannot be reduced beyond this intrinsic bound determined by the Fisher Information.</li>
+<li><strong>Fundamental Limit:</strong> It represents the limit of “extractable information” about <span class="math inline">\(\boldsymbol{\theta}\)</span> contained in the data <span class="math inline">\(\mathbf{Y}\)</span>. No matter how clever the estimation algorithm is (e.g., Method of Moments, Bayes estimators, etc.), the variance cannot be reduced beyond this intrinsic bound determined by the Fisher Information.</li>
 <li><strong>Efficiency Standard:</strong> It allows us to define the concept of an <em>efficient estimator</em>. Any unbiased estimator that attains this lower bound is the Uniformly Minimum Variance Unbiased Estimator (UMVUE).</li>
 <li><strong>Asymptotic Justification:</strong> While finite-sample estimators may not always achieve this bound, the Maximum Likelihood Estimator (MLE) is asymptotically efficient. This means that as the sample size <span class="math inline">\(n \to \infty\)</span>, the variance of the MLE approaches the CRLB, justifying the popularity of likelihood-based inference.</li>
 </ol>
@@ -731,16 +731,16 @@ Figure&nbsp;3.1: Fisher Information: Curvature vs.&nbsp;Variance
 <section id="multivariate-cramer-rao-lower-bound" class="level3" data-number="3.4.2">
 <h3 data-number="3.4.2" class="anchored" data-anchor-id="multivariate-cramer-rao-lower-bound"><span class="header-section-number">3.4.2</span> Multivariate Cramer-Rao Lower Bound</h3>
 <div id="thm-multivariate-crlb" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3.4 (Multivariate Cramer-Rao Lower Bound)</strong></span> Let <span class="math inline">\(\mathbf{X}\)</span> be a random vector with density <span class="math inline">\(f(\mathbf{x}|\boldsymbol{\theta})\)</span>, where <span class="math inline">\(\boldsymbol{\theta} \in \mathbb{R}^p\)</span> is a vector of unknown parameters. Let <span class="math inline">\(\mathbf{T}(\mathbf{X}) \in \mathbb{R}^k\)</span> be any estimator with finite covariance matrix, and let <span class="math inline">\(\mathbf{m}(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}}[\mathbf{T}(\mathbf{X})]\)</span> denote its expectation vector.</p>
+<p><span class="theorem-title"><strong>Theorem 3.4 (Multivariate Cramer-Rao Lower Bound)</strong></span> Let <span class="math inline">\(\mathbf{Y}\)</span> be a random vector with density <span class="math inline">\(f(\mathbf{y}|\boldsymbol{\theta})\)</span>, where <span class="math inline">\(\boldsymbol{\theta} \in \mathbb{R}^p\)</span> is a vector of unknown parameters. Let <span class="math inline">\(\mathbf{T}(\mathbf{Y}) \in \mathbb{R}^k\)</span> be any estimator with finite covariance matrix, and let <span class="math inline">\(\mathbf{m}(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}}[\mathbf{T}(\mathbf{Y})]\)</span> denote its expectation vector.</p>
 <p>Let <span class="math inline">\(\mathcal{I}(\boldsymbol{\theta})\)</span> be the <span class="math inline">\(p \times p\)</span> Fisher Information Matrix: <span class="math display">\[
-\mathcal{I}(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \mathbf{U}(\boldsymbol{\theta}; \mathbf{X}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{X})^\top \right]
+\mathcal{I}(\boldsymbol{\theta}) = E_{\boldsymbol{\theta}} \left[ \mathbf{U}(\boldsymbol{\theta}; \mathbf{Y}) \mathbf{U}(\boldsymbol{\theta}; \mathbf{Y})^\top \right]
 \]</span> Let <span class="math inline">\(\mathbf{D}(\boldsymbol{\theta}) = \frac{\partial \mathbf{m}(\boldsymbol{\theta})}{\partial \boldsymbol{\theta}}\)</span> be the <span class="math inline">\(k \times p\)</span> Jacobian matrix of the expectation, where <span class="math inline">\(D_{ij} = \frac{\partial m_i}{\partial \theta_j}\)</span>.</p>
 <p>Under standard regularity conditions, the covariance matrix of <span class="math inline">\(\mathbf{T}\)</span> satisfies the inequality: <span class="math display">\[
 \text{Var}_{\boldsymbol{\theta}}(\mathbf{T}) \succeq \mathbf{D}(\boldsymbol{\theta}) [\mathcal{I}(\boldsymbol{\theta})]^{-1} \mathbf{D}(\boldsymbol{\theta})^\top
 \]</span> Here, <span class="math inline">\(\mathbf{A} \succeq \mathbf{B}\)</span> means that the matrix <span class="math inline">\(\mathbf{A} - \mathbf{B}\)</span> is positive semi-definite.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{U} = \nabla_{\boldsymbol{\theta}} \log f(\mathbf{X}|\boldsymbol{\theta})\)</span> be the <span class="math inline">\(p \times 1\)</span> Score vector. We know that <span class="math inline">\(E[\mathbf{U}] = \mathbf{0}\)</span> and <span class="math inline">\(\text{Var}(\mathbf{U}) = \mathcal{I}(\boldsymbol{\theta})\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{U} = \nabla_{\boldsymbol{\theta}} \log f(\mathbf{Y}|\boldsymbol{\theta})\)</span> be the <span class="math inline">\(p \times 1\)</span> Score vector. We know that <span class="math inline">\(E[\mathbf{U}] = \mathbf{0}\)</span> and <span class="math inline">\(\text{Var}(\mathbf{U}) = \mathcal{I}(\boldsymbol{\theta})\)</span>.</p>
 <p>We apply the multivariate extension of the <strong>Score Covariance Identity</strong> (<a href="#thm-score-covariance" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>). This identity states that the covariance between an estimator and the score vector is the Jacobian of the estimator’s expectation: <span class="math display">\[
 \text{Cov}(\mathbf{T}, \mathbf{U}) = E[\mathbf{T} \mathbf{U}^\top] = \mathbf{D}(\boldsymbol{\theta})
 \]</span></p>
@@ -759,52 +759,52 @@ Figure&nbsp;3.1: Fisher Information: Curvature vs.&nbsp;Variance
 <h3 data-number="3.4.3" class="anchored" data-anchor-id="connection-to-steins-lemma"><span class="header-section-number">3.4.3</span> Connection to Stein’s Lemma</h3>
 <p>The <strong>Score Covariance Identity</strong> (<span class="math inline">\(\text{Cov}(\mathbf{T}, \mathbf{U}) = \mathbf{D}(\boldsymbol{\theta})\)</span>) derived in the proof of the CRLB is a fundamental result that links the sensitivity of an estimator to its correlation with the score. When applied to the <strong>Normal distribution</strong>, this identity specializes to the famous <strong>Stein’s Lemma</strong>, which relates the covariance of a function and the random vector to the expected gradient of the function.</p>
 <div id="thm-steins-lemma" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3.5 (Stein’s Lemma for Scalar <span class="math inline">\(g(\mathbf{X})\)</span>)</strong></span> Let <span class="math inline">\(\mathbf{X} \sim \mathcal{N}(\boldsymbol{\theta}, \sigma^2 \mathbf{I})\)</span>, where <span class="math inline">\(\boldsymbol{\theta} \in \mathbb{R}^p\)</span> is the mean vector and <span class="math inline">\(\sigma^2 &gt; 0\)</span> is a known scalar variance. Let <span class="math inline">\(g: \mathbb{R}^p \to \mathbb{R}\)</span> be a differentiable function such that <span class="math inline">\(E[\|\nabla g(\mathbf{X})\|] &lt; \infty\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 3.5 (Stein’s Lemma for Scalar <span class="math inline">\(g(\mathbf{Y})\)</span>)</strong></span> Let <span class="math inline">\(\mathbf{Y} \sim \mathcal{N}(\boldsymbol{\theta}, \sigma^2 \mathbf{I})\)</span>, where <span class="math inline">\(\boldsymbol{\theta} \in \mathbb{R}^p\)</span> is the mean vector and <span class="math inline">\(\sigma^2 &gt; 0\)</span> is a known scalar variance. Let <span class="math inline">\(g: \mathbb{R}^p \to \mathbb{R}\)</span> be a differentiable function such that <span class="math inline">\(E[\|\nabla g(\mathbf{Y})\|] &lt; \infty\)</span>.</p>
 <p>Then, the following identity holds: <span class="math display">\[
-\text{Cov}(g(\mathbf{X}), \mathbf{X}) = \sigma^2 E[\nabla g(\mathbf{X})]
-\]</span> where <span class="math inline">\(\nabla g(\mathbf{X})\)</span> is the gradient vector of <span class="math inline">\(g\)</span> with respect to <span class="math inline">\(\mathbf{X}\)</span>.</p>
+\text{Cov}(g(\mathbf{Y}), \mathbf{Y}) = \sigma^2 E[\nabla g(\mathbf{Y})]
+\]</span> where <span class="math inline">\(\nabla g(\mathbf{Y})\)</span> is the gradient vector of <span class="math inline">\(g\)</span> with respect to <span class="math inline">\(\mathbf{Y}\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Proof via Score Covariance Identity</strong></p>
 <ol type="1">
-<li><p>The Score Function: For <span class="math inline">\(\mathbf{X} \sim \mathcal{N}(\boldsymbol{\theta}, \sigma^2 \mathbf{I})\)</span>, the log-likelihood is quadratic, and the score vector is linear in <span class="math inline">\(\mathbf{X}\)</span>: <span class="math display">\[
-\mathbf{U}(\boldsymbol{\theta}) = \nabla_{\boldsymbol{\theta}} \log f(\mathbf{x}|\boldsymbol{\theta}) = \frac{1}{\sigma^2}(\mathbf{X} - \boldsymbol{\theta})
+<li><p>The Score Function: For <span class="math inline">\(\mathbf{Y} \sim \mathcal{N}(\boldsymbol{\theta}, \sigma^2 \mathbf{I})\)</span>, the log-likelihood is quadratic, and the score vector is linear in <span class="math inline">\(\mathbf{Y}\)</span>: <span class="math display">\[
+\mathbf{U}(\boldsymbol{\theta}) = \nabla_{\boldsymbol{\theta}} \log f(\mathbf{y}|\boldsymbol{\theta}) = \frac{1}{\sigma^2}(\mathbf{Y} - \boldsymbol{\theta})
 \]</span></p></li>
-<li><p>Applying the Score Covariance Identity: From the proof of the CRLB, we established the identity <span class="math inline">\(\text{Cov}(T, \mathbf{U}) = \nabla_{\boldsymbol{\theta}} E[T]\)</span> for any statistic <span class="math inline">\(T\)</span>. Letting <span class="math inline">\(T = g(\mathbf{X})\)</span>, we substitute the Normal score <span class="math inline">\(\mathbf{U}\)</span>: <span class="math display">\[
-\text{Cov}\left( g(\mathbf{X}), \frac{\mathbf{X} - \boldsymbol{\theta}}{\sigma^2} \right) = \nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[g(\mathbf{X})]
+<li><p>Applying the Score Covariance Identity: From the proof of the CRLB, we established the identity <span class="math inline">\(\text{Cov}(T, \mathbf{U}) = \nabla_{\boldsymbol{\theta}} E[T]\)</span> for any statistic <span class="math inline">\(T\)</span>. Letting <span class="math inline">\(T = g(\mathbf{Y})\)</span>, we substitute the Normal score <span class="math inline">\(\mathbf{U}\)</span>: <span class="math display">\[
+\text{Cov}\left( g(\mathbf{Y}), \frac{\mathbf{Y} - \boldsymbol{\theta}}{\sigma^2} \right) = \nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[g(\mathbf{Y})]
 \]</span> Using the linearity of covariance, the Left-Hand Side (LHS) simplifies to: <span class="math display">\[
-\text{LHS} = \frac{1}{\sigma^2} \text{Cov}(g(\mathbf{X}), \mathbf{X})
+\text{LHS} = \frac{1}{\sigma^2} \text{Cov}(g(\mathbf{Y}), \mathbf{Y})
 \]</span></p></li>
-<li><p>Evaluating the Sensitivity (RHS): We evaluate the sensitivity of the expectation <span class="math inline">\(\nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[g(\mathbf{X})]\)</span>. Using the substitution <span class="math inline">\(\mathbf{z} = \mathbf{x} - \boldsymbol{\theta}\)</span> (which removes <span class="math inline">\(\boldsymbol{\theta}\)</span> from the density <span class="math inline">\(f\)</span> and puts it into <span class="math inline">\(g\)</span>): <span class="math display">\[
-E_{\boldsymbol{\theta}}[g(\mathbf{X})] = \int g(\mathbf{z} + \boldsymbol{\theta}) f(\mathbf{z}) \, d\mathbf{z}
-\]</span> Differentiating with respect to <span class="math inline">\(\boldsymbol{\theta}\)</span> and noting that <span class="math inline">\(\nabla_{\boldsymbol{\theta}} g(\mathbf{z} + \boldsymbol{\theta}) = \nabla_{\mathbf{x}} g(\mathbf{x})\)</span>: <span class="math display">\[
-\nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[g(\mathbf{X})] = \int \nabla g(\mathbf{z} + \boldsymbol{\theta}) f(\mathbf{z}) \, d\mathbf{z} = E[\nabla g(\mathbf{X})]
+<li><p>Evaluating the Sensitivity (RHS): We evaluate the sensitivity of the expectation <span class="math inline">\(\nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[g(\mathbf{Y})]\)</span>. Using the substitution <span class="math inline">\(\mathbf{z} = \mathbf{y} - \boldsymbol{\theta}\)</span> (which removes <span class="math inline">\(\boldsymbol{\theta}\)</span> from the density <span class="math inline">\(f\)</span> and puts it into <span class="math inline">\(g\)</span>): <span class="math display">\[
+E_{\boldsymbol{\theta}}[g(\mathbf{Y})] = \int g(\mathbf{z} + \boldsymbol{\theta}) f(\mathbf{z}) \, d\mathbf{z}
+\]</span> Differentiating with respect to <span class="math inline">\(\boldsymbol{\theta}\)</span> and noting that <span class="math inline">\(\nabla_{\boldsymbol{\theta}} g(\mathbf{z} + \boldsymbol{\theta}) = \nabla_{\mathbf{y}} g(\mathbf{y})\)</span>: <span class="math display">\[
+\nabla_{\boldsymbol{\theta}} E_{\boldsymbol{\theta}}[g(\mathbf{Y})] = \int \nabla g(\mathbf{z} + \boldsymbol{\theta}) f(\mathbf{z}) \, d\mathbf{z} = E[\nabla g(\mathbf{Y})]
 \]</span></p></li>
 <li><p>Conclusion: Equating the LHS and RHS: <span class="math display">\[
-\frac{1}{\sigma^2} \text{Cov}(g(\mathbf{X}), \mathbf{X}) = E[\nabla g(\mathbf{X})]
+\frac{1}{\sigma^2} \text{Cov}(g(\mathbf{Y}), \mathbf{Y}) = E[\nabla g(\mathbf{Y})]
 \]</span> Multiplying by <span class="math inline">\(\sigma^2\)</span> yields the result.</p></li>
 </ol>
 </div>
 </section>
 <section id="steins-lemma-multivariate-divergence-form" class="level3" data-number="3.4.4">
 <h3 data-number="3.4.4" class="anchored" data-anchor-id="steins-lemma-multivariate-divergence-form"><span class="header-section-number">3.4.4</span> Stein’s Lemma (Multivariate Divergence Form)</h3>
-<p>Let <span class="math inline">\(\mathbf{X} \sim \mathcal{N}(\boldsymbol{\theta}, \sigma^2 \mathbf{I})\)</span>, where <span class="math inline">\(\boldsymbol{\theta} \in \mathbb{R}^p\)</span> is the mean vector and <span class="math inline">\(\sigma^2 &gt; 0\)</span> is a known scalar variance. Let <span class="math inline">\(\mathbf{g}: \mathbb{R}^p \to \mathbb{R}^p\)</span> be a differentiable vector-valued function, denoted <span class="math inline">\(\mathbf{g}(\mathbf{x}) = (g_1(\mathbf{x}), \dots, g_p(\mathbf{x}))^\top\)</span>, such that <span class="math inline">\(E[| \nabla \cdot \mathbf{g}(\mathbf{X}) |] &lt; \infty\)</span>.</p>
+<p>Let <span class="math inline">\(\mathbf{Y} \sim \mathcal{N}(\boldsymbol{\theta}, \sigma^2 \mathbf{I})\)</span>, where <span class="math inline">\(\boldsymbol{\theta} \in \mathbb{R}^p\)</span> is the mean vector and <span class="math inline">\(\sigma^2 &gt; 0\)</span> is a known scalar variance. Let <span class="math inline">\(\mathbf{g}: \mathbb{R}^p \to \mathbb{R}^p\)</span> be a differentiable vector-valued function, denoted <span class="math inline">\(\mathbf{g}(\mathbf{y}) = (g_1(\mathbf{y}), \dots, g_p(\mathbf{y}))^\top\)</span>, such that <span class="math inline">\(E[| \nabla \cdot \mathbf{g}(\mathbf{Y}) |] &lt; \infty\)</span>.</p>
 <p>Then, the following identity holds: <span class="math display">\[
-E \left[ (\mathbf{X} - \boldsymbol{\theta})^\top \mathbf{g}(\mathbf{X}) \right] = \sigma^2 E \left[ \nabla \cdot \mathbf{g}(\mathbf{X}) \right]
-\]</span> where <span class="math inline">\(\nabla \cdot \mathbf{g}(\mathbf{X}) = \sum_{i=1}^p \frac{\partial g_i}{\partial x_i}\)</span> is the divergence of <span class="math inline">\(\mathbf{g}\)</span>.</p>
+E \left[ (\mathbf{Y} - \boldsymbol{\theta})^\top \mathbf{g}(\mathbf{Y}) \right] = \sigma^2 E \left[ \nabla \cdot \mathbf{g}(\mathbf{Y}) \right]
+\]</span> where <span class="math inline">\(\nabla \cdot \mathbf{g}(\mathbf{Y}) = \sum_{i=1}^p \frac{\partial g_i}{\partial y_i}\)</span> is the divergence of <span class="math inline">\(\mathbf{g}\)</span>.</p>
 </section>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Proof via Component-wise Score Identity</strong></p>
 <ol type="1">
-<li>The Score Function: The score vector for the Normal distribution is <span class="math inline">\(\mathbf{U}(\boldsymbol{\theta}) = \frac{1}{\sigma^2}(\mathbf{X} - \boldsymbol{\theta})\)</span>.</li>
-<li>Applying the Scalar Identity Component-wise: Let’s look at the <span class="math inline">\(i\)</span>-th component of the vector function, <span class="math inline">\(g_i(\mathbf{X})\)</span>. Treating <span class="math inline">\(g_i\)</span> as a scalar estimator and <span class="math inline">\(X_i\)</span> as the data, we apply the scalar score identity (or simply integration by parts on the <span class="math inline">\(i\)</span>-th coordinate): <span class="math display">\[
-\text{Cov}(g_i(\mathbf{X}), X_i) = \sigma^2 E \left[ \frac{\partial g_i(\mathbf{X})}{\partial x_i} \right]
-\]</span> Note that <span class="math inline">\(\text{Cov}(g_i(\mathbf{X}), X_i) = E[(X_i - \theta_i) g_i(\mathbf{X})]\)</span>.</li>
+<li>The Score Function: The score vector for the Normal distribution is <span class="math inline">\(\mathbf{U}(\boldsymbol{\theta}) = \frac{1}{\sigma^2}(\mathbf{Y} - \boldsymbol{\theta})\)</span>.</li>
+<li>Applying the Scalar Identity Component-wise: Let’s look at the <span class="math inline">\(i\)</span>-th component of the vector function, <span class="math inline">\(g_i(\mathbf{Y})\)</span>. Treating <span class="math inline">\(g_i\)</span> as a scalar estimator and <span class="math inline">\(Y_i\)</span> as the data, we apply the scalar score identity (or simply integration by parts on the <span class="math inline">\(i\)</span>-th coordinate): <span class="math display">\[
+\text{Cov}(g_i(\mathbf{Y}), Y_i) = \sigma^2 E \left[ \frac{\partial g_i(\mathbf{Y})}{\partial y_i} \right]
+\]</span> Note that <span class="math inline">\(\text{Cov}(g_i(\mathbf{Y}), Y_i) = E[(Y_i - \theta_i) g_i(\mathbf{Y})]\)</span>.</li>
 <li>Summing Components: We sum the identity over all <span class="math inline">\(p\)</span> dimensions: <span class="math display">\[
-\sum_{i=1}^p E \left[ (X_i - \theta_i) g_i(\mathbf{X}) \right] = \sigma^2 \sum_{i=1}^p E \left[ \frac{\partial g_i(\mathbf{X})}{\partial x_i} \right]
+\sum_{i=1}^p E \left[ (Y_i - \theta_i) g_i(\mathbf{Y}) \right] = \sigma^2 \sum_{i=1}^p E \left[ \frac{\partial g_i(\mathbf{Y})}{\partial y_i} \right]
 \]</span></li>
-<li>Vector Notation: The Left-Hand Side is the expected inner product <span class="math inline">\(E[(\mathbf{X} - \boldsymbol{\theta})^\top \mathbf{g}(\mathbf{X})]\)</span>. The Right-Hand Side is the scaled expected divergence <span class="math inline">\(\sigma^2 E[\nabla \cdot \mathbf{g}(\mathbf{X})]\)</span>. <span class="math display">\[
-E \left[ (\mathbf{X} - \boldsymbol{\theta})^\top \mathbf{g}(\mathbf{X}) \right] = \sigma^2 E \left[ \nabla \cdot \mathbf{g}(\mathbf{X}) \right]
+<li>Vector Notation: The Left-Hand Side is the expected inner product <span class="math inline">\(E[(\mathbf{Y} - \boldsymbol{\theta})^\top \mathbf{g}(\mathbf{Y})]\)</span>. The Right-Hand Side is the scaled expected divergence <span class="math inline">\(\sigma^2 E[\nabla \cdot \mathbf{g}(\mathbf{Y})]\)</span>. <span class="math display">\[
+E \left[ (\mathbf{Y} - \boldsymbol{\theta})^\top \mathbf{g}(\mathbf{Y}) \right] = \sigma^2 E \left[ \nabla \cdot \mathbf{g}(\mathbf{Y}) \right]
 \]</span></li>
 </ol>
 </div>
@@ -818,19 +818,19 @@ E \left[ (\mathbf{X} - \boldsymbol{\theta})^\top \mathbf{g}(\mathbf{X}) \right] 
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This divergence form is famous for enabling <strong>SURE</strong>. If we estimate <span class="math inline">\(\boldsymbol{\theta}\)</span> using <span class="math inline">\(\hat{\boldsymbol{\theta}} = \mathbf{X} + \mathbf{g}(\mathbf{X})\)</span>, we can estimate the Mean Squared Error (MSE) purely from the data, because Stein’s Lemma allows us to replace the unknown cross-term involving <span class="math inline">\(\boldsymbol{\theta}\)</span> with the observable divergence <span class="math inline">\(\nabla \cdot \mathbf{g}(\mathbf{X}).\)</span></p>
+<p>This divergence form is famous for enabling <strong>SURE</strong>. If we estimate <span class="math inline">\(\boldsymbol{\theta}\)</span> using <span class="math inline">\(\hat{\boldsymbol{\theta}} = \mathbf{Y} + \mathbf{g}(\mathbf{Y})\)</span>, we can estimate the Mean Squared Error (MSE) purely from the data, because Stein’s Lemma allows us to replace the unknown cross-term involving <span class="math inline">\(\boldsymbol{\theta}\)</span> with the observable divergence <span class="math inline">\(\nabla \cdot \mathbf{g}(\mathbf{Y}).\)</span></p>
 </div>
 </div>
 </section>
 <section id="differentiated-log-likelihood" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="differentiated-log-likelihood"><span class="header-section-number">3.5</span> Differentiated Log Likelihood</h2>
-<section id="mean-and-covariance-of-score-vector-uboldsymbolthetamathbfx." class="level3" data-number="3.5.1">
-<h3 data-number="3.5.1" class="anchored" data-anchor-id="mean-and-covariance-of-score-vector-uboldsymbolthetamathbfx."><span class="header-section-number">3.5.1</span> Mean and Covariance of Score Vector <span class="math inline">\(U(\boldsymbol{\theta};\mathbf{X})\)</span>.</h3>
+<section id="mean-and-covariance-of-score-vector-uboldsymbolthetamathbfy." class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="mean-and-covariance-of-score-vector-uboldsymbolthetamathbfy."><span class="header-section-number">3.5.1</span> Mean and Covariance of Score Vector <span class="math inline">\(U(\boldsymbol{\theta};\mathbf{Y})\)</span>.</h3>
 <p>We can also establish Bartlett’s identities by analyzing the properties of the likelihood ratio expectation.</p>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{X}\)</span> be a random vector with density <span class="math inline">\(f(\mathbf{x}|\boldsymbol{\theta})\)</span>. We define the function <span class="math inline">\(M(\mathbf{t})\)</span> as the expected value of the likelihood ratio between parameters <span class="math inline">\(\boldsymbol{\theta}+\mathbf{t}\)</span> and <span class="math inline">\(\boldsymbol{\theta}\)</span>, where <span class="math inline">\(\mathbf{t}\)</span> is a perturbation vector. <span class="math display">\[
-M(\mathbf{t}) = E_{\boldsymbol{\theta}} \left[ \exp\left( \ell(\boldsymbol{\theta} + \mathbf{t; X}) - \ell(\boldsymbol{\theta; X}) \right) \right]
-\]</span> Since <span class="math inline">\(E_{\boldsymbol{\theta}} \left[ \frac{f(\mathbf{X}|\boldsymbol{\theta}+\mathbf{t})}{f(\mathbf{X}|\boldsymbol{\theta})} \right] = \int f(\mathbf{x}|\boldsymbol{\theta}+\mathbf{t}) \, d\mathbf{x} = 1\)</span>, we have the identity: <span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf{Y}\)</span> be a random vector with density <span class="math inline">\(f(\mathbf{y}|\boldsymbol{\theta})\)</span>. We define the function <span class="math inline">\(M(\mathbf{t})\)</span> as the expected value of the likelihood ratio between parameters <span class="math inline">\(\boldsymbol{\theta}+\mathbf{t}\)</span> and <span class="math inline">\(\boldsymbol{\theta}\)</span>, where <span class="math inline">\(\mathbf{t}\)</span> is a perturbation vector. <span class="math display">\[
+M(\mathbf{t}) = E_{\boldsymbol{\theta}} \left[ \exp\left( \ell(\boldsymbol{\theta} + \mathbf{t; Y}) - \ell(\boldsymbol{\theta; Y}) \right) \right]
+\]</span> Since <span class="math inline">\(E_{\boldsymbol{\theta}} \left[ \frac{f(\mathbf{Y}|\boldsymbol{\theta}+\mathbf{t})}{f(\mathbf{Y}|\boldsymbol{\theta})} \right] = \int f(\mathbf{y}|\boldsymbol{\theta}+\mathbf{t}) \, d\mathbf{y} = 1\)</span>, we have the identity: <span class="math display">\[
 M(\mathbf{t}) \equiv 1 \quad \text{for all } \mathbf{t}
 \]</span> We expand the log-likelihood difference <span class="math inline">\(\Delta \ell(\mathbf{t}) = \ell(\boldsymbol{\theta} + \mathbf{t}) - \ell(\boldsymbol{\theta})\)</span> using a Taylor series around <span class="math inline">\(\mathbf{t} = \mathbf{0}\)</span>: <span class="math display">\[
 \Delta \ell(\mathbf{t}) = \mathbf{U}(\boldsymbol{\theta})^T \mathbf{t} - \frac{1}{2} \mathbf{t}^T \mathbf{J}(\boldsymbol{\theta}) \mathbf{t} + o(\|\mathbf{t}\|^2)
@@ -853,17 +853,17 @@ M(\mathbf{t}) &amp;= E_{\boldsymbol{\theta}} \left[ \exp\left( \mathbf{U}^T \mat
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span></p>
 <ol type="1">
-<li><p>Setup the Perturbed Expectation: Consider the expectation of the estimator <span class="math inline">\(\mathbf{T}(\mathbf{X})\)</span> under a slightly shifted parameter <span class="math inline">\(\boldsymbol{\theta} + \mathbf{t}\)</span>. We can express this as an expectation under the original parameter <span class="math inline">\(\boldsymbol{\theta}\)</span> using the likelihood ratio: <span class="math display">\[
-\mathbf{m}(\boldsymbol{\theta} + \mathbf{t}) = E_{\boldsymbol{\theta} + \mathbf{t}}[\mathbf{T}(\mathbf{X})] = E_{\boldsymbol{\theta}} \left[ \mathbf{T}(\mathbf{X}) \frac{f(\mathbf{X}|\boldsymbol{\theta} + \mathbf{t})}{f(\mathbf{X}|\boldsymbol{\theta})} \right]
+<li><p>Setup the Perturbed Expectation: Consider the expectation of the estimator <span class="math inline">\(\mathbf{T}(\mathbf{Y})\)</span> under a slightly shifted parameter <span class="math inline">\(\boldsymbol{\theta} + \mathbf{t}\)</span>. We can express this as an expectation under the original parameter <span class="math inline">\(\boldsymbol{\theta}\)</span> using the likelihood ratio: <span class="math display">\[
+\mathbf{m}(\boldsymbol{\theta} + \mathbf{t}) = E_{\boldsymbol{\theta} + \mathbf{t}}[\mathbf{T}(\mathbf{Y})] = E_{\boldsymbol{\theta}} \left[ \mathbf{T}(\mathbf{Y}) \frac{f(\mathbf{Y}|\boldsymbol{\theta} + \mathbf{t})}{f(\mathbf{Y}|\boldsymbol{\theta})} \right]
 \]</span> This can be written using the log-likelihood difference <span class="math inline">\(\Delta \ell = \ell(\boldsymbol{\theta} + \mathbf{t}) - \ell(\boldsymbol{\theta})\)</span>: <span class="math display">\[
-\mathbf{m}(\boldsymbol{\theta} + \mathbf{t}) = E_{\boldsymbol{\theta}} \left[ \mathbf{T}(\mathbf{X}) \exp(\Delta \ell) \right]
+\mathbf{m}(\boldsymbol{\theta} + \mathbf{t}) = E_{\boldsymbol{\theta}} \left[ \mathbf{T}(\mathbf{Y}) \exp(\Delta \ell) \right]
 \]</span></p></li>
 <li><p>Taylor Expansion (Left Side): We expand the expectation vector <span class="math inline">\(\mathbf{m}(\boldsymbol{\theta} + \mathbf{t})\)</span> around <span class="math inline">\(\mathbf{t}=\mathbf{0}\)</span>. By definition, the linear term is the Jacobian matrix <span class="math inline">\(\mathbf{D}(\boldsymbol{\theta}) = \frac{\partial \mathbf{m}}{\partial \boldsymbol{\theta}}\)</span>: <span class="math display">\[
 \mathbf{m}(\boldsymbol{\theta} + \mathbf{t}) = \mathbf{m}(\boldsymbol{\theta}) + \mathbf{D}(\boldsymbol{\theta}) \mathbf{t} + o(\|\mathbf{t}\|)
 \]</span></p></li>
 <li><p>Taylor Expansion (Right Side): We expand the likelihood ratio term <span class="math inline">\(\exp(\Delta \ell)\)</span>. Since <span class="math inline">\(\Delta \ell \approx \mathbf{U}(\boldsymbol{\theta})^T \mathbf{t}\)</span>, we have <span class="math inline">\(\exp(\Delta \ell) \approx 1 + \mathbf{U}(\boldsymbol{\theta})^T \mathbf{t}\)</span>. <span class="math display">\[
 \begin{aligned}
-E_{\boldsymbol{\theta}} \left[ \mathbf{T}(\mathbf{X}) (1 + \mathbf{U}^T \mathbf{t} + \dots) \right] &amp;= E_{\boldsymbol{\theta}}[\mathbf{T}] + E_{\boldsymbol{\theta}}[\mathbf{T} \mathbf{U}^T \mathbf{t}] + \dots \\
+E_{\boldsymbol{\theta}} \left[ \mathbf{T}(\mathbf{Y}) (1 + \mathbf{U}^T \mathbf{t} + \dots) \right] &amp;= E_{\boldsymbol{\theta}}[\mathbf{T}] + E_{\boldsymbol{\theta}}[\mathbf{T} \mathbf{U}^T \mathbf{t}] + \dots \\
 &amp;= \mathbf{m}(\boldsymbol{\theta}) + E_{\boldsymbol{\theta}}[\mathbf{T} \mathbf{U}^T] \mathbf{t} + o(\|\mathbf{t}\|)
 \end{aligned}
 \]</span></p></li>
@@ -890,25 +890,25 @@ E_{\boldsymbol{\theta}} \left[ \mathbf{T}(\mathbf{X}) (1 + \mathbf{U}^T \mathbf{
 <h2 data-number="3.6" class="anchored" data-anchor-id="exponential-families"><span class="header-section-number">3.6</span> Exponential Families</h2>
 <p>A family of probability distributions is defined by the specific mathematical way the parameters and the data interact. For most common distributions, this interaction can be factored into a form that simplifies both theoretical analysis and computational estimation.</p>
 <div id="def-exponential-family" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3.3 (Exponential Family)</strong></span> A family of probability density functions (or mass functions) <span class="math inline">\(\{f(\mathbf{x}|\boldsymbol{\theta}) : \boldsymbol{\theta} \in \Theta\}\)</span> is called a <span class="math inline">\(k\)</span>-parameter <strong>Exponential Family</strong> if it can be expressed in the following equivalent forms:</p>
+<p><span class="theorem-title"><strong>Definition 3.3 (Exponential Family)</strong></span> A family of probability density functions (or mass functions) <span class="math inline">\(\{f(\mathbf{y}|\boldsymbol{\theta}) : \boldsymbol{\theta} \in \Theta\}\)</span> is called a <span class="math inline">\(k\)</span>-parameter <strong>Exponential Family</strong> if it can be expressed in the following equivalent forms:</p>
 <ol type="1">
 <li><p><strong>Density Form</strong> The probability density function is written as:</p>
 <p><span class="math display">\[
-f(\mathbf{x}|\boldsymbol{\theta}) = h(\mathbf{x}) \exp \left( \sum_{i=1}^k \eta_i(\boldsymbol{\theta}) T_i(\mathbf{x}) - A(\boldsymbol{\theta}) \right)
+f(\mathbf{y}|\boldsymbol{\theta}) = h(\mathbf{y}) \exp \left( \sum_{i=1}^k \eta_i(\boldsymbol{\theta}) T_i(\mathbf{y}) - A(\boldsymbol{\theta}) \right)
 \]</span></p></li>
 <li><p><strong>Log-Likelihood Form</strong> By taking the natural logarithm, the log-likelihood for a single observation (or a joint sample) is:</p>
 <p><span class="math display">\[
-\ell(\boldsymbol{\theta}; \mathbf{x}) = \sum_{i=1}^k \eta_i(\boldsymbol{\theta}) T_i(\mathbf{x}) - A(\boldsymbol{\theta}) + \log h(\mathbf{x})
+\ell(\boldsymbol{\theta}; \mathbf{y}) = \sum_{i=1}^k \eta_i(\boldsymbol{\theta}) T_i(\mathbf{y}) - A(\boldsymbol{\theta}) + \log h(\mathbf{y})
 \]</span></p></li>
 </ol>
 <p>where the components are defined as:</p>
 <ol type="1">
-<li><p><strong><span class="math inline">\(h(\mathbf{x}) \ge 0\)</span></strong> The base measure, which is a function depending only on the data <span class="math inline">\(\mathbf{x}\)</span> and not on the parameter <span class="math inline">\(\boldsymbol{\theta}\)</span>.</p></li>
-<li><p><strong><span class="math inline">\(T_i(\mathbf{x})\)</span></strong> The components of the sufficient statistic vector <span class="math inline">\(\mathbf{T}(\mathbf{x}) = (T_1(\mathbf{x}), \dots, T_k(\mathbf{x}))^T\)</span>.</p></li>
+<li><p><strong><span class="math inline">\(h(\mathbf{y}) \ge 0\)</span></strong> The base measure, which is a function depending only on the data <span class="math inline">\(\mathbf{y}\)</span> and not on the parameter <span class="math inline">\(\boldsymbol{\theta}\)</span>.</p></li>
+<li><p><strong><span class="math inline">\(T_i(\mathbf{y})\)</span></strong> The components of the sufficient statistic vector <span class="math inline">\(\mathbf{T}(\mathbf{y}) = (T_1(\mathbf{y}), \dots, T_k(\mathbf{y}))^T\)</span>.</p></li>
 <li><p><strong><span class="math inline">\(\eta_i(\boldsymbol{\theta})\)</span></strong> The natural parameters (or canonical parameters) which determine how the sufficient statistics contribute to the likelihood.</p></li>
 <li><p><strong><span class="math inline">\(A(\boldsymbol{\theta})\)</span></strong> The log-partition function (or cumulant function). It is a normalization constant that ensures the density integrates to 1, defined by:</p>
 <p><span class="math display">\[
-A(\boldsymbol{\theta}) = \log \left( \int h(\mathbf{x}) \exp \left( \sum_{i=1}^k \eta_i(\boldsymbol{\theta}) T_i(\mathbf{x}) \right) d\mathbf{x} \right)
+A(\boldsymbol{\theta}) = \log \left( \int h(\mathbf{y}) \exp \left( \sum_{i=1}^k \eta_i(\boldsymbol{\theta}) T_i(\mathbf{y}) \right) d\mathbf{y} \right)
 \]</span></p></li>
 </ol>
 </div>
@@ -917,43 +917,43 @@ A(\boldsymbol{\theta}) = \log \left( \int h(\mathbf{x}) \exp \left( \sum_{i=1}^k
 <section id="exponential-distribution" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="exponential-distribution">Exponential Distribution</h4>
 <div id="exm-exponential-dist" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.2 (Exponential Distribution)</strong></span> Let <span class="math inline">\(X_1, \dots, X_n \overset{iid}{\sim} \text{Exp}(\theta)\)</span>, where <span class="math inline">\(\theta\)</span> is the scale parameter. <span class="math display">\[
-f(\mathbf{x}|\theta) = \theta^{-n} \exp\left\{ -\frac{1}{\theta} \sum_{i=1}^n x_i \right\}
+<p><span class="theorem-title"><strong>Example 3.2 (Exponential Distribution)</strong></span> Let <span class="math inline">\(Y_1, \dots, Y_n \overset{iid}{\sim} \text{Exp}(\theta)\)</span>, where <span class="math inline">\(\theta\)</span> is the scale parameter. <span class="math display">\[
+f(\mathbf{y}|\theta) = \theta^{-n} \exp\left\{ -\frac{1}{\theta} \sum_{i=1}^n y_i \right\}
 \]</span></p>
 <p>The log-likelihood is: <span class="math display">\[
-\ell(\theta; \mathbf{x}) = -\frac{1}{\theta} \sum_{i=1}^n x_i - n \log \theta
+\ell(\theta; \mathbf{y}) = -\frac{1}{\theta} \sum_{i=1}^n y_i - n \log \theta
 \]</span></p>
-<p>Identifying the components: - <span class="math inline">\(\eta_1(\theta) = -\frac{1}{\theta}\)</span> - <span class="math inline">\(T_1(\mathbf{x}) = \sum_{i=1}^n x_i\)</span> - <span class="math inline">\(A(\theta) = n \log \theta\)</span> - <span class="math inline">\(\log h(\mathbf{x}) = 0\)</span></p>
+<p>Identifying the components: - <span class="math inline">\(\eta_1(\theta) = -\frac{1}{\theta}\)</span> - <span class="math inline">\(T_1(\mathbf{y}) = \sum_{i=1}^n y_i\)</span> - <span class="math inline">\(A(\theta) = n \log \theta\)</span> - <span class="math inline">\(\log h(\mathbf{y}) = 0\)</span></p>
 </div>
 </section>
 <section id="gamma-distribution" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="gamma-distribution">Gamma Distribution</h4>
 <div id="exm-gamma-dist" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.3 (Gamma Distribution)</strong></span> Let <span class="math inline">\(X_1, \dots, X_n \overset{iid}{\sim} \text{Gamma}(\alpha, \beta)\)</span>. The density is: <span class="math display">\[
-f(\mathbf{x}|\boldsymbol{\theta}) = [\Gamma(\alpha)\beta^\alpha]^{-n} \left( \prod_{i=1}^n x_i \right)^{\alpha-1} \exp\left\{ -\frac{1}{\beta} \sum_{i=1}^n x_i \right\}
+<p><span class="theorem-title"><strong>Example 3.3 (Gamma Distribution)</strong></span> Let <span class="math inline">\(Y_1, \dots, Y_n \overset{iid}{\sim} \text{Gamma}(\alpha, \beta)\)</span>. The density is: <span class="math display">\[
+f(\mathbf{y}|\boldsymbol{\theta}) = [\Gamma(\alpha)\beta^\alpha]^{-n} \left( \prod_{i=1}^n y_i \right)^{\alpha-1} \exp\left\{ -\frac{1}{\beta} \sum_{i=1}^n y_i \right\}
 \]</span></p>
 <p>The log-likelihood is: <span class="math display">\[
-\ell(\boldsymbol{\theta}; \mathbf{x}) = (\alpha-1) \sum_{i=1}^n \log x_i - \frac{1}{\beta} \sum_{i=1}^n x_i - \left[ n \log \Gamma(\alpha) + n\alpha \log \beta \right]
+\ell(\boldsymbol{\theta}; \mathbf{y}) = (\alpha-1) \sum_{i=1}^n \log y_i - \frac{1}{\beta} \sum_{i=1}^n y_i - \left[ n \log \Gamma(\alpha) + n\alpha \log \beta \right]
 \]</span></p>
-<p>Identifying the components: - <span class="math inline">\(\eta_1(\boldsymbol{\theta}) = \alpha - 1, \quad T_1(\mathbf{x}) = \sum \log x_i\)</span> - <span class="math inline">\(\eta_2(\boldsymbol{\theta}) = -\frac{1}{\beta}, \quad T_2(\mathbf{x}) = \sum x_i\)</span> - <span class="math inline">\(A(\boldsymbol{\theta}) = n \log \Gamma(\alpha) + n\alpha \log \beta\)</span></p>
+<p>Identifying the components: - <span class="math inline">\(\eta_1(\boldsymbol{\theta}) = \alpha - 1, \quad T_1(\mathbf{y}) = \sum \log y_i\)</span> - <span class="math inline">\(\eta_2(\boldsymbol{\theta}) = -\frac{1}{\beta}, \quad T_2(\mathbf{y}) = \sum y_i\)</span> - <span class="math inline">\(A(\boldsymbol{\theta}) = n \log \Gamma(\alpha) + n\alpha \log \beta\)</span></p>
 </div>
 </section>
 <section id="beta-distribution" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="beta-distribution">Beta Distribution</h4>
 <div id="exm-beta-dist" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.4 (Beta Distribution)</strong></span> Let <span class="math inline">\(X_1, \dots, X_n \overset{iid}{\sim} \text{Beta}(a, b)\)</span> with <span class="math inline">\(\boldsymbol{\theta} = (a, b)\)</span>. <span class="math display">\[
-\ell(\boldsymbol{\theta}; \mathbf{x}) = (a-1) \sum_{i=1}^n \log x_i + (b-1) \sum_{i=1}^n \log(1-x_i) - n \log B(a, b)
+<p><span class="theorem-title"><strong>Example 3.4 (Beta Distribution)</strong></span> Let <span class="math inline">\(Y_1, \dots, Y_n \overset{iid}{\sim} \text{Beta}(a, b)\)</span> with <span class="math inline">\(\boldsymbol{\theta} = (a, b)\)</span>. <span class="math display">\[
+\ell(\boldsymbol{\theta}; \mathbf{y}) = (a-1) \sum_{i=1}^n \log y_i + (b-1) \sum_{i=1}^n \log(1-y_i) - n \log B(a, b)
 \]</span></p>
-<p>This is an exponential family with <span class="math inline">\(k=2\)</span>. - <span class="math inline">\(\eta_1 = a-1\)</span>, <span class="math inline">\(T_1 = \sum \log x_i\)</span> - <span class="math inline">\(\eta_2 = b-1\)</span>, <span class="math inline">\(T_2 = \sum \log(1-x_i)\)</span> - <span class="math inline">\(A(\boldsymbol{\theta}) = n \log B(a, b)\)</span></p>
+<p>This is an exponential family with <span class="math inline">\(k=2\)</span>. - <span class="math inline">\(\eta_1 = a-1\)</span>, <span class="math inline">\(T_1 = \sum \log y_i\)</span> - <span class="math inline">\(\eta_2 = b-1\)</span>, <span class="math inline">\(T_2 = \sum \log(1-y_i)\)</span> - <span class="math inline">\(A(\boldsymbol{\theta}) = n \log B(a, b)\)</span></p>
 </div>
 </section>
 <section id="normal-distribution" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="normal-distribution">Normal Distribution</h4>
 <div id="exm-normal-dist" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.5 (Normal Distribution)</strong></span> Let <span class="math inline">\(X_1, \dots, X_n \overset{iid}{\sim} N(\mu, \sigma^2)\)</span>. The log-likelihood is: <span class="math display">\[
-\ell(\boldsymbol{\theta}; \mathbf{x}) = \frac{\mu}{\sigma^2} \sum_{i=1}^n x_i - \frac{1}{2\sigma^2} \sum_{i=1}^n x_i^2 - \left[ \frac{n\mu^2}{2\sigma^2} + \frac{n}{2} \log(2\pi\sigma^2) \right]
+<p><span class="theorem-title"><strong>Example 3.5 (Normal Distribution)</strong></span> Let <span class="math inline">\(Y_1, \dots, Y_n \overset{iid}{\sim} N(\mu, \sigma^2)\)</span>. The log-likelihood is: <span class="math display">\[
+\ell(\boldsymbol{\theta}; \mathbf{y}) = \frac{\mu}{\sigma^2} \sum_{i=1}^n y_i - \frac{1}{2\sigma^2} \sum_{i=1}^n y_i^2 - \left[ \frac{n\mu^2}{2\sigma^2} + \frac{n}{2} \log(2\pi\sigma^2) \right]
 \]</span></p>
-<p>Identifying the components: - <span class="math inline">\(\eta_1 = \frac{\mu}{\sigma^2}\)</span>, <span class="math inline">\(T_1 = \sum x_i\)</span> - <span class="math inline">\(\eta_2 = -\frac{1}{2\sigma^2}\)</span>, <span class="math inline">\(T_2 = \sum x_i^2\)</span> - <span class="math inline">\(A(\boldsymbol{\theta}) = \frac{n\mu^2}{2\sigma^2} + n \log \sigma + \frac{n}{2} \log(2\pi)\)</span></p>
+<p>Identifying the components: - <span class="math inline">\(\eta_1 = \frac{\mu}{\sigma^2}\)</span>, <span class="math inline">\(T_1 = \sum y_i\)</span> - <span class="math inline">\(\eta_2 = -\frac{1}{2\sigma^2}\)</span>, <span class="math inline">\(T_2 = \sum y_i^2\)</span> - <span class="math inline">\(A(\boldsymbol{\theta}) = \frac{n\mu^2}{2\sigma^2} + n \log \sigma + \frac{n}{2} \log(2\pi)\)</span></p>
 </div>
 </section>
 </section>
@@ -963,9 +963,9 @@ f(\mathbf{x}|\boldsymbol{\theta}) = [\Gamma(\alpha)\beta^\alpha]^{-n} \left( \pr
 <section id="uniform-distribution" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="uniform-distribution">Uniform Distribution</h4>
 <div id="exm-uniform-dist" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.6 (Uniform Distribution)</strong></span> Let <span class="math inline">\(X \sim U(0, \theta)\)</span>. <span class="math display">\[
-\ell(\theta; x) = -\log \theta + \log I(0 &lt; x &lt; \theta)
-\]</span> The term <span class="math inline">\(\log I(0 &lt; x &lt; \theta)\)</span> couples <span class="math inline">\(x\)</span> and <span class="math inline">\(\theta\)</span> in a way that cannot be separated into a sum <span class="math inline">\(\sum \eta_i(\theta) T_i(x).\)</span></p>
+<p><span class="theorem-title"><strong>Example 3.6 (Uniform Distribution)</strong></span> Let <span class="math inline">\(Y \sim U(0, \theta)\)</span>. <span class="math display">\[
+\ell(\theta; y) = -\log \theta + \log I(0 &lt; y &lt; \theta)
+\]</span> The term <span class="math inline">\(\log I(0 &lt; y &lt; \theta)\)</span> couples <span class="math inline">\(y\)</span> and <span class="math inline">\(\theta\)</span> in a way that cannot be separated into a sum <span class="math inline">\(\sum \eta_i(\theta) T_i(y).\)</span></p>
 </div>
 </section>
 </section>
@@ -974,22 +974,22 @@ f(\mathbf{x}|\boldsymbol{\theta}) = [\Gamma(\alpha)\beta^\alpha]^{-n} \left( \pr
 <section id="means-of-sufficient-statistics-general-case" class="level4" data-number="3.6.3.1">
 <h4 data-number="3.6.3.1" class="anchored" data-anchor-id="means-of-sufficient-statistics-general-case"><span class="header-section-number">3.6.3.1</span> Means of Sufficient Statistics (General Case)</h4>
 <div id="thm-moments-exp-family" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3.6 (Means via the Score Function)</strong></span> For a regular exponential family with log-likelihood <span class="math inline">\(\ell(\boldsymbol{\theta}; \mathbf{x}) = \sum \eta_i(\boldsymbol{\theta}) T_i(\mathbf{x}) - A(\boldsymbol{\theta}) + \log h(\mathbf{x})\)</span>, the expectation of the sufficient statistics can be found by setting the expected score to zero: <span class="math display">\[
-E_{\boldsymbol{\theta}} \left[ \frac{\partial \ell(\boldsymbol{\theta}; \mathbf{X})}{\partial \theta_j} \right] = 0
+<p><span class="theorem-title"><strong>Theorem 3.6 (Means via the Score Function)</strong></span> For a regular exponential family with log-likelihood <span class="math inline">\(\ell(\boldsymbol{\theta}; \mathbf{y}) = \sum \eta_i(\boldsymbol{\theta}) T_i(\mathbf{y}) - A(\boldsymbol{\theta}) + \log h(\mathbf{y})\)</span>, the expectation of the sufficient statistics can be found by setting the expected score to zero: <span class="math display">\[
+E_{\boldsymbol{\theta}} \left[ \frac{\partial \ell(\boldsymbol{\theta}; \mathbf{Y})}{\partial \theta_j} \right] = 0
 \]</span></p>
-<p>Substituting the specific form of <span class="math inline">\(\ell(\boldsymbol{\theta}; \mathbf{X})\)</span>: <span class="math display">\[
-\sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} E[T_i(\mathbf{X})] = \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j} \quad \text{for } j=1, \dots, d
+<p>Substituting the specific form of <span class="math inline">\(\ell(\boldsymbol{\theta}; \mathbf{Y})\)</span>: <span class="math display">\[
+\sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} E[T_i(\mathbf{Y})] = \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j} \quad \text{for } j=1, \dots, d
 \]</span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The log-likelihood is: <span class="math display">\[
-\ell(\boldsymbol{\theta}; \mathbf{x}) = \sum_{i=1}^k \eta_i(\boldsymbol{\theta}) T_i(\mathbf{x}) - A(\boldsymbol{\theta}) + \log h(\mathbf{x})
+\ell(\boldsymbol{\theta}; \mathbf{y}) = \sum_{i=1}^k \eta_i(\boldsymbol{\theta}) T_i(\mathbf{y}) - A(\boldsymbol{\theta}) + \log h(\mathbf{y})
 \]</span> Differentiating with respect to <span class="math inline">\(\theta_j\)</span>: <span class="math display">\[
-\frac{\partial \ell}{\partial \theta_j} = \sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} T_i(\mathbf{x}) - \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j}
+\frac{\partial \ell}{\partial \theta_j} = \sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} T_i(\mathbf{y}) - \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j}
 \]</span> Taking the expectation and using the regularity condition <span class="math inline">\(E[\frac{\partial \ell}{\partial \theta_j}] = 0\)</span>: <span class="math display">\[
-E\left[ \sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} T_i(\mathbf{X}) - \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j} \right] = 0
+E\left[ \sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} T_i(\mathbf{Y}) - \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j} \right] = 0
 \]</span> <span class="math display">\[
-\sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} E[T_i(\mathbf{X})] = \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j}
+\sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} E[T_i(\mathbf{Y})] = \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j}
 \]</span></p>
 </div>
 </section>
@@ -998,9 +998,9 @@ E\left[ \sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta
 <div id="def-natural-parameterization" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3.4 (Natural Parameterization (Canonical Form))</strong></span> If the parameterization is chosen such that the natural parameters are the components of the parameter vector itself (i.e., <span class="math inline">\(\boldsymbol{\eta}(\boldsymbol{\theta}) = \boldsymbol{\theta}\)</span>), the exponential family is said to be in <strong>Canonical Form</strong> or <strong>Natural Parameterization</strong>.</p>
 <p>The log-likelihood for the natural parameter vector <span class="math inline">\(\boldsymbol{\eta} = (\eta_1, \dots, \eta_k)^T\)</span> simplifies to: <span class="math display">\[
-\ell(\boldsymbol{\eta}; \mathbf{x}) = \sum_{i=1}^k \eta_i T_i(\mathbf{x}) - A(\boldsymbol{\eta}) + \log h(\mathbf{x})
+\ell(\boldsymbol{\eta}; \mathbf{y}) = \sum_{i=1}^k \eta_i T_i(\mathbf{y}) - A(\boldsymbol{\eta}) + \log h(\mathbf{y})
 \]</span> or in vector notation: <span class="math display">\[
-\ell(\boldsymbol{\eta}; \mathbf{x}) = \boldsymbol{\eta}^T \mathbf{T}(\mathbf{x}) - A(\boldsymbol{\eta}) + \log h(\mathbf{x})
+\ell(\boldsymbol{\eta}; \mathbf{y}) = \boldsymbol{\eta}^T \mathbf{T}(\mathbf{y}) - A(\boldsymbol{\eta}) + \log h(\mathbf{y})
 \]</span> where <span class="math inline">\(A(\boldsymbol{\eta})\)</span> is the log-partition function.</p>
 </div>
 <div id="def-curvedexpfam" class="theorem definition">
@@ -1012,54 +1012,54 @@ E\left[ \sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta
 </div>
 <div id="exm-curved-normal-natural" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.7 (Curved Exponential Family Example)</strong></span> Consider the <span class="math inline">\(N(\theta, \theta^2)\)</span> distribution (<span class="math inline">\(d=1\)</span>). The log-likelihood is: <span class="math display">\[
-\ell(\theta; \mathbf{x}) = -\frac{1}{2\theta^2} \sum x_i^2 + \frac{1}{\theta} \sum x_i - n \log \theta - \text{const}
+\ell(\theta; \mathbf{y}) = -\frac{1}{2\theta^2} \sum y_i^2 + \frac{1}{\theta} \sum y_i - n \log \theta - \text{const}
 \]</span></p>
-<p>Here: - <span class="math inline">\(\eta_1(\theta) = -\frac{1}{2\theta^2}\)</span>, <span class="math inline">\(T_1 = \sum x_i^2\)</span> - <span class="math inline">\(\eta_2(\theta) = \frac{1}{\theta}\)</span>, <span class="math inline">\(T_2 = \sum x_i\)</span></p>
+<p>Here: - <span class="math inline">\(\eta_1(\theta) = -\frac{1}{2\theta^2}\)</span>, <span class="math inline">\(T_1 = \sum y_i^2\)</span> - <span class="math inline">\(\eta_2(\theta) = \frac{1}{\theta}\)</span>, <span class="math inline">\(T_2 = \sum y_i\)</span></p>
 <p>Since <span class="math inline">\(d=1\)</span> but <span class="math inline">\(k=2\)</span>, and <span class="math inline">\(\eta_1 = -\frac{1}{2}\eta_2^2\)</span>, the parameters are constrained to a parabola. This is a <strong>Curved Exponential Family</strong>.</p>
 </div>
 </section>
 <section id="mean-and-variance-of-sufficient-statistics" class="level4" data-number="3.6.3.3">
 <h4 data-number="3.6.3.3" class="anchored" data-anchor-id="mean-and-variance-of-sufficient-statistics"><span class="header-section-number">3.6.3.3</span> Mean and Variance of Sufficient Statistics</h4>
 <div id="thm-cumulant-generating" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3.7 (Mean and Variance of Sufficient Statistics)</strong></span> For an exponential family in canonical form, the log-partition function <span class="math inline">\(A(\boldsymbol{\eta})\)</span> acts as the <strong>Cumulant Generating Function</strong> for the sufficient statistic vector <span class="math inline">\(\mathbf{T}(\mathbf{X})\)</span>. The derivatives of <span class="math inline">\(A(\boldsymbol{\eta})\)</span> yield the moments of <span class="math inline">\(\mathbf{T}(\mathbf{X})\)</span> as follows:</p>
+<p><span class="theorem-title"><strong>Theorem 3.7 (Mean and Variance of Sufficient Statistics)</strong></span> For an exponential family in canonical form, the log-partition function <span class="math inline">\(A(\boldsymbol{\eta})\)</span> acts as the <strong>Cumulant Generating Function</strong> for the sufficient statistic vector <span class="math inline">\(\mathbf{T}(\mathbf{Y})\)</span>. The derivatives of <span class="math inline">\(A(\boldsymbol{\eta})\)</span> yield the moments of <span class="math inline">\(\mathbf{T}(\mathbf{Y})\)</span> as follows:</p>
 <ol type="1">
 <li><strong>Mean (First Derivative):</strong> <span class="math display">\[
-E[\mathbf{T}(\mathbf{X})] = \nabla A(\boldsymbol{\eta})
+E[\mathbf{T}(\mathbf{Y})] = \nabla A(\boldsymbol{\eta})
 \]</span></li>
 <li><strong>Covariance (Second Derivative):</strong> <span class="math display">\[
-\text{Var}(\mathbf{T}(\mathbf{X})) = \nabla^2 A(\boldsymbol{\eta})
+\text{Var}(\mathbf{T}(\mathbf{Y})) = \nabla^2 A(\boldsymbol{\eta})
 \]</span></li>
 </ol>
 <p><strong>Link to Fisher Information:</strong> In the canonical parameterization, the observed information matrix is constant (non-stochastic) and equals the Hessian of <span class="math inline">\(A(\boldsymbol{\eta})\)</span>. Therefore, the covariance of the sufficient statistics is exactly the Fisher Information Matrix: <span class="math display">\[
-\text{Var}(\mathbf{T}(\mathbf{X})) = \mathcal{I}(\boldsymbol{\eta})
-\]</span> This implies that <span class="math inline">\(\mathbf{T}(\mathbf{X})\)</span> is an efficient estimator for the mean parameter <span class="math inline">\(\mathbf{m}(\boldsymbol{\eta}) = E[\mathbf{T}(\mathbf{X})]\)</span>, as it achieves the Cramer-Rao Lower Bound with equality (identity link).</p>
+\text{Var}(\mathbf{T}(\mathbf{Y})) = \mathcal{I}(\boldsymbol{\eta})
+\]</span> This implies that <span class="math inline">\(\mathbf{T}(\mathbf{Y})\)</span> is an efficient estimator for the mean parameter <span class="math inline">\(\mathbf{m}(\boldsymbol{\eta}) = E[\mathbf{T}(\mathbf{Y})]\)</span>, as it achieves the Cramer-Rao Lower Bound with equality (identity link).</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><strong>Derivation</strong></p>
 <p>These results follow directly from Bartlett’s Identities (Theorem <a href="#thm-score-identities" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a>) applied to the canonical log-likelihood: <span class="math display">\[
-\ell(\boldsymbol{\eta}; \mathbf{x}) = \boldsymbol{\eta}^T \mathbf{T}(\mathbf{x}) - A(\boldsymbol{\eta}) + \log h(\mathbf{x})
+\ell(\boldsymbol{\eta}; \mathbf{y}) = \boldsymbol{\eta}^T \mathbf{T}(\mathbf{y}) - A(\boldsymbol{\eta}) + \log h(\mathbf{y})
 \]</span></p>
 <p><strong>For the Mean:</strong> The score function (gradient of <span class="math inline">\(\ell\)</span>) is: <span class="math display">\[
-\mathbf{U}(\boldsymbol{\eta}) = \nabla_{\boldsymbol{\eta}} \ell(\boldsymbol{\eta}; \mathbf{x}) = \mathbf{T}(\mathbf{x}) - \nabla A(\boldsymbol{\eta})
+\mathbf{U}(\boldsymbol{\eta}) = \nabla_{\boldsymbol{\eta}} \ell(\boldsymbol{\eta}; \mathbf{y}) = \mathbf{T}(\mathbf{y}) - \nabla A(\boldsymbol{\eta})
 \]</span> By the First Moment Identity, <span class="math inline">\(E[\mathbf{U}(\boldsymbol{\eta})] = \mathbf{0}\)</span>: <span class="math display">\[
-E[\mathbf{T}(\mathbf{X}) - \nabla A(\boldsymbol{\eta})] = \mathbf{0} \implies E[\mathbf{T}(\mathbf{X})] = \nabla A(\boldsymbol{\eta})
+E[\mathbf{T}(\mathbf{Y}) - \nabla A(\boldsymbol{\eta})] = \mathbf{0} \implies E[\mathbf{T}(\mathbf{Y})] = \nabla A(\boldsymbol{\eta})
 \]</span></p>
 <p><strong>For the Covariance:</strong> The observed information (negative Hessian of <span class="math inline">\(\ell\)</span>) is: <span class="math display">\[
-\mathbf{J}(\boldsymbol{\eta}) = -\nabla^2_{\boldsymbol{\eta}} \ell(\boldsymbol{\eta}; \mathbf{x}) = -\nabla_{\boldsymbol{\eta}} (\mathbf{T}(\mathbf{x}) - \nabla A(\boldsymbol{\eta})) = \nabla^2 A(\boldsymbol{\eta})
-\]</span> Note that <span class="math inline">\(\mathbf{T}(\mathbf{x})\)</span> is constant with respect to <span class="math inline">\(\boldsymbol{\eta}\)</span>, so its derivative vanishes. By the Second Moment Identity, <span class="math inline">\(\mathcal{I}(\boldsymbol{\eta}) = E[\mathbf{J}(\boldsymbol{\eta})] = \text{Cov}(\mathbf{U}(\boldsymbol{\eta}))\)</span>. Since <span class="math inline">\(\mathbf{U}(\boldsymbol{\eta}) = \mathbf{T}(\mathbf{X}) - \text{constant}\)</span>, <span class="math inline">\(\text{Cov}(\mathbf{U}(\boldsymbol{\eta})) = \text{Cov}(\mathbf{T}(\mathbf{X}))\)</span>. Therefore: <span class="math display">\[
-\text{Cov}(\mathbf{T}(\mathbf{X})) = E[\nabla^2 A(\boldsymbol{\eta})] = \nabla^2 A(\boldsymbol{\eta})
+\mathbf{J}(\boldsymbol{\eta}) = -\nabla^2_{\boldsymbol{\eta}} \ell(\boldsymbol{\eta}; \mathbf{y}) = -\nabla_{\boldsymbol{\eta}} (\mathbf{T}(\mathbf{y}) - \nabla A(\boldsymbol{\eta})) = \nabla^2 A(\boldsymbol{\eta})
+\]</span> Note that <span class="math inline">\(\mathbf{T}(\mathbf{y})\)</span> is constant with respect to <span class="math inline">\(\boldsymbol{\eta}\)</span>, so its derivative vanishes. By the Second Moment Identity, <span class="math inline">\(\mathcal{I}(\boldsymbol{\eta}) = E[\mathbf{J}(\boldsymbol{\eta})] = \text{Cov}(\mathbf{U}(\boldsymbol{\eta}))\)</span>. Since <span class="math inline">\(\mathbf{U}(\boldsymbol{\eta}) = \mathbf{T}(\mathbf{Y}) - \text{constant}\)</span>, <span class="math inline">\(\text{Cov}(\mathbf{U}(\boldsymbol{\eta})) = \text{Cov}(\mathbf{T}(\mathbf{Y}))\)</span>. Therefore: <span class="math display">\[
+\text{Cov}(\mathbf{T}(\mathbf{Y})) = E[\nabla^2 A(\boldsymbol{\eta})] = \nabla^2 A(\boldsymbol{\eta})
 \]</span></p>
 </div>
 <div id="rem-curved-moments" class="proof remark">
 <p><span class="proof-title"><em>Remark 3.3</em> (Application to Curved Exponential Families). </span>Theorem <a href="#thm-moments-exp-family" class="quarto-xref">Theorem&nbsp;<span>3.6</span></a> applies to both <strong>full</strong> and <strong>curved</strong> exponential families. The derivation relies only on the <strong>regularity</strong> of the family, which ensures that the expected score is zero:</p>
 <ol type="1">
-<li><p><strong>Validity of the Score Identity</strong> As long as the support of the distribution does not depend on <span class="math inline">\(\boldsymbol{\theta}\)</span>, the identity <span class="math inline">\(E_{\boldsymbol{\theta}}[\nabla_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; \mathbf{X})] = \mathbf{0}\)</span> remains valid regardless of whether the natural parameters <span class="math inline">\(\boldsymbol{\eta}\)</span> are independent or constrained.</p></li>
+<li><p><strong>Validity of the Score Identity</strong> As long as the support of the distribution does not depend on <span class="math inline">\(\boldsymbol{\theta}\)</span>, the identity <span class="math inline">\(E_{\boldsymbol{\theta}}[\nabla_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta}; \mathbf{Y})] = \mathbf{0}\)</span> remains valid regardless of whether the natural parameters <span class="math inline">\(\boldsymbol{\eta}\)</span> are independent or constrained.</p></li>
 <li><p><strong>The Resulting System of Equations</strong> In a curved exponential family, the number of parameters <span class="math inline">\(d\)</span> is less than the number of sufficient statistics <span class="math inline">\(k\)</span>. This means the theorem provides a system of <span class="math inline">\(d\)</span> equations:</p>
 <p><span class="math display">\[
-\sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} E[T_i(\mathbf{X})] = \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j}, \quad j = 1, \dots, d
+\sum_{i=1}^k \frac{\partial \eta_i(\boldsymbol{\theta})}{\partial \theta_j} E[T_i(\mathbf{Y})] = \frac{\partial A(\boldsymbol{\theta})}{\partial \theta_j}, \quad j = 1, \dots, d
 \]</span></p>
-<p>While these <span class="math inline">\(d\)</span> equations are always true, they may not be sufficient to uniquely solve for all <span class="math inline">\(k\)</span> individual expectations <span class="math inline">\(E[T_i(\mathbf{X})]\)</span> without additional information about the structure of the distribution.</p></li>
-<li><p><strong>Contrast with Canonical Form</strong> In a full exponential family in canonical form (<span class="math inline">\(\boldsymbol{\eta} = \boldsymbol{\theta}\)</span>), the Jacobian <span class="math inline">\(\partial \eta_i / \partial \theta_j\)</span> is the identity matrix, simplifying the result to the well-known <span class="math inline">\(E[T_j(\mathbf{X})] = \partial A / \partial \eta_j\)</span>. In the curved case, the expectations are “mixed” by the derivatives of the mapping <span class="math inline">\(\boldsymbol{\eta}(\boldsymbol{\theta})\)</span>.</p></li>
+<p>While these <span class="math inline">\(d\)</span> equations are always true, they may not be sufficient to uniquely solve for all <span class="math inline">\(k\)</span> individual expectations <span class="math inline">\(E[T_i(\mathbf{Y})]\)</span> without additional information about the structure of the distribution.</p></li>
+<li><p><strong>Contrast with Canonical Form</strong> In a full exponential family in canonical form (<span class="math inline">\(\boldsymbol{\eta} = \boldsymbol{\theta}\)</span>), the Jacobian <span class="math inline">\(\partial \eta_i / \partial \theta_j\)</span> is the identity matrix, simplifying the result to the well-known <span class="math inline">\(E[T_j(\mathbf{Y})] = \partial A / \partial \eta_j\)</span>. In the curved case, the expectations are “mixed” by the derivatives of the mapping <span class="math inline">\(\boldsymbol{\eta}(\boldsymbol{\theta})\)</span>.</p></li>
 </ol>
 </div>
 </section>
@@ -1068,17 +1068,17 @@ E[\mathbf{T}(\mathbf{X}) - \nabla A(\boldsymbol{\eta})] = \mathbf{0} \implies E[
 <section id="moments-of-the-binomial-distribution" class="level5 unnumbered">
 <h5 class="unnumbered anchored" data-anchor-id="moments-of-the-binomial-distribution">Moments of the Binomial Distribution</h5>
 <div id="exm-bernoulli-moments" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.8 (Moments of the Binomial Distribution)</strong></span> Consider <span class="math inline">\(n\)</span> independent coin flips <span class="math inline">\(X_1, \dots, X_n \sim \text{Bernoulli}(p)\)</span>. We find the mean and variance of <span class="math inline">\(T = \sum X_i\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3.8 (Moments of the Binomial Distribution)</strong></span> Consider <span class="math inline">\(n\)</span> independent coin flips <span class="math inline">\(Y_1, \dots, Y_n \sim \text{Bernoulli}(p)\)</span>. We find the mean and variance of <span class="math inline">\(T = \sum Y_i\)</span>.</p>
 <ol type="1">
 <li><p><strong>Log-Likelihood Form</strong> The standard log-likelihood is: <span class="math display">\[
-\ell(p; \mathbf{x}) = \log\left(\frac{p}{1-p}\right) \sum x_i + n \log(1-p)
+\ell(p; \mathbf{y}) = \log\left(\frac{p}{1-p}\right) \sum y_i + n \log(1-p)
 \]</span></p>
 <ul>
 <li>Natural Parameter: <span class="math inline">\(\eta = \log\left(\frac{p}{1-p}\right) \implies p = \frac{e^\eta}{1+e^\eta}\)</span>.</li>
 <li>Log-Partition Function: <span class="math inline">\(A(\eta) = -n \log(1-p) = n \log(1+e^\eta)\)</span>.</li>
 </ul>
 <p><strong>Canonical Log-Likelihood</strong> <span class="math inline">\(\ell(\eta)\)</span>: <span class="math display">\[
-\ell(\eta; \mathbf{x}) = \eta \left(\sum x_i\right) - n \log(1+e^\eta)
+\ell(\eta; \mathbf{y}) = \eta \left(\sum y_i\right) - n \log(1+e^\eta)
 \]</span></p></li>
 <li><p><strong>Calculating Moments</strong> <span class="math display">\[
 E[T] = \frac{\partial A}{\partial \eta} = n \frac{e^\eta}{1+e^\eta} = np
@@ -1091,17 +1091,17 @@ E[T] = \frac{\partial A}{\partial \eta} = n \frac{e^\eta}{1+e^\eta} = np
 <section id="moments-of-the-gamma-sufficient-statistic" class="level5 unnumbered">
 <h5 class="unnumbered anchored" data-anchor-id="moments-of-the-gamma-sufficient-statistic">Moments of the Gamma Sufficient Statistic</h5>
 <div id="exm-exponential-moments" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.9 (Moments of the Gamma Sufficient Statistic)</strong></span> Consider <span class="math inline">\(X_i \sim \text{Exp}(\lambda)\)</span>. We find the moments of <span class="math inline">\(T = \sum X_i\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3.9 (Moments of the Gamma Sufficient Statistic)</strong></span> Consider <span class="math inline">\(Y_i \sim \text{Exp}(\lambda)\)</span>. We find the moments of <span class="math inline">\(T = \sum Y_i\)</span>.</p>
 <ol type="1">
 <li><p><strong>Log-Likelihood Form</strong> The standard log-likelihood is: <span class="math display">\[
-\ell(\lambda; \mathbf{x}) = -\lambda \sum x_i + n \log \lambda
+\ell(\lambda; \mathbf{y}) = -\lambda \sum y_i + n \log \lambda
 \]</span></p>
 <ul>
 <li>Natural Parameter: <span class="math inline">\(\eta = -\lambda\)</span>.</li>
 <li>Log-Partition Function: <span class="math inline">\(A(\eta) = -n \log \lambda = -n \log(-\eta)\)</span>.</li>
 </ul>
 <p><strong>Canonical Log-Likelihood</strong> <span class="math inline">\(\ell(\eta)\)</span>: <span class="math display">\[
-\ell(\eta; \mathbf{x}) = \eta \left(\sum x_i\right) - \left[ -n \log(-\eta) \right] = \eta \sum x_i + n \log(-\eta)
+\ell(\eta; \mathbf{y}) = \eta \left(\sum y_i\right) - \left[ -n \log(-\eta) \right] = \eta \sum y_i + n \log(-\eta)
 \]</span></p></li>
 <li><p><strong>Calculating Moments</strong> <span class="math display">\[
 E[T] = \frac{\partial A}{\partial \eta} = -n \frac{1}{-\eta}(-1) = -\frac{n}{\eta} = \frac{n}{\lambda}
@@ -1114,10 +1114,10 @@ E[T] = \frac{\partial A}{\partial \eta} = -n \frac{1}{-\eta}(-1) = -\frac{n}{\et
 <section id="moments-of-normal-sufficient-statistics" class="level5 unnumbered">
 <h5 class="unnumbered anchored" data-anchor-id="moments-of-normal-sufficient-statistics">Moments of Normal Sufficient Statistics</h5>
 <div id="exm-normal-sufficient-moments" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.10 (Moments of Normal Sufficient Statistics)</strong></span> Consider <span class="math inline">\(X_i \sim N(\mu, \sigma^2)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3.10 (Moments of Normal Sufficient Statistics)</strong></span> Consider <span class="math inline">\(Y_i \sim N(\mu, \sigma^2)\)</span>.</p>
 <ol type="1">
 <li><p><strong>Log-Likelihood Form</strong> The standard log-likelihood is: <span class="math display">\[
-\ell(\boldsymbol{\theta}; \mathbf{x}) = \frac{\mu}{\sigma^2} \sum x_i - \frac{1}{2\sigma^2} \sum x_i^2 - \left[ \frac{n\mu^2}{2\sigma^2} + \frac{n}{2} \log(2\pi\sigma^2) \right]
+\ell(\boldsymbol{\theta}; \mathbf{y}) = \frac{\mu}{\sigma^2} \sum y_i - \frac{1}{2\sigma^2} \sum y_i^2 - \left[ \frac{n\mu^2}{2\sigma^2} + \frac{n}{2} \log(2\pi\sigma^2) \right]
 \]</span></p>
 <ul>
 <li>Natural Parameters: <span class="math inline">\(\eta_1 = \frac{\mu}{\sigma^2}, \quad \eta_2 = -\frac{1}{2\sigma^2}\)</span>.</li>
@@ -1126,26 +1126,26 @@ A(\boldsymbol{\eta}) = -\frac{n \eta_1^2}{4 \eta_2} - \frac{n}{2} \log(-2\eta_2)
 \]</span></li>
 </ul>
 <p><strong>Canonical Log-Likelihood</strong> <span class="math inline">\(\ell(\boldsymbol{\eta})\)</span>: <span class="math display">\[
-\ell(\boldsymbol{\eta}; \mathbf{x}) = \eta_1 \left(\sum x_i\right) + \eta_2 \left(\sum x_i^2\right) - \left[ -\frac{n \eta_1^2}{4 \eta_2} - \frac{n}{2} \log(-2\eta_2) \right]
+\ell(\boldsymbol{\eta}; \mathbf{y}) = \eta_1 \left(\sum y_i\right) + \eta_2 \left(\sum y_i^2\right) - \left[ -\frac{n \eta_1^2}{4 \eta_2} - \frac{n}{2} \log(-2\eta_2) \right]
 \]</span></p></li>
 <li><p><strong>First Moments (Means)</strong> <span class="math display">\[
-E[T_1] = E\left[\sum X_i\right] = \frac{\partial A}{\partial \eta_1} = -\frac{2n\eta_1}{4\eta_2} = -\frac{n\eta_1}{2\eta_2} = n\mu
+E[T_1] = E\left[\sum Y_i\right] = \frac{\partial A}{\partial \eta_1} = -\frac{2n\eta_1}{4\eta_2} = -\frac{n\eta_1}{2\eta_2} = n\mu
 \]</span> <span class="math display">\[
-E[T_2] = E\left[\sum X_i^2\right] = \frac{\partial A}{\partial \eta_2} = \frac{n\eta_1^2}{4\eta_2^2} - \frac{n}{2(-2\eta_2)}(-2) = \frac{n\eta_1^2}{4\eta_2^2} - \frac{n}{2\eta_2}
+E[T_2] = E\left[\sum Y_i^2\right] = \frac{\partial A}{\partial \eta_2} = \frac{n\eta_1^2}{4\eta_2^2} - \frac{n}{2(-2\eta_2)}(-2) = \frac{n\eta_1^2}{4\eta_2^2} - \frac{n}{2\eta_2}
 \]</span> Subbing back <span class="math inline">\(\mu, \sigma\)</span>: <span class="math display">\[
 = n\mu^2 + n\sigma^2 = n(\mu^2 + \sigma^2)
 \]</span></p></li>
 <li><p><strong>Second Moment (Covariance)</strong> <span class="math display">\[
 \text{Cov}(T_1, T_2) = \frac{\partial^2 A}{\partial \eta_1 \partial \eta_2} = \frac{\partial}{\partial \eta_2} \left( -\frac{n\eta_1}{2\eta_2} \right) = \frac{n\eta_1}{2\eta_2^2} = 2n\mu\sigma^2
 \]</span></p></li>
-<li><p><strong>Independence of</strong> <span class="math inline">\(\bar{X}\)</span> and <span class="math inline">\(S^2\)</span>: We verify that <span class="math inline">\(\text{Cov}(\bar{X}, S^2) = 0\)</span>. Express <span class="math inline">\(\bar{X}\)</span> and <span class="math inline">\(S^2\)</span> in terms of <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_2\)</span>: <span class="math display">\[
-\bar{X} = \frac{1}{n} T_1
+<li><p><strong>Independence of</strong> <span class="math inline">\(\bar{Y}\)</span> and <span class="math inline">\(S^2\)</span>: We verify that <span class="math inline">\(\text{Cov}(\bar{Y}, S^2) = 0\)</span>. Express <span class="math inline">\(\bar{Y}\)</span> and <span class="math inline">\(S^2\)</span> in terms of <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_2\)</span>: <span class="math display">\[
+\bar{Y} = \frac{1}{n} T_1
 \]</span> <span class="math display">\[
-S^2 = \frac{1}{n-1} \left( \sum X_i^2 - n\bar{X}^2 \right) = \frac{1}{n-1} \left( T_2 - \frac{1}{n} T_1^2 \right)
+S^2 = \frac{1}{n-1} \left( \sum Y_i^2 - n\bar{Y}^2 \right) = \frac{1}{n-1} \left( T_2 - \frac{1}{n} T_1^2 \right)
 \]</span></p>
 <p>Now compute the covariance (ignoring constants <span class="math inline">\(\frac{1}{n(n-1)}\)</span> for now): <span class="math display">\[
 \text{Cov}\left(T_1, T_2 - \frac{1}{n}T_1^2\right) = \text{Cov}(T_1, T_2) - \frac{1}{n} \text{Cov}(T_1, T_1^2)
-\]</span> We need <span class="math inline">\(\text{Cov}(T_1, T_1^2)\)</span>. Since <span class="math inline">\(T_1 = \sum X_i \sim N(n\mu, n\sigma^2)\)</span>, we use the property of the normal distribution that for <span class="math inline">\(Y \sim N(\theta, \tau^2)\)</span>, <span class="math inline">\(\text{Cov}(Y, Y^2) = 2\theta \tau^2\)</span>. Here <span class="math inline">\(\theta = n\mu\)</span> and <span class="math inline">\(\tau^2 = n\sigma^2\)</span>: <span class="math display">\[
+\]</span> We need <span class="math inline">\(\text{Cov}(T_1, T_1^2)\)</span>. Since <span class="math inline">\(T_1 = \sum Y_i \sim N(n\mu, n\sigma^2)\)</span>, we use the property of the normal distribution that for <span class="math inline">\(W \sim N(\theta, \tau^2)\)</span>, <span class="math inline">\(\text{Cov}(W, W^2) = 2\theta \tau^2\)</span>. Here <span class="math inline">\(\theta = n\mu\)</span> and <span class="math inline">\(\tau^2 = n\sigma^2\)</span>: <span class="math display">\[
 \text{Cov}(T_1, T_1^2) = 2(n\mu)(n\sigma^2) = 2n^2\mu\sigma^2
 \]</span> Substituting this back into the expression: <span class="math display">\[
 \text{Cov}\left(T_1, T_2 - \frac{1}{n}T_1^2\right) = \underbrace{2n\mu\sigma^2}_{\text{From Part 3}} - \frac{1}{n} (2n^2\mu\sigma^2) = 2n\mu\sigma^2 - 2n\mu\sigma^2 = 0
@@ -1156,16 +1156,16 @@ S^2 = \frac{1}{n-1} \left( \sum X_i^2 - n\bar{X}^2 \right) = \frac{1}{n-1} \left
 <section id="moments-of-the-curved-normal-ntheta-theta2" class="level5 unnumbered">
 <h5 class="unnumbered anchored" data-anchor-id="moments-of-the-curved-normal-ntheta-theta2">Moments of the Curved Normal <span class="math inline">\(N(\theta, \theta^2)\)</span></h5>
 <div id="exm-curved-normal-moments" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3.11 (Moments of the Curved Normal <span class="math inline">\(N(\theta, \theta^2)\)</span>)</strong></span> Consider a sample <span class="math inline">\(X_1, \dots, X_n \overset{iid}{\sim} N(\theta, \theta^2)\)</span>. This is a curved exponential family with <span class="math inline">\(d=1\)</span> parameter and <span class="math inline">\(k=2\)</span> sufficient statistics.</p>
+<p><span class="theorem-title"><strong>Example 3.11 (Moments of the Curved Normal <span class="math inline">\(N(\theta, \theta^2)\)</span>)</strong></span> Consider a sample <span class="math inline">\(Y_1, \dots, Y_n \overset{iid}{\sim} N(\theta, \theta^2)\)</span>. This is a curved exponential family with <span class="math inline">\(d=1\)</span> parameter and <span class="math inline">\(k=2\)</span> sufficient statistics.</p>
 <ol type="1">
 <li><p><strong>Log-Likelihood Components</strong> The log-likelihood is given by:</p>
 <p><span class="math display">\[
-\ell(\theta; \mathbf{x}) = -\frac{1}{2\theta^2} \sum x_i^2 + \frac{1}{\theta} \sum x_i - n \log \theta - \text{const}
+\ell(\theta; \mathbf{y}) = -\frac{1}{2\theta^2} \sum y_i^2 + \frac{1}{\theta} \sum y_i - n \log \theta - \text{const}
 \]</span></p>
 <p>From this, we identify:</p>
 <ul>
 <li>Natural parameters: <span class="math inline">\(\eta_1(\theta) = -1/(2\theta^2)\)</span> and <span class="math inline">\(\eta_2(\theta) = 1/\theta\)</span>.</li>
-<li>Sufficient statistics: <span class="math inline">\(T_1 = \sum X_i^2\)</span> and <span class="math inline">\(T_2 = \sum X_i\)</span>.</li>
+<li>Sufficient statistics: <span class="math inline">\(T_1 = \sum Y_i^2\)</span> and <span class="math inline">\(T_2 = \sum Y_i\)</span>.</li>
 <li>Log-partition function: <span class="math inline">\(A(\theta) = n \log \theta\)</span>.</li>
 </ul></li>
 <li><p><strong>Applying the Theorem</strong> Since <span class="math inline">\(d=1\)</span>, we have one equation from the score identity <span class="math inline">\(\partial A / \partial \theta = \sum (\partial \eta_i / \partial \theta) E[T_i]\)</span>:</p>
@@ -1180,13 +1180,13 @@ S^2 = \frac{1}{n-1} \left( \sum X_i^2 - n\bar{X}^2 \right) = \frac{1}{n-1} \left
 </ul></li>
 <li><p><strong>Solving the System</strong> Substituting these into the equation:</p>
 <p><span class="math display">\[
-\frac{n}{\theta} = \frac{1}{\theta^3} E\left[\sum X_i^2\right] - \frac{1}{\theta^2} E\left[\sum X_i\right]
+\frac{n}{\theta} = \frac{1}{\theta^3} E\left[\sum Y_i^2\right] - \frac{1}{\theta^2} E\left[\sum Y_i\right]
 \]</span></p>
 <p>Multiplying by <span class="math inline">\(\theta^3\)</span> gives:</p>
 <p><span class="math display">\[
-n\theta^2 = E\left[\sum X_i^2\right] - \theta E\left[\sum X_i\right]
+n\theta^2 = E\left[\sum Y_i^2\right] - \theta E\left[\sum Y_i\right]
 \]</span></p>
-<p>We can verify this using the known moments <span class="math inline">\(E[X_i] = \theta\)</span> and <span class="math inline">\(E[X_i^2] = \text{Var}(X) + (E[X])^2 = \theta^2 + \theta^2 = 2\theta^2\)</span>:</p>
+<p>We can verify this using the known moments <span class="math inline">\(E[Y_i] = \theta\)</span> and <span class="math inline">\(E[Y_i^2] = \text{Var}(Y) + (E[Y])^2 = \theta^2 + \theta^2 = 2\theta^2\)</span>:</p>
 <p><span class="math display">\[
 n\theta^2 = (2n\theta^2) - \theta(n\theta) = 2n\theta^2 - n\theta^2 = n\theta^2
 \]</span></p>
@@ -1325,7 +1325,7 @@ Figure&nbsp;3.2: Simulated Poisson regression data (<span class="math inline">\(
 \mathbf{X}^\top (\mathbf{y} - \hat{\boldsymbol{\mu}}) = \mathbf{0}
 \]</span></p>
 <p>Comparing this to the Poisson regression result, where the estimated mean is <span class="math inline">\(\hat{\boldsymbol{\lambda}} = \boldsymbol{\lambda}(\hat{\boldsymbol{\beta}})\)</span>, we see that the canonical link function forces the exact same algebraic condition. In both settings, the estimating equations demand that the raw residual vector—whether it is <span class="math inline">\(\mathbf{y} - \hat{\boldsymbol{\mu}}\)</span> for the Gaussian case or <span class="math inline">\(\mathbf{y} - \hat{\boldsymbol{\lambda}}\)</span> for the Poisson case—must be strictly orthogonal to every column of the design matrix <span class="math inline">\(\mathbf{X}\)</span>.</p>
-<p>Geometrically, this establishes that the maximum likelihood estimates obtained via a canonical link ensure the residuals are orthogonal to the column space of <span class="math inline">\(\mathbf{X}\)</span>, denoted as <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>. The moment-matching property of the canonical exponential family thereby elegantly preserves the fundamental projection-based geometry of standard linear models, extending it into the broader framework of Generalized Linear Models.</p>
+<p>Geometrically, this establishes that the maximum likelihood estimates obtained via a canonical link ensure the residuals are orthogonal to the column space of <span class="math inline">\(\mathbf{Y}\)</span>, denoted as <span class="math inline">\(\mathcal{C}(\mathbf{Y})\)</span>. The moment-matching property of the canonical exponential family thereby elegantly preserves the fundamental projection-based geometry of standard linear models, extending it into the broader framework of Generalized Linear Models.</p>
 
 
 </section>

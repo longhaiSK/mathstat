@@ -49,13 +49,16 @@ Longhai Li is a professor at the University of Saskatchewan in Canada. He receiv
 
 ## Notation and Symbols {.unnumbered}
 
-Throughout this document, we use **boldface lowercase** letters (e.g., $\mathbf{x}$) to denote vectors and **boldface uppercase** letters (e.g., $\mathbf{X}$, $\mathbf{I}$) to denote matrices. Scalar variables and parameters are written in standard italics (e.g., $x$, $\theta$).
+Throughout this document, we use **boldface lowercase** letters (e.g., $\mathbf{y}$) to denote vectors and **boldface uppercase** letters (e.g., $\mathbf{X}$, $\mathbf{I}$) to denote matrices; a boldface uppercase $\mathbf{Y}$ also denotes a random data vector. Scalar variables and parameters are written in standard italics (e.g., $y$, $\theta$).
+
+Data are written $y_1, y_2, \ldots, y_n$, in models with or without covariates, so that the notation carries over directly to regression; $x$ is reserved for covariates (predictors).
 
 | Symbol | Description |
 |:---|:---|
 | **Variables & Parameters** |  |
-| $x$, $X$ | Scalar random variable or observation |
-| $\mathbf{x}$, $\mathbf{X}$ | Vector random variable or observation column vector |
+| $y$, $Y$ | Scalar observation and the random variable it is drawn from |
+| $\mathbf{y}$, $\mathbf{Y}$ | Observed data vector $(y_1, \ldots, y_n)^\top$ and its random counterpart |
+| $x$, $\mathbf{x}_i$, $\mathbf{X}$ | Covariate, covariate vector of case $i$, and the design matrix (regression models) |
 | $\theta$ | Scalar unknown parameter |
 | $\boldsymbol{\theta}$ | Vector of unknown parameters, $\boldsymbol{\theta} \in \mathbb{R}^p$ |
 | $\Theta$ | Parameter space |
@@ -63,10 +66,10 @@ Throughout this document, we use **boldface lowercase** letters (e.g., $\mathbf{
 | $\mathbf{I}_p$ | Identity matrix of size $p \times p$ |
 |  |  |
 | **Functions & Operators** |  |
-| $f(x|\theta)$ | Probability density function (pdf) or probability mass function (pmf) |
-| $\ell(\boldsymbol{\theta})$ | Log-likelihood function, $\ell(\boldsymbol{\theta}) = \log f(\mathbf{x}|\boldsymbol{\theta})$ |
-| $E^{\mathbf{X}|\boldsymbol{\theta}}[\cdot]$ or $E_{\boldsymbol{\theta}}[\cdot]$ | Expectation w.r.t. $\mathbf{X}$ conditional on $\boldsymbol{\theta}$ |
-| $\text{Var}^{\mathbf{X}|\boldsymbol{\theta}}(\cdot)$ or $\text{Var}_{\boldsymbol{\theta}}(\cdot)$ | Variance (or Covariance Matrix) w.r.t. $\mathbf{X}$ conditional on $\boldsymbol{\theta}$ |
+| $f(y|\theta)$ | Probability density function (pdf) or probability mass function (pmf) |
+| $\ell(\boldsymbol{\theta})$ | Log-likelihood function, $\ell(\boldsymbol{\theta}) = \log f(\mathbf{y}|\boldsymbol{\theta})$ |
+| $E^{\mathbf{Y}|\boldsymbol{\theta}}[\cdot]$ or $E_{\boldsymbol{\theta}}[\cdot]$ | Expectation w.r.t. $\mathbf{Y}$ conditional on $\boldsymbol{\theta}$ |
+| $\text{Var}^{\mathbf{Y}|\boldsymbol{\theta}}(\cdot)$ or $\text{Var}_{\boldsymbol{\theta}}(\cdot)$ | Variance (or Covariance Matrix) w.r.t. $\mathbf{Y}$ conditional on $\boldsymbol{\theta}$ |
 | $\text{Cov}_{\boldsymbol{\theta}}(\cdot, \cdot)$ | Covariance between two random variables or vectors |
 | $\mathbf{A}^\top$ or $\mathbf{A}^T$ | Transpose of vector or matrix $\mathbf{A}$ |
 | $\text{tr}(\mathbf{A})$ | Trace of matrix $\mathbf{A}$ (sum of diagonal elements) |
@@ -83,8 +86,8 @@ Throughout this document, we use **boldface lowercase** letters (e.g., $\mathbf{
 | $\mathbf{U}(\boldsymbol{\theta})$ | Score vector, $\nabla_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta})$ |
 | $\mathbf{J}(\boldsymbol{\theta})$ | Observed Information matrix, $-\nabla^2_{\boldsymbol{\theta}} \ell(\boldsymbol{\theta})$ |
 | $\mathcal{I}(\boldsymbol{\theta})$ | Fisher Information matrix, $E[\mathbf{U}\mathbf{U}^\top] = E[\mathbf{J}]$ |
-| $T(\mathbf{X})$ | Estimator or statistic |
-| $m(\boldsymbol{\theta})$ | Expectation of an estimator, $E[T(\mathbf{X})]$ |
+| $T(\mathbf{Y})$ | Estimator or statistic |
+| $m(\boldsymbol{\theta})$ | Expectation of an estimator, $E[T(\mathbf{Y})]$ |
 | $\mathbf{D}(\boldsymbol{\theta})$ | Jacobian of the expectation vector $m(\boldsymbol{\theta})$ |
 
 

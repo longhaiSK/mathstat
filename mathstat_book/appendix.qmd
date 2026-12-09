@@ -8,7 +8,7 @@ format:
 1.  **R.A. Fisher (1922, 1925)**
     * *Affiliation:* Rothamsted / University College London (UCL)
     * *Connection:* The "father" of the field; his work at UCL influenced the entire next generation, including Rao and Pearson.
-    * **Contribution:** Fisher formally defined **Likelihood** as a function distinct from probability ($L(\theta; x)$ vs $f(x; \theta)$). He introduced the **Maximum Likelihood Estimator (MLE)**, derived the **Fisher Information** measure, and established the asymptotic efficiency of MLEs.
+    * **Contribution:** Fisher formally defined **Likelihood** as a function distinct from probability ($L(\theta; y)$ vs $f(y; \theta)$). He introduced the **Maximum Likelihood Estimator (MLE)**, derived the **Fisher Information** measure, and established the asymptotic efficiency of MLEs.
 
 2.  **J. Neyman & E.S. Pearson (1928, 1933)**
     * *Affiliations:* UC Berkeley (Neyman) / UCL (Pearson)
