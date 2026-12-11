@@ -25,7 +25,7 @@
     "href": "syllabi/syllabus2027.html#times-and-places",
     "title": "STAT 850/442 Statistical Inference (Univ. of Saskatchewan, 2027 Winter)",
     "section": "Times and Places",
-    "text": "Times and Places\n\nLectures: TTH 11:30-12:50, MCLN 42.1\nOffice Hours: TBA with Students\nNo lab"
+    "text": "Times and Places\n\nLectures: TTH 11:30-12:50, MCLN 242.1\nOffice Hours: TBA with Students\nNo lab"
   },
   {
     "objectID": "syllabi/syllabus2027.html#textbook-and-course-materials",
@@ -39,7 +39,7 @@
     "href": "syllabi/syllabus2027.html#tentative-schedule",
     "title": "STAT 850/442 Statistical Inference (Univ. of Saskatchewan, 2027 Winter)",
     "section": "Tentative Schedule",
-    "text": "Tentative Schedule\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDate\nAcademic Week\nTopic\nTask\n\n\n\n\nJan 04\n1\n1. Introduction: Likelihood Function, and MLE\nCourse Starts (Jan 06)\n\n\nJan 11\n2\n2. Likelihood Theory: Sufficient Statistic\n\n\n\nJan 18\n3\n3. Likelihood Theory: Bartlett's Identities, CR Lower Bound\n\n\n\nJan 25\n4\n3. Likelihood Theory: Exponential Families\n\n\n\nFeb 01\n5\n4. Maximum Likelihood Estimation: Score, Fisher Information, Newton-Raphson Methods\n\n\n\nFeb 08\n6\n4. Maximum Likelihood Estimation: Asymptotics of MLE, AIC, Deep Learning\nAssignment 1 due\n\n\nFeb 15\nN/A\n—\nReading Week – No classes\n\n\nFeb 22\n7\n5. Hypothesis Testing: NP Lemma, Monotone Likelihood Test, Likelihood-based Tests\nMidterm (during class)\n\n\nMar 01\n8\n6. Uniformly Minimum Variance Unbiased Tests: Complete Statistic, UMVUE\n\n\n\nMar 08\n9\n7. Decision Theory: Risk, Minimaxity Theorem\nAssignment 2 due\n\n\nMar 15\n10\n7. Bayesian Inference: Posterior, Bayes Rules, Bayes Risk\n\n\n\nMar 22\n11\n7. Bayesian Inference: Minimax Rules, James-Stein Estimator\n\n\n\nMar 29\n12\n7. Bayesian Inference: Empirical Bayes, Hierarchical Bayesian, MCMC, Case Study\n\n\n\nApr 05\n13\nReview\nAssignment 3 dueCourse Ends (Apr 08)\n\n\n\n\n\n\n\n\n\n\n\n\n\nImportant\n\n\n\nThe schedule may change depending on the course pace. The exact assignment and test dates are given on Canvas."
+    "text": "Tentative Schedule\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDate\nAcademic Week\nTopic\nTask\n\n\n\n\nJan 04\n1\n1. Likelihood Functions\nCourse Starts (Jan 05)\n\n\nJan 11\n2\n2. Sufficient Statistic\n\n\n\nJan 18\n3\n3. Bartlett's Identities, CR Lower Bound\n\n\n\nJan 25\n4\n3. Exponential Families\n\n\n\nFeb 01\n5\n4. Score and Fisher Information\n\n\n\nFeb 08\n6\n4. Asymptotics of MLE, AIC, Deep Learning\nAssignment 1 due\n\n\nFeb 15\nN/A\n—\nReading Week – No classes\n\n\nFeb 22\n7\n5. NP Lemma, LRT\nMidterm (during class)\n\n\nMar 01\n8\n6. UMVUE\n\n\n\nMar 08\n9\n7. Decision Theory\nAssignment 2 due\n\n\nMar 15\n10\n7. Posterior, Bayes Rules\n\n\n\nMar 22\n11\n7. Minimax Rules, James-Stein Estimator\n\n\n\nMar 29\n12\n7. Empirical Bayes, and MCMC\n\n\n\nApr 05\n13\nReview\nAssignment 3 dueCourse Ends (Apr 06)\n\n\n\n\n\n\n\n\n\n\n\n\n\nImportant\n\n\n\nThe schedule may change depending on the course pace. The exact assignment and test dates are given on Canvas."
   },
   {
     "objectID": "syllabi/syllabus2027.html#learning-outcomes",

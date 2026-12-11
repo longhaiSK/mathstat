@@ -1,7 +1,10 @@
 ---
 title: "STAT 850/442 Statistical Inference (Univ. of Saskatchewan, 2027 Winter)"
 engine: knitr
-format: profweb-html
+format: 
+  profweb-typst: default
+  profweb-html: default
+
 ---
 
 ```{=html}
@@ -30,7 +33,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
 * Email: longhai.li@usask.ca.
 
 ## Times and Places
-* **Lectures:** TTH 11:30-12:50, MCLN 42.1
+* **Lectures:** TTH 11:30-12:50, MCLN 242.1
 * **Office Hours:** TBA with Students
 * **No lab**
 
@@ -51,23 +54,23 @@ This course requires a strong command of multivariate calculus, alongside a rigo
 ::: {.cell-output-display}
 
 ```{=html}
-<div id="bnlggwchvv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#bnlggwchvv table {
+<div id="ksxpoeevqe" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ksxpoeevqe table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#bnlggwchvv thead, #bnlggwchvv tbody, #bnlggwchvv tfoot, #bnlggwchvv tr, #bnlggwchvv td, #bnlggwchvv th {
+#ksxpoeevqe thead, #ksxpoeevqe tbody, #ksxpoeevqe tfoot, #ksxpoeevqe tr, #ksxpoeevqe td, #ksxpoeevqe th {
   border-style: none;
 }
 
-#bnlggwchvv p {
+#ksxpoeevqe p {
   margin: 0;
   padding: 0;
 }
 
-#bnlggwchvv .gt_table {
+#ksxpoeevqe .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -93,12 +96,12 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-left-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_caption {
+#ksxpoeevqe .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#bnlggwchvv .gt_title {
+#ksxpoeevqe .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -110,7 +113,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-bottom-width: 0;
 }
 
-#bnlggwchvv .gt_subtitle {
+#ksxpoeevqe .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -122,7 +125,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-top-width: 0;
 }
 
-#bnlggwchvv .gt_heading {
+#ksxpoeevqe .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -134,13 +137,13 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-right-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_bottom_border {
+#ksxpoeevqe .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_col_headings {
+#ksxpoeevqe .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -155,7 +158,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-right-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_col_heading {
+#ksxpoeevqe .gt_col_heading {
   color: #333333;
   background-color: #F0F0F0;
   font-size: 100%;
@@ -175,7 +178,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   overflow-x: hidden;
 }
 
-#bnlggwchvv .gt_column_spanner_outer {
+#ksxpoeevqe .gt_column_spanner_outer {
   color: #333333;
   background-color: #F0F0F0;
   font-size: 100%;
@@ -187,15 +190,15 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 4px;
 }
 
-#bnlggwchvv .gt_column_spanner_outer:first-child {
+#ksxpoeevqe .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#bnlggwchvv .gt_column_spanner_outer:last-child {
+#ksxpoeevqe .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#bnlggwchvv .gt_column_spanner {
+#ksxpoeevqe .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -207,11 +210,11 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   width: 100%;
 }
 
-#bnlggwchvv .gt_spanner_row {
+#ksxpoeevqe .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#bnlggwchvv .gt_group_heading {
+#ksxpoeevqe .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -237,7 +240,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   text-align: left;
 }
 
-#bnlggwchvv .gt_empty_group_heading {
+#ksxpoeevqe .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -252,15 +255,15 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   vertical-align: middle;
 }
 
-#bnlggwchvv .gt_from_md > :first-child {
+#ksxpoeevqe .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#bnlggwchvv .gt_from_md > :last-child {
+#ksxpoeevqe .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#bnlggwchvv .gt_row {
+#ksxpoeevqe .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -279,7 +282,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   overflow-x: hidden;
 }
 
-#bnlggwchvv .gt_stub {
+#ksxpoeevqe .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -292,7 +295,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#bnlggwchvv .gt_stub_row_group {
+#ksxpoeevqe .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -306,15 +309,15 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   vertical-align: top;
 }
 
-#bnlggwchvv .gt_row_group_first td {
+#ksxpoeevqe .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#bnlggwchvv .gt_row_group_first th {
+#ksxpoeevqe .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#bnlggwchvv .gt_summary_row {
+#ksxpoeevqe .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -324,16 +327,16 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#bnlggwchvv .gt_first_summary_row {
+#ksxpoeevqe .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_first_summary_row.thick {
+#ksxpoeevqe .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#bnlggwchvv .gt_last_summary_row {
+#ksxpoeevqe .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -343,7 +346,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-bottom-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_grand_summary_row {
+#ksxpoeevqe .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -353,7 +356,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#bnlggwchvv .gt_first_grand_summary_row {
+#ksxpoeevqe .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -363,7 +366,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-top-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_last_grand_summary_row_top {
+#ksxpoeevqe .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -373,11 +376,11 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-bottom-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_striped {
+#ksxpoeevqe .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#bnlggwchvv .gt_table_body {
+#ksxpoeevqe .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -386,7 +389,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-bottom-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_footnotes {
+#ksxpoeevqe .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -400,7 +403,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-right-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_footnote {
+#ksxpoeevqe .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -409,7 +412,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#bnlggwchvv .gt_sourcenotes {
+#ksxpoeevqe .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -423,7 +426,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   border-right-color: #D3D3D3;
 }
 
-#bnlggwchvv .gt_sourcenote {
+#ksxpoeevqe .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -431,72 +434,72 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   padding-right: 5px;
 }
 
-#bnlggwchvv .gt_left {
+#ksxpoeevqe .gt_left {
   text-align: left;
 }
 
-#bnlggwchvv .gt_center {
+#ksxpoeevqe .gt_center {
   text-align: center;
 }
 
-#bnlggwchvv .gt_right {
+#ksxpoeevqe .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#bnlggwchvv .gt_font_normal {
+#ksxpoeevqe .gt_font_normal {
   font-weight: normal;
 }
 
-#bnlggwchvv .gt_font_bold {
+#ksxpoeevqe .gt_font_bold {
   font-weight: bold;
 }
 
-#bnlggwchvv .gt_font_italic {
+#ksxpoeevqe .gt_font_italic {
   font-style: italic;
 }
 
-#bnlggwchvv .gt_super {
+#ksxpoeevqe .gt_super {
   font-size: 65%;
 }
 
-#bnlggwchvv .gt_footnote_marks {
+#ksxpoeevqe .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#bnlggwchvv .gt_asterisk {
+#ksxpoeevqe .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#bnlggwchvv .gt_indent_1 {
+#ksxpoeevqe .gt_indent_1 {
   text-indent: 5px;
 }
 
-#bnlggwchvv .gt_indent_2 {
+#ksxpoeevqe .gt_indent_2 {
   text-indent: 10px;
 }
 
-#bnlggwchvv .gt_indent_3 {
+#ksxpoeevqe .gt_indent_3 {
   text-indent: 15px;
 }
 
-#bnlggwchvv .gt_indent_4 {
+#ksxpoeevqe .gt_indent_4 {
   text-indent: 20px;
 }
 
-#bnlggwchvv .gt_indent_5 {
+#ksxpoeevqe .gt_indent_5 {
   text-indent: 25px;
 }
 
-#bnlggwchvv .katex-display {
+#ksxpoeevqe .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#bnlggwchvv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ksxpoeevqe div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -518,27 +521,27 @@ This course requires a strong command of multivariate calculus, alongside a rigo
   <tbody class="gt_table_body">
     <tr><td headers="Date" class="gt_row gt_left">Jan 04</td>
 <td headers="Acad_Week" class="gt_row gt_center">1</td>
-<td headers="Topic" class="gt_row gt_left">1. Introduction: Likelihood Function, and MLE</td>
-<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="KipDb3Vyc2UgU3RhcnRzIChKYW4gMDYpKio="><span class='gt_from_md'><strong>Course Starts (Jan 06)</strong></span></span></td></tr>
+<td headers="Topic" class="gt_row gt_left">1. Likelihood Functions</td>
+<td headers="Task" class="gt_row gt_left"><span data-qmd-base64="KipDb3Vyc2UgU3RhcnRzIChKYW4gMDUpKio="><span class='gt_from_md'><strong>Course Starts (Jan 05)</strong></span></span></td></tr>
     <tr><td headers="Date" class="gt_row gt_left gt_striped">Jan 11</td>
 <td headers="Acad_Week" class="gt_row gt_center gt_striped">2</td>
-<td headers="Topic" class="gt_row gt_left gt_striped">2. Likelihood Theory: Sufficient Statistic</td>
+<td headers="Topic" class="gt_row gt_left gt_striped">2. Sufficient Statistic</td>
 <td headers="Task" class="gt_row gt_left gt_striped"></td></tr>
     <tr><td headers="Date" class="gt_row gt_left">Jan 18</td>
 <td headers="Acad_Week" class="gt_row gt_center">3</td>
-<td headers="Topic" class="gt_row gt_left">3. Likelihood Theory: Bartlett's Identities, CR Lower Bound</td>
+<td headers="Topic" class="gt_row gt_left">3. Bartlett's Identities, CR Lower Bound</td>
 <td headers="Task" class="gt_row gt_left"></td></tr>
     <tr><td headers="Date" class="gt_row gt_left gt_striped">Jan 25</td>
 <td headers="Acad_Week" class="gt_row gt_center gt_striped">4</td>
-<td headers="Topic" class="gt_row gt_left gt_striped">3. Likelihood Theory: Exponential Families</td>
+<td headers="Topic" class="gt_row gt_left gt_striped">3. Exponential Families</td>
 <td headers="Task" class="gt_row gt_left gt_striped"></td></tr>
     <tr><td headers="Date" class="gt_row gt_left">Feb 01</td>
 <td headers="Acad_Week" class="gt_row gt_center">5</td>
-<td headers="Topic" class="gt_row gt_left">4. Maximum Likelihood Estimation: Score, Fisher Information, Newton-Raphson Methods</td>
+<td headers="Topic" class="gt_row gt_left">4. Score and Fisher Information</td>
 <td headers="Task" class="gt_row gt_left"></td></tr>
     <tr><td headers="Date" class="gt_row gt_left gt_striped">Feb 08</td>
 <td headers="Acad_Week" class="gt_row gt_center gt_striped">6</td>
-<td headers="Topic" class="gt_row gt_left gt_striped">4. Maximum Likelihood Estimation: Asymptotics of MLE, AIC, Deep Learning</td>
+<td headers="Topic" class="gt_row gt_left gt_striped">4. Asymptotics of MLE, AIC, Deep Learning</td>
 <td headers="Task" class="gt_row gt_left gt_striped"><span data-qmd-base64="KipBc3NpZ25tZW50IDEgZHVlKio="><span class='gt_from_md'><strong>Assignment 1 due</strong></span></span></td></tr>
     <tr><td headers="Date" class="gt_row gt_left" style="background-color: #D1E7DD; font-style: italic; font-weight: bold;">Feb 15</td>
 <td headers="Acad_Week" class="gt_row gt_center" style="background-color: #D1E7DD; font-style: italic; font-weight: bold;">N/A</td>
@@ -546,32 +549,32 @@ This course requires a strong command of multivariate calculus, alongside a rigo
 <td headers="Task" class="gt_row gt_left" style="background-color: #D1E7DD; font-style: italic; font-weight: bold;"><span data-qmd-base64="KipSZWFkaW5nIFdlZWsg4oCTIE5vIGNsYXNzZXMqKg=="><span class='gt_from_md'><strong>Reading Week – No classes</strong></span></span></td></tr>
     <tr><td headers="Date" class="gt_row gt_left gt_striped">Feb 22</td>
 <td headers="Acad_Week" class="gt_row gt_center gt_striped">7</td>
-<td headers="Topic" class="gt_row gt_left gt_striped">5. Hypothesis Testing: NP Lemma, Monotone Likelihood Test, Likelihood-based Tests</td>
+<td headers="Topic" class="gt_row gt_left gt_striped">5. NP Lemma, LRT</td>
 <td headers="Task" class="gt_row gt_left gt_striped"><span data-qmd-base64="KipNaWR0ZXJtIChkdXJpbmcgY2xhc3MpKio="><span class='gt_from_md'><strong>Midterm (during class)</strong></span></span></td></tr>
     <tr><td headers="Date" class="gt_row gt_left">Mar 01</td>
 <td headers="Acad_Week" class="gt_row gt_center">8</td>
-<td headers="Topic" class="gt_row gt_left">6. Uniformly Minimum Variance Unbiased Tests: Complete Statistic, UMVUE</td>
+<td headers="Topic" class="gt_row gt_left">6. UMVUE</td>
 <td headers="Task" class="gt_row gt_left"></td></tr>
     <tr><td headers="Date" class="gt_row gt_left gt_striped">Mar 08</td>
 <td headers="Acad_Week" class="gt_row gt_center gt_striped">9</td>
-<td headers="Topic" class="gt_row gt_left gt_striped">7. Decision Theory: Risk, Minimaxity Theorem</td>
+<td headers="Topic" class="gt_row gt_left gt_striped">7. Decision Theory</td>
 <td headers="Task" class="gt_row gt_left gt_striped"><span data-qmd-base64="KipBc3NpZ25tZW50IDIgZHVlKio="><span class='gt_from_md'><strong>Assignment 2 due</strong></span></span></td></tr>
     <tr><td headers="Date" class="gt_row gt_left">Mar 15</td>
 <td headers="Acad_Week" class="gt_row gt_center">10</td>
-<td headers="Topic" class="gt_row gt_left">7. Bayesian Inference: Posterior, Bayes Rules, Bayes Risk</td>
+<td headers="Topic" class="gt_row gt_left">7. Posterior, Bayes Rules</td>
 <td headers="Task" class="gt_row gt_left"></td></tr>
     <tr><td headers="Date" class="gt_row gt_left gt_striped">Mar 22</td>
 <td headers="Acad_Week" class="gt_row gt_center gt_striped">11</td>
-<td headers="Topic" class="gt_row gt_left gt_striped">7. Bayesian Inference: Minimax Rules, James-Stein Estimator</td>
+<td headers="Topic" class="gt_row gt_left gt_striped">7. Minimax Rules, James-Stein Estimator</td>
 <td headers="Task" class="gt_row gt_left gt_striped"></td></tr>
     <tr><td headers="Date" class="gt_row gt_left">Mar 29</td>
 <td headers="Acad_Week" class="gt_row gt_center">12</td>
-<td headers="Topic" class="gt_row gt_left">7. Bayesian Inference: Empirical Bayes, Hierarchical Bayesian, MCMC, Case Study</td>
+<td headers="Topic" class="gt_row gt_left">7. Empirical Bayes, and MCMC</td>
 <td headers="Task" class="gt_row gt_left"></td></tr>
     <tr><td headers="Date" class="gt_row gt_left gt_striped">Apr 05</td>
 <td headers="Acad_Week" class="gt_row gt_center gt_striped">13</td>
 <td headers="Topic" class="gt_row gt_left gt_striped">Review</td>
-<td headers="Task" class="gt_row gt_left gt_striped"><span data-qmd-base64="KipBc3NpZ25tZW50IDMgZHVlKio8YnI+KipDb3Vyc2UgRW5kcyAoQXByIDA4KSoq"><span class='gt_from_md'><strong>Assignment 3 due</strong><br><strong>Course Ends (Apr 08)</strong></span></span></td></tr>
+<td headers="Task" class="gt_row gt_left gt_striped"><span data-qmd-base64="KipBc3NpZ25tZW50IDMgZHVlKio8YnI+KipDb3Vyc2UgRW5kcyAoQXByIDA2KSoq"><span class='gt_from_md'><strong>Assignment 3 due</strong><br><strong>Course Ends (Apr 06)</strong></span></span></td></tr>
   </tbody>
   
 </table>
@@ -596,23 +599,23 @@ After completing this course, students are expected to grasp the following knowl
 ::: {.cell-output-display}
 
 ```{=html}
-<div id="eauswutkpd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#eauswutkpd table {
+<div id="lyuwgfnrjy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lyuwgfnrjy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#eauswutkpd thead, #eauswutkpd tbody, #eauswutkpd tfoot, #eauswutkpd tr, #eauswutkpd td, #eauswutkpd th {
+#lyuwgfnrjy thead, #lyuwgfnrjy tbody, #lyuwgfnrjy tfoot, #lyuwgfnrjy tr, #lyuwgfnrjy td, #lyuwgfnrjy th {
   border-style: none;
 }
 
-#eauswutkpd p {
+#lyuwgfnrjy p {
   margin: 0;
   padding: 0;
 }
 
-#eauswutkpd .gt_table {
+#lyuwgfnrjy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -638,12 +641,12 @@ After completing this course, students are expected to grasp the following knowl
   border-left-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_caption {
+#lyuwgfnrjy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#eauswutkpd .gt_title {
+#lyuwgfnrjy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -655,7 +658,7 @@ After completing this course, students are expected to grasp the following knowl
   border-bottom-width: 0;
 }
 
-#eauswutkpd .gt_subtitle {
+#lyuwgfnrjy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -667,7 +670,7 @@ After completing this course, students are expected to grasp the following knowl
   border-top-width: 0;
 }
 
-#eauswutkpd .gt_heading {
+#lyuwgfnrjy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -679,13 +682,13 @@ After completing this course, students are expected to grasp the following knowl
   border-right-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_bottom_border {
+#lyuwgfnrjy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_col_headings {
+#lyuwgfnrjy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -700,7 +703,7 @@ After completing this course, students are expected to grasp the following knowl
   border-right-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_col_heading {
+#lyuwgfnrjy .gt_col_heading {
   color: #333333;
   background-color: #E0E0E0;
   font-size: 100%;
@@ -720,7 +723,7 @@ After completing this course, students are expected to grasp the following knowl
   overflow-x: hidden;
 }
 
-#eauswutkpd .gt_column_spanner_outer {
+#lyuwgfnrjy .gt_column_spanner_outer {
   color: #333333;
   background-color: #E0E0E0;
   font-size: 100%;
@@ -732,15 +735,15 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 4px;
 }
 
-#eauswutkpd .gt_column_spanner_outer:first-child {
+#lyuwgfnrjy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#eauswutkpd .gt_column_spanner_outer:last-child {
+#lyuwgfnrjy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#eauswutkpd .gt_column_spanner {
+#lyuwgfnrjy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -752,11 +755,11 @@ After completing this course, students are expected to grasp the following knowl
   width: 100%;
 }
 
-#eauswutkpd .gt_spanner_row {
+#lyuwgfnrjy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#eauswutkpd .gt_group_heading {
+#lyuwgfnrjy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -782,7 +785,7 @@ After completing this course, students are expected to grasp the following knowl
   text-align: left;
 }
 
-#eauswutkpd .gt_empty_group_heading {
+#lyuwgfnrjy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -797,15 +800,15 @@ After completing this course, students are expected to grasp the following knowl
   vertical-align: middle;
 }
 
-#eauswutkpd .gt_from_md > :first-child {
+#lyuwgfnrjy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#eauswutkpd .gt_from_md > :last-child {
+#lyuwgfnrjy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#eauswutkpd .gt_row {
+#lyuwgfnrjy .gt_row {
   padding-top: 5px;
   padding-bottom: 5px;
   padding-left: 5px;
@@ -824,7 +827,7 @@ After completing this course, students are expected to grasp the following knowl
   overflow-x: hidden;
 }
 
-#eauswutkpd .gt_stub {
+#lyuwgfnrjy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -837,7 +840,7 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#eauswutkpd .gt_stub_row_group {
+#lyuwgfnrjy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -851,15 +854,15 @@ After completing this course, students are expected to grasp the following knowl
   vertical-align: top;
 }
 
-#eauswutkpd .gt_row_group_first td {
+#lyuwgfnrjy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#eauswutkpd .gt_row_group_first th {
+#lyuwgfnrjy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#eauswutkpd .gt_summary_row {
+#lyuwgfnrjy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -869,16 +872,16 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#eauswutkpd .gt_first_summary_row {
+#lyuwgfnrjy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_first_summary_row.thick {
+#lyuwgfnrjy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#eauswutkpd .gt_last_summary_row {
+#lyuwgfnrjy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -888,7 +891,7 @@ After completing this course, students are expected to grasp the following knowl
   border-bottom-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_grand_summary_row {
+#lyuwgfnrjy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -898,7 +901,7 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#eauswutkpd .gt_first_grand_summary_row {
+#lyuwgfnrjy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -908,7 +911,7 @@ After completing this course, students are expected to grasp the following knowl
   border-top-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_last_grand_summary_row_top {
+#lyuwgfnrjy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -918,11 +921,11 @@ After completing this course, students are expected to grasp the following knowl
   border-bottom-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_striped {
+#lyuwgfnrjy .gt_striped {
   background-color: #F5F5F5;
 }
 
-#eauswutkpd .gt_table_body {
+#lyuwgfnrjy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -931,7 +934,7 @@ After completing this course, students are expected to grasp the following knowl
   border-bottom-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_footnotes {
+#lyuwgfnrjy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -945,7 +948,7 @@ After completing this course, students are expected to grasp the following knowl
   border-right-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_footnote {
+#lyuwgfnrjy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -954,7 +957,7 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#eauswutkpd .gt_sourcenotes {
+#lyuwgfnrjy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -968,7 +971,7 @@ After completing this course, students are expected to grasp the following knowl
   border-right-color: #D3D3D3;
 }
 
-#eauswutkpd .gt_sourcenote {
+#lyuwgfnrjy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -976,72 +979,72 @@ After completing this course, students are expected to grasp the following knowl
   padding-right: 5px;
 }
 
-#eauswutkpd .gt_left {
+#lyuwgfnrjy .gt_left {
   text-align: left;
 }
 
-#eauswutkpd .gt_center {
+#lyuwgfnrjy .gt_center {
   text-align: center;
 }
 
-#eauswutkpd .gt_right {
+#lyuwgfnrjy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#eauswutkpd .gt_font_normal {
+#lyuwgfnrjy .gt_font_normal {
   font-weight: normal;
 }
 
-#eauswutkpd .gt_font_bold {
+#lyuwgfnrjy .gt_font_bold {
   font-weight: bold;
 }
 
-#eauswutkpd .gt_font_italic {
+#lyuwgfnrjy .gt_font_italic {
   font-style: italic;
 }
 
-#eauswutkpd .gt_super {
+#lyuwgfnrjy .gt_super {
   font-size: 65%;
 }
 
-#eauswutkpd .gt_footnote_marks {
+#lyuwgfnrjy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#eauswutkpd .gt_asterisk {
+#lyuwgfnrjy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#eauswutkpd .gt_indent_1 {
+#lyuwgfnrjy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#eauswutkpd .gt_indent_2 {
+#lyuwgfnrjy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#eauswutkpd .gt_indent_3 {
+#lyuwgfnrjy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#eauswutkpd .gt_indent_4 {
+#lyuwgfnrjy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#eauswutkpd .gt_indent_5 {
+#lyuwgfnrjy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#eauswutkpd .katex-display {
+#lyuwgfnrjy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#eauswutkpd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#lyuwgfnrjy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

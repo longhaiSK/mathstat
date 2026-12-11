@@ -1,7 +1,10 @@
 ---
 title: "STAT 850/442 Statistical Inference (Univ. of Saskatchewan, 2027 Winter)"
 engine: knitr
-format: profweb-html
+format: 
+  profweb-typst: default
+  profweb-html: default
+
 ---
 
 ```{=html}
@@ -13,6 +16,11 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+```
+
+```{=typst}
+#show table: set par(justify: false)
+#show table: set text(hyphenate: false)
 ```
 
 
@@ -30,7 +38,7 @@ This course requires a strong command of multivariate calculus, alongside a rigo
 * Email: longhai.li@usask.ca.
 
 ## Times and Places
-* **Lectures:** TTH 11:30-12:50, MCLN 42.1
+* **Lectures:** TTH 11:30-12:50, MCLN 242.1
 * **Office Hours:** TBA with Students
 * **No lab**
 
@@ -58,9 +66,9 @@ library(dplyr)
 library(tibble)
 
 # 1. SETUP DATES
-start_date <- as.Date("2027-01-06")
+start_date <- as.Date("2027-01-05")
 break_date <- as.Date("2027-02-15")
-end_date   <- as.Date("2027-04-08")
+end_date   <- as.Date("2027-04-06")
 
 # Helper function to find the Monday of the week for any given date
 get_monday <- function(d) { d - as.numeric(format(d, "%u")) + 1 }
@@ -75,20 +83,20 @@ term_dates <- seq(from = first_monday, to = last_monday, by = "week")
 # 2. DEFINE COURSE TOPICS & TASKS (IN ORDER)
 # These will be sequentially filled into any week that is NOT a break week.
 content_list <- tribble(
-  ~Topic,                                                                                ~Base_Task,
-  "1. Introduction: Likelihood Function, and MLE",                                       "",
-  "2. Likelihood Theory: Sufficient Statistic",                                          "",
-  "3. Likelihood Theory: Bartlett's Identities, CR Lower Bound",                         "",
-  "3. Likelihood Theory: Exponential Families",                                          "",
-  "4. Maximum Likelihood Estimation: Score, Fisher Information, Newton-Raphson Methods", "",
-  "4. Maximum Likelihood Estimation: Asymptotics of MLE, AIC, Deep Learning",            "**Assignment 1 due**",
-  "5. Hypothesis Testing: NP Lemma, Monotone Likelihood Test, Likelihood-based Tests",   "**Midterm (during class)**",
-  "6. Uniformly Minimum Variance Unbiased Tests: Complete Statistic, UMVUE",             "",
-  "7. Decision Theory: Risk, Minimaxity Theorem",                                        "**Assignment 2 due**",
-  "7. Bayesian Inference: Posterior, Bayes Rules, Bayes Risk",                           "",
-  "7. Bayesian Inference: Minimax Rules, James-Stein Estimator",                         "",
-  "7. Bayesian Inference: Empirical Bayes, Hierarchical Bayesian, MCMC, Case Study",     "",
-  "Review",                                                                              "**Assignment 3 due**"
+  ~Topic,                                      ~Base_Task,
+  "1. Likelihood Functions",                   "",
+  "2. Sufficient Statistic",                   "",
+  "3. Bartlett's Identities, CR Lower Bound",  "",
+  "3. Exponential Families",                   "",
+  "4. Score and Fisher Information",           "",
+  "4. Asymptotics of MLE, AIC, Deep Learning", "**Assignment 1 due**",
+  "5. NP Lemma, LRT",                          "**Midterm (during class)**",
+  "6. UMVUE",                                  "",
+  "7. Decision Theory",                        "**Assignment 2 due**",
+  "7. Posterior, Bayes Rules",                 "",
+  "7. Minimax Rules, James-Stein Estimator",   "",
+  "7. Empirical Bayes, and MCMC",              "",
+  "Review",                                    "**Assignment 3 due**"
 )
 
 # 3. BUILD THE SCHEDULE DYNAMICALLY
@@ -135,14 +143,14 @@ schedule_data <- do.call(rbind, schedule_list)
 # Find the start week and append the start date note
 start_idx <- which(schedule_data$Date_Val == first_monday)
 if (length(start_idx) > 0) {
-  prefix <- ifelse(schedule_data$Task[start_idx] == "", "", paste0(schedule_data$Task[start_idx], "<br>"))
+  prefix <- ifelse(schedule_data$Task[start_idx] == "", "", paste0(schedule_data$Task[start_idx], "\n\n"))
   schedule_data$Task[start_idx] <- paste0(prefix, "**Course Starts (", format(start_date, "%b %d"), ")**")
 }
 
 # Find the end week and append the end date note
 end_idx <- which(schedule_data$Date_Val == last_monday)
 if (length(end_idx) > 0) {
-  prefix <- ifelse(schedule_data$Task[end_idx] == "", "", paste0(schedule_data$Task[end_idx], "<br>"))
+  prefix <- ifelse(schedule_data$Task[end_idx] == "", "", paste0(schedule_data$Task[end_idx], "\n\n"))
   schedule_data$Task[end_idx] <- paste0(prefix, "**Course Ends (", format(end_date, "%b %d"), ")**")
 }
 
@@ -158,7 +166,7 @@ gt_tbl <- schedule_data %>%
   
   # Format column labels
   cols_label(
-    Acad_Week = md("**Academic Week**"),
+    Acad_Week = md("**Week**"),
     Date      = md("**Date**"),
     Topic     = md("**Topic**"),
     Task      = md("**Task**")
@@ -174,9 +182,9 @@ gt_tbl <- schedule_data %>%
   # Column widths
   cols_width(
     Acad_Week ~ pct(7),
-    Date      ~ pct(7),
-    Topic     ~ pct(60),
-    Task      ~ pct(26)
+    Date      ~ pct(9),
+    Topic     ~ pct(52),
+    Task      ~ pct(32)
   ) %>%
   
   opt_row_striping() %>%
@@ -277,11 +285,12 @@ outcome_tbl <- final_guide %>%
     table_body.hlines.width = px(1)
   ) %>%
   cols_width(
-    Topic ~ pct(15),
-    Knowledge ~ pct(35),
-    Skills ~ pct(40),
-    Percentages ~ pct(10)
-  )
+    Topic ~ pct(17),
+    Knowledge ~ pct(37),
+    Skills ~ pct(38),
+    Percentages ~ pct(8)
+  ) %>%
+  cols_align(align = "center", columns = Percentages)
 
 outcome_tbl
 # # Save with a zoom factor
